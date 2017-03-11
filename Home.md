@@ -1,5 +1,3 @@
-# OpenTESArena Wiki
-
 ## What is OpenTESArena?
 OpenTESArena is an open-source engine re-implementation for the game "The Elder Scrolls: Arena" by Bethesda Softworks, being developed from scratch in modern C++. It requires a copy of the original data from the floppy disk version to run (available on the Bethesda website [here](https://elderscrolls.bethesda.net/arena/)).
 
