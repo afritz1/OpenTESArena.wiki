@@ -7,21 +7,22 @@ Documentation about the technical details behind Arena is either hard to find or
 
 This is a rough list of features acting as the long-term roadmap. Features may be added, removed, or iterated on as time goes by, so they might come and go from here depending on how the project is progressing.
 
-Current priority (~0.3.0 - ~0.4.0):
+Current priority (~0.4.0 - ~0.5.0):
 - Better pop-up functionality (sub-panels, chain pop-ups together, yes/no buttons)
 - Character creation questions
 - Collision detection
 - More settings in options menu
 
 Next priority (~0.4.0 - ~0.10.0):
+- Automap
 - Clicking in game world
 - Load artifact data
 - Load class data (to replace classes.txt)
 - More game interface button behavior
 - More software rendering functionality (diagonal walls, shading, animation, ...)
+- Weapon attacks (hold RMB to swing)
 
 Later (~0.10.0 - ...):
-- Automap
 - Class rules and traits
 - Doors and secret walls
 - Enemies
@@ -31,7 +32,7 @@ Later (~0.10.0 - ...):
 - (new) Option for minimal interface with free-look camera
 - Redesigned water and lava (to replace vanilla screen animations)
 - Reflections in windows and water
-- Weapon attacks (hold RMB to swing)
+- Wandering people
 
 Outside scope (until more things are implemented):
 - Adaptive super-sampling
@@ -51,5 +52,4 @@ Outside scope (until more things are implemented):
 - Sprite variation (clothes/hair/skin colors)
 - (new) UI scale
 - Vulkan
-- Wandering people
 - Wilderness (seed-based chunk generation)
