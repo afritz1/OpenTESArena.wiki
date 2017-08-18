@@ -7,30 +7,27 @@ Documentation about the technical details behind Arena is either hard to find or
 
 This is a rough list of features acting as the long-term roadmap. Features may be added, removed, or iterated on as time goes by, so they might come and go from here depending on how the project is progressing.
 
-Current priority (~0.4.0 - ~0.5.0):
-- Better pop-up functionality (sub-panels, chain pop-ups together, yes/no buttons)
+Current priority (~0.5.0 - ~0.6.0):
+- Better pop-up functionality (chain pop-ups together, yes/no buttons)
 - Character creation questions
 - Collision detection
-- More settings in options menu
+- More software rendering functionality (diagonal walls, distant sky, lights, occlusion arrays, ...)
 
-Next priority (~0.4.0 - ~0.10.0):
-- Automap
+Next priority (~0.6.0 - ~0.10.0):
 - Clicking in game world
-- Load artifact data
-- Load class data (to replace classes.txt)
-- More game interface button behavior
-- More software rendering functionality (diagonal walls, shading, animation, ...)
-- Weapon attacks (hold RMB to swing)
-
-Later (~0.10.0 - ...):
-- Class rules and traits
 - Doors and secret walls
 - Enemies
+- Load class data (to replace classes.txt)
+- Load original city/dungeon data
+- More game interface button behavior (spells, steal, use item, camp)
+
+Later (~0.10.0 - ...):
+- Automap notes
+- Class rules and traits
 - Inventory and containers
 - Levels and experience
-- Load locations data
-- (new) Option for minimal interface with free-look camera
-- Redesigned water and lava (to replace vanilla screen animations)
+- Load artifact data
+- Redesigned water shading (allow darkness and fog)
 - Reflections in windows and water
 - Wandering people
 
@@ -44,7 +41,6 @@ Outside scope (until more things are implemented):
 - Main and side quests
 - Modding
 - (new) New kinds of stores
-- Original city/dungeon data
 - Pickpocketing
 - Scripting
 - Services (bartender, priest, shopkeeper, wizard)
