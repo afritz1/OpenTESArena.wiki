@@ -19,7 +19,7 @@ Next priority (~0.6.0 - ~0.10.0):
 - Load class data (to replace classes.txt)
 - More entities (animating sprites, enemies)
 - More game interface button behavior (spells, steal, use item, camp)
-- More software rendering functionality (diagonal walls, distant sky, lights, occlusion arrays, ...)
+- More software rendering functionality (distant sky, lights, occlusion arrays, ...)
 
 Later (~0.10.0 - ...):
 - Automap notes
@@ -27,7 +27,7 @@ Later (~0.10.0 - ...):
 - Inventory and containers
 - Levels and experience
 - Load artifact data
-- Water rendering and shading (allow darkness and fog)
+- Water rendering and shading (darkness and fog)
 - Wandering people
 - Wilderness (seed-based chunk generation)
 
