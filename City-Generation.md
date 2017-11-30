@@ -1,36 +1,42 @@
-# Arena Random Generator
+## Arena Random Generator
 This generator controls most of procedural world generation in Arena.
 
-```
-seed <- 12345  # (unsigned 32-bit)
+```Ruby
+seed <- 12345 # (unsigned 32-bit)
 
-srand(X) <-
-   seed <- X
+srand(x) <-
+   seed <- x
 
 rnd() <-
-   seed = seed * 7143469
-   return (seed>>16)&0xFFFF
+   seed <- seed * 7143469
+   return (seed >> 16) & 0xFFFF
 ```
 
-# City Templates
-There are 7 templates for each type of city, 5 for land-locked cities and two for coastal ones.
+## City Templates
+There are eight city templates (five land-locked, three coastal) and seven town and village templates (five land-locked, two coastal):
 
-```
-templateCount <- cityid in coastalCities ? (isCity(cityid) ? 3 : 2) : 5
+```Ruby
+templateCount <- cityId in coastalCities ? (isCity(cityId) ? 3 : 2) : 5
 templateId <- cityId mod templateCount
 templateName <- format("%s%d.MIF", baseName, templateId + 1)
 ```
 
-`baseName` is one of `city, cityw, town, townw, village, villagw`
+where `baseName` is `CITY`, `CITYW`, `TOWN`, `TOWNW`, `VILLAGE`, or `VILLAGW`.
 
-Each of 7 template ids is associated with a _reserved block list:_ 1 => (15,20), 2 => (12,14,15,17), 5 (water1) => (29,33,34,35), 6 => (33,34,35), 7 (`cityw3`) => (4,5,11,17). Other lists are empty.
+Several template IDs are associated with a _reserved block list_:
+- 1 => (15, 20)
+- 2 => (12, 14, 15, 17)
+- 5 (`WATER1`) => (29, 33, 34, 35)
+- 6 => (33, 34, 35)
+- 7 (`CITYW3`) => (4, 5, 11, 17)
 
-# City Plans
-Cities are constructed from a square array of blocks, numered right-to-left, top-bottom. The cities are 6\*6, Towns 5\*5, and Villages 4\*4
+Other lists are empty.
 
-```
-# block types
+## City Plans
+Each city is constructed from a square array of blocks numbered right-to-left, top-to-bottom. Cities are 6x6, towns 5x5, and villages 4x4.
 
+```Ruby
+# Block types
 EMPTY=0
 RESERVED=1
 EQUIPMENT=2
@@ -41,8 +47,7 @@ TAVERN=6
 SPACER=7
 HOUSES=8
 
-# helper functions
-
+# Helper functions
 placeBlock(blockType) <-
    do
       pos <- rnd() mod SIZE
@@ -76,12 +81,10 @@ while remainder > 0
    remainder <- remainder - 1
 ```
 
-# Building a City
-Each city template has its unique point where the layout begins.
+## Building a City
+Each city template has a unique point where the layout begins. It is important to preserve the random number generator state after generating the plan.
 
-It is important to preserve the random number generator state after generating the plan.
-
-```
+```Ruby
 X <- startX
 Y <- startY
 
@@ -100,7 +103,7 @@ for block in plan
       Y <- Y + 20
 ```
 
-# TODO
+## TODO
 * Address of the coastal city list
 * Other addresses
 * Layouts' reserved block list and starting point addresses
