@@ -103,3 +103,4 @@ for block in plan
 # TODO
 * Address of the coastal city list
 * Other addresses
+* Layouts' reserved block list and starting point addresses
