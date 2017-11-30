@@ -2,7 +2,7 @@
 This generator controls most of procedural world generation in Arena.
 
 ```
-seed <- 123456  # (unsigned 32-bit)
+seed <- 12345  # (unsigned 32-bit)
 
 srand(X) <-
    seed <- X
