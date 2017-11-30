@@ -16,7 +16,6 @@ Next priority (~0.6.0 - ~0.10.0):
 - Clicking in game world
 - Collision detection
 - Doors and secret walls
-- Load class data (to replace classes.txt)
 - More entities (animating sprites, enemies)
 - More game interface button behavior (spells, steal, use item, camp)
 - More software rendering functionality (distant sky, lights, occlusion arrays, ...)
