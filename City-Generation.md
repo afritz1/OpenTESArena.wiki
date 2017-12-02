@@ -32,6 +32,12 @@ Several template IDs are associated with a _reserved block list_:
 
 Other lists are empty.
 
+* The coastal city list is 58 bytes `@43BD8`
+* The template filenames are `szlist @43C12` (6 elements)
+* The X, Y starting positions of templates are 44 bytes (22 pairs) `@43C85`
+* The name of the MIF for the IC (with the static layout) is `@43CB1`
+* The lists of the reserved blocks are `szlist @43CBE` (8 elements)
+
 ## City Plans
 Each city is constructed from a square array of blocks numbered right-to-left, top-to-bottom. Cities are 6x6, towns 5x5, and villages 4x4.
 
@@ -102,8 +108,3 @@ for block in plan
       X <- startX
       Y <- Y + 20
 ```
-
-## TODO
-* Address of the coastal city list
-* Other addresses
-* Layouts' reserved block list and starting point addresses
