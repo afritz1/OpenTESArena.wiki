@@ -9,7 +9,18 @@ WORD GameLevel[0xC000];
 ## SAVEENGN.0x
 
 ### Scrambling
-(todo)
+The first 2 structures in `SAVEENGN` are scrambled in one pass.
+
+``` ruby
+scramble(data, length) <-
+   buffer <- length
+   i <- 0
+   while i < length
+      key <- ( ror16(buffer, buffer&0xF) & 0xFF
+      data[i] <- data[i] xor key
+      i <- i + 1
+      buffer <- buffer - 1
+```
 
 ### File structure
 
@@ -36,33 +47,61 @@ union {
 }
 BYTE CurrentAttrs[8];
 BYTE BaseAttrs[8];
-WORD DamageBonus;
-...
+WORD ActorValues[16];
+WORD HP, MaxHP, Stamina;
+BYTE misc[7];
+WORD Mana, MaxMana;
+BYTE misc2[4];
 INVENTORYITEM Inventory[40];
 BYTE KnownSpellCount;
 BYTE KnownSpellIDs[160];
-...
+WORD Gold;
+DWORD Experience; // NPC only
+WORD StatusFlags;
+BYTE StatusCounters[10];
+WORD ActiveEffects;
+WORD ShieldValue;
 ```
 (to be continued)
 
 **PLAYERDATA**
 ``` c
+DWORD PCGold;
 DWORD PCExperience;
 WORD Blessing;
 WORD Flags2;
 WORD GameOptions;
 DWORD GameTime;
 WORD DateTime[5]; // YMDHm
-...
+BYTE junk[34];
+DWORD RandomDungeonSeed;
+WORD WildernessX, WildernessY;
+BYTE WildernessBlocks[4];
+WORD WildernessBlockX, WildernessBlockY;
+WORD someCoord[4];
+WORD PCAngle;
+DWORD WildernessSeed;
+BYTE junk[8];
+TRIGGER DynamicTriggers[6]; // 4 bytes
+BYTE Keyring[14];
+BUFF PlayerBuffs[16]; // 60 bytes
+BYTE junk[2];
+CITYGENDATA CurrentCity; // 38 bytes
+BYTE Weather[36];
+BYTE junk[53];
 NPCSPRITE NPCs[15];
 NPCSPRITE Enemies[8]; // 28 bytes
-...
+BYTE junk[93];
 BASEQUEST CityQuests[4]; // 41 bytes
 EXTQUEST PalaceQuests[4]; // 52 bytes
 EXTQUEST RumorsBuffer;
 DWORD unk1;
 MQDATA MainQuest; // 12 bytes
-...
+BYTE junk2[7];
+WORD PickedLocks[32];
+BYTE junk3[6];
+WORD WorldX, WorldY;
+WORD junk4;
 BYTE Portrait[9];
 AQDATA ArtifactQuest; // 19 bytes
 BYTE junk1[5];
