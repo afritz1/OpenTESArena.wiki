@@ -118,4 +118,48 @@ WORD unknown2;
 INVENTORYITEM Item; // 19 bytes
 ```
 
+**CITYGENDATA**
+``` c
+char CityName[20];
+char MIFName[13];
+BYTE CitySize; // 4..6
+WORD BlockOffset;
+BYTE Province;
+BYTE CityType;
+WORD LocalX, LocalY;
+BYTE CityID;
+BYTE unk1;
+WORD AbsLatitude;
+BYTE TerrainType;
+BYTE Quarter;
+DWORD RulerSeed;
+DWORD CitySeed;
+```
+
+**BASEQUEST**
+``` c
+DWORD QuestSeed;
+WORD Location1;
+WORD Item1;
+DWORD StartDate;
+DWORD DueDate;
+DWORD TavernData;
+DWORD DestinationData;
+DWORD Reward;
+WORD Portrait;
+DWORD QuestGiverSeed;
+WORD OpponentFaction;
+BYTE DestCityID;
+BYTE QuestCityID;
+BYTE unk1;
+BYTE Relationship;
+BYTE EscorteeIsFemale;
+```
+
+**EXTQUEST**
+``` c
+BASEQUEST q;
+...
+```
+
 (more structs to come)
