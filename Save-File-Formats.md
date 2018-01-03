@@ -163,3 +163,49 @@ BASEQUEST q;
 ```
 
 (more structs to come)
+
+## STATES.0x
+State of locks and triggers for the MQ dungeons only.
+``` c
+struct {
+   BYTE TriggerCount;
+   TRIGGER Triggers[64]; // 4 bytes
+   BYTE LockCount;
+   LOCK Locks[64];
+} LevelHashTable[64];
+```
+`id <- (Province*2 + DungeonID)*4 + Level`
+
+## SPELLS.0x and SPELLSG.0x
+``` c
+SPELLDATA Spells[N]; // 85 bytes
+```
+`N` = 32 for `SPELLS` (custom spells) and 128 for `SPELLSG` (standard spells).
+
+Indices of custom spells have the highest bit set.
+
+**SPELLDATA**
+``` c
+WORD Param0[3];
+WORD Param1[3];
+WORD Param2[3];
+WORD Param3[3];
+WORD Param4[3];
+WORD Param5[3];
+BYTE TargetType;
+BYTE unk;
+BYTE Element;
+WORD Flags;
+BYTE Effects[3]; // e.g. 'Fortify'; 0xFF = no effect
+BYTE SubEffects[3]; // e.g. 'Attribute:'
+BYTE AffectedAttr[3]; // e.g. 'Strength'
+WORD Cost;
+char Name[33];
+```
+
+## INn.0x
+Inn room reservation.
+``` c
+WORD HoursLeft;
+DWORD TimeLimit;
+```
