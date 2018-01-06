@@ -7,7 +7,7 @@ dist <- max(dx, dy) + min(dx, dy) / 4
 ```
 
 ## Intercity travel
-Travel distance shown is arenaDist(start, destination) * 200 km.
+Travel distance shown is arenaDist(start, destination) * 20 km.
 
 ``` ruby
 function getQuarter(x,y) <-
@@ -41,3 +41,8 @@ if travelDays > 20 then
 ```
 
 Ranger PCs adjust the calculated travel time according to their level.
+
+## Tables
+`speedTable @428c6` 7 arrays of 12 bytes, for each climate.
+
+`weatherMod @4291a` 5 arrays of 12 bytes, for each weather. The value is percent, with 0 representing 100%.
