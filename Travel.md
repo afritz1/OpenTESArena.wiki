@@ -45,4 +45,4 @@ Ranger PCs adjust the calculated travel time according to their level.
 ## Tables
 `speedTable @428c6` 7 arrays of 12 bytes, for each climate.
 
-`weatherMod @4291a` 5 arrays of 12 bytes, for each weather. The value is percent, with 0 representing 100%.
+`weatherMod @4291a` 5 arrays of 12 bytes, for each weather. The value of 0 represents 100.
