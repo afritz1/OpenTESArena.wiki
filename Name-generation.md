@@ -25,4 +25,17 @@ Race   Male                  Female                 Comment
 
 ## Ruler names
 
-(todo)
+``` ruby
+female <- 0
+rs <- rulerSeed
+if rs&3 == 0 then female <- 1
+
+srand(rs)
+
+if province == 8 then title <- ("Emperor","Empress")
+else if cityType == 0 then title <- ("King", "Queen")
+else if cityType == 2 then title <- ("Lord","Lady")
+else title <- titles[rnd()*4+1]
+
+name <- generateName(currentProvince, female)
+```
