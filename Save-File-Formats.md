@@ -118,6 +118,25 @@ WORD unknown2;
 INVENTORYITEM Item; // 19 bytes
 ```
 
+**INVENTORYITEM**
+``` c
+BYTE SlotID;
+WORD Weight;
+BYTE Hands;
+BYTE Param1;
+BYTE Param2;
+WORD Health;
+WORD MaxHealth;
+DWORD Price;
+BYTE Flags;
+BYTE X;
+BYTE Material;
+BYTE Y;
+BYTE Attribute;
+```
+
+Interpretation of `SlotID, Param1, Param2, Flags, X` and `Y` depends on the item type.
+
 **CITYGENDATA**
 ``` c
 char CityName[20];
