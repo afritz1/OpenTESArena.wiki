@@ -5,12 +5,102 @@ Documentation about the technical details behind Arena is either hard to find or
 
 ## Scope
 
-This is a rough list of features acting as the long-term roadmap. Features may be added, removed, or iterated on as time goes by, so they might come and go from here depending on how the project is progressing.
+This is a rough list of features acting as the long-term roadmap. Features may be added, removed, or iterated on as time goes by, so they might come and go from here depending on how the project is progressing. Of course the higher priority items like the renderer, data formats, level data, etc. are to be done first, and the more gameplay-focused items like NPC interaction and spells are to be done afterwards.
 
-### Renderer
-- [ ] 
+#### Renderer
+- [x] Walls
+- [x] Floors and ceilings
+- [x] Raised platforms
+- [x] Diagonal walls
+- [x] Edges
+- [x] Chasms
+- [ ] Doors (swinging, raising, sliding, splitting)
+- [x] Transparent walls
+- [ ] Fading walls
+- [x] Sprites
+- [ ] Transparent sprites
+- [ ] Lights
+- [x] Night light textures
+- [ ] Distant sky (mountains, sun, clouds, stars)
+- [ ] Water and lava
+- [x] Y-shearing
 
-### Level Data
-- [ ] 
-### Character Data
-- [ ] 
+#### Renderer optimizations
+- [ ] Back-to-front transparent voxel rendering
+- [ ] Loop unrolling
+- [ ] Nearest-neighbor mipmapping
+- [ ] Occlusion culling
+- [ ] Projected vertex reuse
+- [ ] SSE2
+- [ ] Struct of arrays format
+- [ ] Wall texture rotation
+
+#### Data formats
+- [x] CEL (character question sky animations)
+- [x] CFA (entity and spell animations)
+- [x] CIF (various textures)
+- [x] COL (palettes)
+- [x] DAT (font files)
+- [x] DFA (static entity animations)
+- [x] EXE unpacking
+- [x] FLC (cinematics)
+- [x] IMG (various textures)
+- [x] INF (map info)
+- [x] MIF (map data)
+- [x] RCI (water/lava)
+- [x] SET (wall textures)
+- [x] VOC (sound)
+- [x] XMI/XFM (music)
+
+#### Level Data
+- [x] Voxel data
+- [ ] Sprite data
+- [x] Sound/text triggers
+- [ ] Miscellaneous (locked doors, spawn locations, loot locations, ...)
+- [x] Main quest locations
+- [x] Interior locations
+- [x] Interior <-> interior transitions
+- [ ] Interior <-> exterior transitions
+- [x] Premade cities
+- [ ] City generation
+- [ ] Dungeon generation
+- [ ] Wilderness generation
+
+#### Gameplay
+- [x] Automap
+- [ ] Automap notes
+- [ ] Character creation
+- [x] Character classes
+- [ ] Character stats/traits/specials
+- [ ] Chasm climbing
+- [ ] Cinematics
+- [ ] Clicking in game world
+- [ ] Collision detection
+- [ ] Inventory
+- [ ] Items (equipment, potions, quest items, ...)
+- [ ] Journal
+- [ ] Hostile NPCs
+- [ ] Wandering NPCs
+- [ ] NPC name generation
+- [ ] NPC conversations
+- [ ] NPC services (bartender, blacksmith, priest, wizard)
+- [ ] Crime (lockpicking, pickpocketing, guards)
+- [x] Melee weapon animations
+- [ ] Ranged weapon animation
+- [ ] Main quest
+- [ ] Random quests
+- [ ] Camping
+- [x] World map locations
+- [ ] Fast traveling
+- [ ] Spells
+- [ ] Weather (rain, snow)
+- [ ] Saving/loading
+
+#### Other
+- [x] Modern interface mode
+- [x] Options menu
+- [ ] 3D sound
+- [x] Floppy version support
+- [ ] CD version support
+- [ ] Key bindings
+- [ ] Localization
