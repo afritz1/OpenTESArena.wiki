@@ -85,6 +85,7 @@ This is a rough list of features acting as the long-term roadmap. Features may b
 - [ ] NPC name generation
 - [ ] NPC conversations
 - [ ] NPC services (bartender, blacksmith, priest, wizard)
+- [ ] NPC color variation
 - [ ] Crime (lockpicking, pickpocketing, guards)
 - [x] Melee weapon animations
 - [ ] Ranged weapon animation
