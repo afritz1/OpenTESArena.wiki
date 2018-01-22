@@ -7,41 +7,10 @@ Documentation about the technical details behind Arena is either hard to find or
 
 This is a rough list of features acting as the long-term roadmap. Features may be added, removed, or iterated on as time goes by, so they might come and go from here depending on how the project is progressing.
 
-Current priority (~0.6.0 - ~0.7.0):
-- City/wilderness generation
-- Load original city/dungeon entities
-- Transitions between interior levels
+### Renderer
+- [ ] 
 
-Next priority (~0.7.0 - ~0.10.0):
-- Better pop-up functionality (chain pop-ups together, yes/no buttons)
-- Character creation questions
-- Clicking in game world
-- Collision detection
-- Dungeon generation
-- More game interface button behavior (spells, steal, use item, camp)
-- More software rendering functionality (distant sky, lights, ...)
-
-Later (~0.10.0 - ...):
-- Automap notes
-- Class rules and traits
-- Inventory and containers
-- Levels and experience
-- Load artifact data
-- Water rendering and shading (darkness and fog)
-- Wandering people
-
-Outside scope (until more things are implemented):
-- (new) Custom class creation
-- (new) Followers
-- (new) Journal tabs (player statistics, etc.)
-- Loading/saving
-- Localization
-- Modding
-- (new) New kinds of stores
-- Pickpocketing
-- Quests (main quest, random quests)
-- Scripting
-- Services (bartender, priest, shopkeeper, wizard)
-- Spells
-- Sprite variation (clothes/hair/skin colors)
-- (new) UI scale
+### Level Data
+- [ ] 
+### Character Data
+- [ ] 
