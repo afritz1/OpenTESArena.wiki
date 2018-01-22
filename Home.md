@@ -48,11 +48,12 @@ This is a rough list of features acting as the long-term roadmap. Features may b
 - [x] INF (map info)
 - [x] MIF (map data)
 - [x] RCI (water/lava)
+- [x] RMD (wilderness map data)
 - [x] SET (wall textures)
 - [x] VOC (sound)
 - [x] XMI/XFM (music)
 
-#### Level Data
+#### Level data
 - [x] Voxel data
 - [ ] Sprite data
 - [x] Sound/text triggers
