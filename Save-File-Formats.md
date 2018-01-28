@@ -62,6 +62,8 @@ BYTE StatusCounters[10];
 WORD ActiveEffects;
 WORD ShieldValue;
 ```
+NPC attributes are stored in the internal format, where 255 corresponds to a displayed value of 100. `ActorValues` are internally multiplied by 5.
+
 (to be continued)
 
 **PLAYERDATA**
