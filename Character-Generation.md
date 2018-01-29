@@ -19,7 +19,46 @@ function roll(n) <-
 ```
 
 ## Character generation
-```
-pc= new Player
-(to do)
+``` ruby
+pc <- new Player
+pc.class <- askClass()
+pc.giveWeapon()
+do
+   pc.name <- askName()
+while pc.name == ""
+pc.female <- askGender()
+pc.race <- askProvince(hideExitButton: true)
+do
+   pc.initStats()
+   distribute bonus points
+until askConfirmStats()
+pc.updateStats()
+if pc.class & IS_SPELLCASTER then
+   pc.spells.append(61)
+   pc.spells.append(62)
+endif
+load "FACESxnn.CIF"
+select portrait
+pc.portraits[0] <- pc.race * 10 + portraitId
+if pc.female then pc.portraits[0] <- pc.portraits[0] | 0x80
+pc.experience <- 700
+pc.gold <- rnd(50, 200)
+pc.status <- pc.status | PCF_PLAYER # 0x4000
+
+function pc::giveWeapon() <-
+   classId <- class & 0x1F
+   if classId >= 12 then weapon <- WEAP_BROADSWORD
+   else if classId >= 6 then weapon <- WEAP_SHORTSWORD
+   else weapon <- WEAP_DAGGER
+   inventory[0] <- generatePlainWeapon(weapon)
+
+function pc::initStats() <-
+   arrayId <- race * 2
+   if female then arrayId <- arrayId + 1
+   copyArray(pc.attrib, 0, raceAttribs, arrayId, 8)
+   for i <- 0 to 7
+      pc.attrib[i] <- pc.attrib[i] + roll(20)
+   pc.baseAttrib <- pc.attrib
+   updateStats()
+   bonuspoints <- roll(25)
 ```
