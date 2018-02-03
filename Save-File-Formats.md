@@ -236,7 +236,10 @@ FoW caches.
 ``` c
 struct {
    DWORD lvlhash;
-   BYTE info[4096];
+   struct {
+      WORD x, y;
+      char text[60];
+   } notes[64];
    BYTE bitmap[4096]; // 2 bits per block
 } cache[16];
 ```
