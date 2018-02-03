@@ -230,3 +230,15 @@ Inn room reservation.
 WORD HoursLeft;
 DWORD TimeLimit;
 ```
+
+## AUTOMAP.0x
+FoW caches.
+``` c
+struct {
+   DWORD lvlhash;
+   BYTE info[4096];
+   BYTE bitmap[4096]; // 2 bits per block
+} cache[16];
+```
+(to do)
+
