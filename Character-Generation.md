@@ -28,6 +28,7 @@ do
 while pc.name == ""
 pc.female <- askGender()
 pc.race <- askProvince(hideExitButton: true)
+pc.homeCity <- rnd(32) + pc.race * 32
 do
    pc.initStats()
    distribute bonus points
@@ -62,3 +63,5 @@ function pc::initStats() <-
    updateStats()
    bonuspoints <- roll(25)
 ```
+
+Attribute values are stored in an array `@39cf3`. There are 16 8-byte subarrays for males and females of each of 8 races, followed by guard stats (9 entries), followed by 24 entries for each monster type.
