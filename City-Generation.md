@@ -24,7 +24,7 @@ templateName <- format("%s%d.MIF", baseName, templateId + 1)
 where `baseName` is `CITY`, `CITYW`, `TOWN`, `TOWNW`, `VILLAGE`, or `VILLAGW`.
 
 Several template IDs are associated with a _reserved block list_:
-- 1 => (15, 20)
+- 1 => (15, 21)
 - 2 => (12, 14, 15, 17)
 - 5 (`CITYW1/TOWNW1/VILLAGW1`) => (29, 33, 34, 35)
 - 6 => (33, 34, 35)
