@@ -6,6 +6,16 @@ dy <- abs( y1 - y2 )
 dist <- max(dx, dy) + min(dx, dy) / 4
 ```
 
+## Local and Global coordinates
+Each destination has its global coordinates, which point to the corresponding pixel on the world map.
+``` ruby
+local2global(x, y, rect) <-
+   gX <- (x*((rect.width*100)/200))/100+rect.left
+   gY <- (y*((rect.height*100)/200))/100+rect.top
+   return gX, gY
+```
+`rect` is taken from the province header in `CITYDATA.0x`.
+
 ## Intercity travel
 Travel distance shown is arenaDist(start, destination) * 20 km.
 
