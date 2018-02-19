@@ -55,5 +55,7 @@ The 14 named dungeons in each province have the width of 2 blocks and height of 
 Wilderness dungeons use the following seed and have the width and height of 2 blocks.
 ``` ruby
 getWildernessSeed(cityId, wildBlockX, wildBlockY) <-
-   (to do)
+   gX, gY <- getGlobalXY(cityId)  # see 'Travel' article
+   baseSeed <- ((gX << 16) + gY) * (cityId >> 5) # province
+   return (baseSeed + ( ((wildBlockY << 6) + wildBlockX) & 0xFFFF) ) & 0xFFFFFFFF
 ```
