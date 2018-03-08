@@ -28,7 +28,7 @@ for i <- 0 to depth - 1
       tY <- rnd() mod H
       tX <- rnd() mod W
       trBlock <- 10 * tY + tX
-   while trBlock in transitions
+   while trBlock == transitions[-1] # the last element, need to handle the case of i==0
    transitions.append(trBlock)
 
 for i <- 0 to depth - 1
