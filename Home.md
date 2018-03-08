@@ -63,8 +63,8 @@ This is a rough list of features acting as the long-term roadmap. Features may b
 - [x] Interior <-> interior transitions
 - [ ] Interior <-> exterior transitions
 - [x] Premade cities
-- [ ] City generation
-- [ ] Dungeon generation
+- [x] City generation
+- [x] Dungeon generation
 - [ ] Wilderness generation
 
 #### Gameplay
@@ -88,7 +88,7 @@ This is a rough list of features acting as the long-term roadmap. Features may b
 - [ ] NPC color variation
 - [ ] Crime (lockpicking, pickpocketing, guards)
 - [x] Melee weapon animations
-- [ ] Ranged weapon animation
+- [x] Ranged weapon animation
 - [ ] Main quest
 - [ ] Random quests
 - [ ] Camping
