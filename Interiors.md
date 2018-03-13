@@ -1,4 +1,4 @@
-==Interior locks==
+## Interior locks
 The lock level for an interior is defined as follows (X, Y are the coordinates of the door block on the city map corresponding to it.
 
 ``` ruby
