@@ -9,5 +9,9 @@ getIntLockLevel() <-
    return random(10) + 1 # 0..9 + 1
 ```
 
+## Interior variants
+For the interiors other than palace, the formula is as follows (see `offset` definition above):
+`var <- (ror(offset,4) ^ offset) mod 8`
 
-
+For palaces:
+`var <- ((rulerSeed >> 8) & 0xFFFF) mod 3`
