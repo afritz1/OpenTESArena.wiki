@@ -19,31 +19,31 @@ Values for `Element`:
 ```
 Possible values for `Effects`:
 ```
-0x00    Cause 
-0x01    Continuous Damage
-0x02    Create 
-0x03    Cure 
-0x04    Damage Health
-0x05    Designate as non-target
-0x06    Destroy wall
-0x07    Disintegrate
-0x08    Dispel
-0x09    Drain Attribute
-0x0A    Elemental resistance
-0x0B    Fortify attribute
-0x0C    Heal Attribute
-0x0D    Transfer Attribute
-0x0E    Imprison
-0x0F    Invisibility
-0x10    Levitate
-0x11    Light
-0x12    Lock	
-0x13    Open
-0x14    Regenerate
-0x15    Silence
-0x16    Spell Absorption
-0x17    Spell Reflection
-0x18    Spell Resistance
+0x00 Cause 
+0x01 Continuous Damage
+0x02 Create 
+0x03 Cure 
+0x04 Damage Health
+0x05 Designate as non-target
+0x06 Destroy wall
+0x07 Disintegrate
+0x08 Dispel
+0x09 Drain Attribute
+0x0A Elemental resistance
+0x0B Fortify attribute
+0x0C Heal Attribute
+0x0D Transfer Attribute
+0x0E Imprison
+0x0F Invisibility
+0x10 Levitate
+0x11 Light
+0x12 Lock	
+0x13 Open
+0x14 Regenerate
+0x15 Silence
+0x16 Spell Absorption
+0x17 Spell Reflection
+0x18 Spell Resistance
 ```
 Different spell effects use different parameters:
 ```
