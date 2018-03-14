@@ -191,5 +191,6 @@ b  string  "not" if (flag & 0x80)
 c  string  attribute
 e  string  "caster"
 f  string  "is a projectile" if (flag & 0x80) else "follows the caster"
-%# int     spell parameter
+#  int     spell parameter
+%  string  "%"
 ```
