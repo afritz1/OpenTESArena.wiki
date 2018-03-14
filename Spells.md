@@ -17,23 +17,52 @@ Values for `Element`:
 0x04 Magic
 0x05 None
 ```
-Possible values for `Effects`:
+Values for `Effects`/`Subeffects`:
 ```
 0x00 Cause 
+       0 Disease
+       1 Poison
+       2 Paralysis
+       3 Curse
+       4 Death
 0x01 Continuous Damage
+       0 Health
+       1 Fatigue
+       2 Spell points
 0x02 Create 
+       0 Shield
+       1 Wall
+       2 Floor
 0x03 Cure 
-0x04 Damage Health
+       0 Disease
+       1 Poison
+       2 Paralysis
+       3 Curse
+0x04 Damage
+       0 Health
+       1 Fatigue
+       2 Spell points
 0x05 Designate as non-target
-0x06 Destroy wall
+0x06 Destroy
+       0 Wall
+       1 Floor
+       2 (not implemented)
 0x07 Disintegrate
-0x08 Dispel
-0x09 Drain Attribute
+0x08 (not implemented)
+0x09 Drain
+       0 ???
+       1 ???
 0x0A Elemental resistance
 0x0B Fortify attribute
-0x0C Heal Attribute
+0x0C Heal
+       0 Stamina
+       1 Health
+       2 Spell points
+       3 Attribute
 0x0D Transfer Attribute
-0x0E Imprison
+       0 Attribute
+       1 Health/Stamina/SP
+0x0E (unimplemented)
 0x0F Invisibility
 0x10 Levitate
 0x11 Light
@@ -139,4 +168,14 @@ Spell resistance
     rounds per param2 levels
 ```
 
-To do: meaning and possible values of Flags/SubEffects/AffectedAttr.
+### Attributes
+```
+0 Strength
+1 Intelligence
+2 Willpower
+3 Agility
+4 Speed
+5 Endurance
+6 Personality
+7 Luck
+```
