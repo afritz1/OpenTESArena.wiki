@@ -108,3 +108,61 @@ for block in plan
       X <- startX
       Y <- Y + 20
 ```
+
+## Interior names
+Interior names are generated immediately after the city creation in the following order: taverns, shops, temples. The tavern seed value is carried over from the city generation. `X, Y` are the city local coordinates.
+
+``` ruby
+if shop or temple then
+   seed <- (X << 16) + Y
+   srand(seed)
+endif
+tavernSfx <- defaultTavernSfx
+if tavern and cityid in coastalCities then
+   tavernSfx <- marineTavernSfx
+seen <- []
+for block in cityBlocks
+   if block menutype is the object currently generated then
+      if tavern then
+         do
+            m <- rnd() mod 23
+            n <- rnd() mod 23
+            hash <- (m << 8) + n
+         while hash in seen
+         tavernName <- tavernPfx[m] + " " + tavernSfx[n]
+      else if shop then
+         do
+            m <- rnd() mod 20
+            n <- rnd() mod 10
+            hash <- (m << 8) + n
+         while hash in seen
+         shopName <- shopPfx[m] + " " + shopSfx[n]
+      else # temple
+         do
+            model <- rnd() mod 3
+            vars <- (5,9,10)[model]
+            n <- rnd() mod vars
+            hash <- (model << 8) + n
+         while hash in seen
+         shopName <- templePfx[model] + " " + (templeSfx[model])[n]
+      endif
+      <add the name and the current block pos into the corresponding list>
+      seen.add(hash)
+if temple and cityid in (2, 0xE0) then
+   if cityid == 2 then
+      model, n <- 1, 7
+   else
+      model, n <- 2, 8
+   <generate a temple name with those values and replace the last temple with it>
+endif
+```
+
+### Variables
+The shop names can have variables. `x`, `y` are the position of the shop door block on the city map.
+```
+%ct  Replace with the city type string: "City-state", etc.
+%ef  Generate a male name for the current province with the seed (y<<16)+x, take the first name only
+%n   Generate a male name for the current province with the seed (x<<16)+y [sic!]
+```
+
+TODO: string positions.
