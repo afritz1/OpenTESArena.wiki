@@ -74,13 +74,90 @@ Values for `Effects`/`Subeffects`:
 0x17 Spell Reflection
 0x18 Spell Resistance
 ```
+## Magical effects
+`LVL` is the 1-based caster level, as presented in the game UI. `[]` mean rounding down.
+
+**Cause disease**
+``` ruby
+chance <- P0+[LVL/P4]*P1
+if chance > rnd() mod 100 then
+   if caster == player then message("Success")
+   duration <- LVL*P5
+   unk1 <- P3
+   magnitude <- -(P2)
+   if target == player then
+      disease <- randomFromList([10, 11, 12, 14, 15, 17, 19, 20, 21, 22, 24, 25, 26]
+      target.addDisease(disease)
+   else
+      target.setStatusFlag(DISEASE)
+      for i in (STR, AGI, SPD, END)
+         target.stat[i] <- target.stat[i] + magnitude
+   endif
+else
+   if caster == player then message("Failure")
+endif
+```
+
+**Cause poison**
+``` ruby
+if target.hasEffect(POISON_RESIST) then return
+if target.class == BARBARIAN then return
+chance <- P0+[LVL/P4]*P1
+if chance > rnd() mod 100 then
+   if caster == player then message("Success")
+   duration <- LVL*P5
+   unk1 <- P3
+   magnitude <- -(P2)
+   magnitude <- target.correctMagnitude(magnitude, POISON)
+   target.addEffect(<poison>)
+else
+   if caster == player then message("Failure")
+endif
+```
+
+**Cause paralysis**
+``` ruby
+if target.race == HIGH_ELF then return
+if target.class == KNIGHT then return
+chance <- P0+[LVL/P4]*P1
+if chance > rnd() mod 100 then
+   if caster == player then message("Success")
+   duration <- [LVL/P2]*P5 + P5
+   target.addEffect(<paralyze>)
+else
+   if caster == player then message("Failure")
+endif
+```
+
+**Cause curse**
+``` ruby
+chance <- P0+[LVL/P4]*P1
+if chance > rnd() mod 100 then
+   if caster == player then message("Success")
+   duration <- LVL*P5
+   unk1 <- P3
+   magnitude <- -(P2)
+   target.setStatusFlag(CURSE)
+   for i in (INT, WIL, PER, LUC)
+      target.stat[i] <- target.stat[i] + magnitude
+else
+   if caster == player then message("Failure")
+endif
+```
+
+**Cause death**
+``` ruby
+chance <- P0+[LVL/P4]*P1
+if chance > rnd() mod 100 then
+   if caster == player then message("Success")
+   target.kill()
+else
+   if caster == player then message("Failure")
+endif
+```
+
 Different spell effects use different parameters:
 ```
-Cause
-    param0 chance to inflict {disease/poison/curse/paralysis}, deterioration is
-    param3 pts of ?? every round + param1% every param4 levels. duration is
-    param5 rounds per level
-
 Continuous damage {health/fatigue/spell points}
     param0 to param1 pts of damage every param4 rnds. duration is param5 rnds.
     damage is param2 to param3 pts every param4 levels.
