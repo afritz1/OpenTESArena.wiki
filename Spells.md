@@ -156,22 +156,76 @@ else
 endif
 ```
 
+**Continuous damage health**
+``` ruby
+magnitude <- -(rnd(P1, P1 + 1) + rnd(P2, P3 + 1) * [LVL/P4])
+duration <- P5
+unk1 <- 1
+magnitude <- target.damageShield(magnitude) # the magic shield
+magnitude <- target.correctMagnitude(magnitude, element)
+target.setStatusFlag(DRAINED)
+target.addEffect(<dot>)
+```
+
+**Continuous damage fatigue**
+``` ruby
+magnitude <- -(rnd(P1, P1 + 1) + rnd(P2, P3 + 1) * [LVL/P4])
+duration <- P5
+unk1 <- 1
+target.setStatusFlag(DRAINED)
+target.addEffect(<dot to fatigue>)
+```
+
+**Continuous damage spell points**
+``` ruby
+magnitude <- -(rnd(P1, P1 + 1) + rnd(P2, P3 + 1) * [LVL/P4])
+duration <- P5
+unk1 <- 1
+target.setStatusFlag(DRAINED)
+target.addEffect(<dot to mana>)
+```
+
+**Create shield**
+``` ruby
+target.setShield(P0 + P1*[LVL/P4])
+if caster == player then message("Success")
+```
+
+**Create wall (floor)**
+``` ruby
+if caster != player then return
+if currentZoneType == CITY then
+   message("Failure")
+   return
+endif
+wallsToCreateDestroy <- P0 # (or floorsToCreateDestroy)
+```
+
+**Cure disease (paralysis, curse)**
+``` ruby
+chance <- P0 + P1 * [LVL/P4]
+if chance > rnd() mod 100 then
+   if caster == player then message("Success")
+   target.removeEffect(DISEASE) # PARALYSIS, CURSE
+else
+   if caster == player then message("Failure")
+endif
+```
+
+**Cure poison**
+``` ruby
+chance <- P0 + P1 * [LVL/P4]
+if chance > rnd() mod 100 then
+   if caster == player then message("Success")
+   target.removeEffect(POISON)
+   target.removeEffect(PARALYSIS) # sic
+else
+   if caster == player then message("Failure")
+endif
+```
+
 Different spell effects use different parameters:
 ```
-Continuous damage {health/fatigue/spell points}
-    param0 to param1 pts of damage every param4 rnds. duration is param5 rnds.
-    damage is param2 to param3 pts every param4 levels.
-
-Create Shield
-    param0 hit pts shield created, +param1 pts every param4 levels
-
-Create Wall/Floor
-    param0 walls/floors created
-
-Cure 
-    param0% chance to cure {disease/poison/para/curse} of equal level to the
-    caster. + param1% every param4 levels
-
 Damage {health/fatigue/spell points}	
     param0 to param1 pts damage +param2 to param3 pts per param4 levels
 
