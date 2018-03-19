@@ -87,3 +87,22 @@
 _Random string_ is a random &-delimited piece of the dialog string with the given id. _Normalized_ means that all whitespace (including line breaks) is collapsed to single spaces.
 
 TODO: document algorithms and npc/quest variables
+
+### War/Peace
+```
+loc <- currentCity.quarter
+seed1 <- currentCity.seed
+seed2 <- (seed1 & 0xFF) + (weather[loc] & 7)
+seed <- (seed1 & 0xFFFFFF00) | (seed2 & 0xFF)
+srand(seed)
+return state[rnd() & 1]
+```
+Those strings are stored in `szlist @3D63C`.
+
+### Descriptions
+Description strings for NPCs are stored in the following structure:
+```
+BYTE x, y;
+szlist strings;
+```
+The `strings` array has x + 2y elements. The first `x` elements are gender-neutral, followed by `y` male and `y` female strings.
