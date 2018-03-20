@@ -17,16 +17,18 @@ for i <- 0, 36
 ## Value mapping
 ```
 0  clear
-1  overcast?
-2  rain?
-3  snow?
-4  snow overcast?
-5  (to do)
+1  overcast, fog
+2  rain
+3  snow
+4  snow overcast, fog
+5  rain
 6  same as 1?
-7  (to do)
+7  snow overcast, if rnd()<16000 then fog (recalculate on each outside transition)
 ```
 
-The fog mechanics isn't known yet.
+If rain and rnd()<24000, it is thunderstorm.
+
+If fog and (day number & 8), it is heavy fog.
 
 In terrain type `3` (different from `climate` above), there is raining instead of snow/snow overcast.
 
