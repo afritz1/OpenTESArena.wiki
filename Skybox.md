@@ -29,6 +29,8 @@ nMount <- (rnd() mod 4) + 2
 placeSkyboxStatics(nMount, template, pos, var)
 
 if weather==0 then # clear
+   seed <- getRandomSeed() + (currentDay mod 32)
+   srand(seed)
    placeSkyboxStatics(7, "cloud00.img", 5, 17)
 endif
 ```
