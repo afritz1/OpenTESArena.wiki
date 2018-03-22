@@ -1,0 +1,42 @@
+The game tracks time by counting minutes passed since the 3E389, `gameTime`. From here, is derived `gameDay <- [gameTime/1440]`.
+
+The **weekday** is `currentDay mod 7` (`currentDay` is 1-based).
+
+The **date format string** is located `@44224`. It takes the weekday, day, ordinal suffix, month and year. To get the **short date string**, the part starting with ` in the` is removed.
+
+The **time format** is `%d:02%d %s`, where the hour is 12-based, and the last string is taken from the strings located `@44259, 44267, 44276, 4427B, 4428C, 4429B, 442A4`. The mapping is as follows:
+```
+00      midnight
+01..02  night
+03..05  early morning
+06..11  morning
+12      noon
+13..17  afternoon
+18..20  evening
+21..23  night
+```
+
+## Events
+* Each minute:
+  + Spell timers are advanced, and if any PC attribute reaches 0, PC dies.
+  + If there is no enemies around, and not resting, the levelup is checked.
+  + Stamina decreases and is checked
+  + Some other things happen
+  + Quest and random encounters are fired
+* Each hour:
+  + Quests are checked for expiring
+  + If resting or in wilderness, a random encounter is fired
+* Each day:
+  + Quests are checked for expiring (v2)
+  + The weather changes
+  + Knights repair their equipment
+
+## Holidays
+There is 15 holidays. Their dates (day number in the year) are stored in the `WORD` array `@427D9`. Their names are stored in `szlist @4268D`. The info popups for them are resource strings starting with `#47`, and their descriptions with `#169`.
+
+The holiday data itself are stored `@4277F`. They have the following structure:
+```
+BYTE venueType
+BYTE services[5]
+```
+`venueType` is the interior index, and the value of `services` is individual for each venue type.
