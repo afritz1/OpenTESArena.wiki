@@ -16,6 +16,9 @@ The **time format** is `%d:02%d %s`, where the hour is 12-based, and the last st
 21..23  night
 ```
 
+### Moon phases
+Those are controlled by `phase <- currentDay mod 32`. Moon1 uses `phase`, Moon2 `phase + 14`. The phase determines the frame in `moon0x.dfa` which is shown.
+
 ## Events
 * Each minute:
   + Spell timers are advanced, and if any PC attribute reaches 0, PC dies.
