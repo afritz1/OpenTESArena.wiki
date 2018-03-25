@@ -42,4 +42,11 @@ The holiday data itself are stored `@4277F`. They have the following structure:
 BYTE venueType
 BYTE services[5]
 ```
-`venueType` is the interior index, and the value of `services` is individual for each venue type.
+`venueType` is the interior index, and the value of `services` is individual for each venue type. Values 1..4 are used as `(cost/4)*n`.
+```
+0  Is opened at this day
+1  Drinks, Heals, Weapons, Spells
+2  Rooms, Cures, Armor, Identifies
+3  Magical items
+4  Blessings, Potions/Spells
+```
