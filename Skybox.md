@@ -1,13 +1,16 @@
 ## Mountains and clouds
 ``` ruby
-placeSkyboxStatics(num, template, pos, var) <-
+placeSkyboxStatics(num, template, pos, var, randomht) <-
    for i <- 0, num
       x <- rnd() mod var
       if x==0 then x<-var
       < format x as 2 decimal digits and insert them into template at pos >
-      yPos <- rnd() mod 64
+      <load image>
+      if randomht then
+         yPos <- rnd() mod 64
+         < set Y image parameter to yPos >
+      endif
       angle <- rnd() mod 512 # Arena angle units
-      < set Y image parameter to yPos >
       < place the image at angle >
 
 if currentCity.tileset==TEMPERATE then
@@ -26,12 +29,12 @@ endif
 seed <- currentCity.seed
 srand(seed)
 nMount <- (rnd() mod 4) + 2
-placeSkyboxStatics(nMount, template, pos, var)
+placeSkyboxStatics(nMount, template, pos, var, false)
 
 if weather==0 then # clear
    seed <- getRandomSeed() + (currentDay mod 32)
    srand(seed)
-   placeSkyboxStatics(7, "cloud00.img", 5, 17)
+   placeSkyboxStatics(7, "cloud00.img", 5, 17, true)
 endif
 ```
 
