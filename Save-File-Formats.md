@@ -245,3 +245,6 @@ struct {
 ```
 (to do)
 
+## LOG.0x
+
+The log file consists of records terminated by `" *"`. Each record starts with a header, which starts with `&` and ends with `\r\n`.
