@@ -6,12 +6,14 @@ The original game does not limit the player coordinates, which causes the out-of
 The 4 central blocks are special, as the game generates them from the current city layout. Only the walls, floor features and the city gates are transferred (details still need to be researched).
 
 ## Generation algorithm
-The seed value for the wilderness are the first 4 characters of a city name, interpreted as `uint32`. There are 4 lists to choose the blocks from:
-* normal blocks
-* village blocks
-* dungeon blocks
-* inn blocks
-* temple blocks
+The seed value for the wilderness are the first 4 characters of a city name, interpreted as `uint32`. There are 5 lists to choose the blocks from:
+* normal blocks `@42D5C`
+* village blocks `@42D75`
+* dungeon blocks `@42D82`
+* inn blocks `@42D8F`
+* temple blocks `@42D9A`
+
+The list starts with a number of elements that follow.
 
 ```Ruby
 srand(wildernessSeed)
