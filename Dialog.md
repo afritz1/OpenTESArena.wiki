@@ -1,34 +1,34 @@
 ## Dialog variables
 ```
-%a    ???
+%a    Active quest reward
 %adj  NPC name adjective (same structure as the prefix)
 %adn  ???
 %adv  NPC name adverb (same structure as the prefix)
 %amn  ???
 %an   ???
-%at   ???
+%at   Active quest dungeon type (Mine, Cavern, Labyrinth,...)
 %art  current artifact name
 %apr  artifact province name
 %arc  ???
-%ba   ???
+%ba   Active quest bonus reward (unused)
 %ccs  current MQ city
 %ccl  current MQ dungeon
 %cn   ???
 %cn2  ???
 %cp   current MQ province
 %ct   current city type
-%da   ???
-%de   ???
+%da   Active quest deadline date (short format)
+%de   Active quest deadline, in days
 %des  NPC description (same structure as the prefix)
 %di   direction to dlgPoint
 %dit  ???
 %doc  ???
-%ds   ???
+%ds   Active quest giver description (see below)
 %du   ???
 %dnl  first word of %nc value
 %ef   ???
 %en   ???
-%fq   ???
+%fq   active quest giver's first name (female if not quest giver seed & 3)
 %fn   ???
 %g    he/she/it depending on dlgGender
 %g2   him/her/it depending on dlgGender
@@ -38,34 +38,35 @@
 %hod  nearest holiday string: random normalized #169+holidayId
 %jok  joke: random normalized #363
 %lp   current province
-%mi   ???
-%mn   ???
+%mi   item name for the active noble quest
+%mn   monster name for the active quest
 %mpr  province where the artifact map is
 %mqt  ???
-%mt   ???
+%mt   monster for the active quest ("Troll" etc.)
 %n    ???
 %nap  artifact price
-%nc   ???
+%nc   a local name for the active quest
 %ncl  ???
-%ne   ???
+%ne   a local name for the active quest
 %nh   nearest holiday name
 %nhd  nearest holiday date, without the year
+%non  empty string
 %nr   (same as %ne)
 %nt   ???
-%o    ???
+%o    a rival faction name for the active quest, or "%qf"
 %oap  ???
 %oc   ???
-%omq  ???
+%omq  quest item for the active quest (depends on the destination)
 %opp  ???
 %oth  oath: random line from oaths[prov]. prov is the current province or random if imp. city
 %pcn  PC full name. Sets dlgGender
 %pcf  PC first name. Sets dlgGender
 %pre  NPC name prefix (from a special data structure)
-%qc   ???
-%qt   ???
-%qf   ???
+%qc   city where the active quest was taken
+%qt   description of the active quest type ("deliver something" etc.)
+%qf   title+first name for the opponent in the active quest
 %qmn  ???
-%r    ???
+%r    relation type for the active quest ("daughter" etc.)
 %ra   PC race
 %rcn  random city-state name in the current province
 %rf   ruler first name, or "Uriel Septim" if Imp. city
@@ -75,13 +76,13 @@
 %suf  NPC name suffix (same structure as the prefix)
 %t    ruler title
 %tan  $dlgDungeonName
-%tc   ???
+%tc   target city name for the active quest
 %tem  ???
-%tg   ???
+%tg   target faction name for the active quest
 %ti   (same as %du)
-%tl   ???
-%tq   ???
-%tt   ???
+%tl   target venue name for the active quest, or "%dnl"
+%tq   quest giver title for the active quest
+%tt   class of the npc for the active quest
 ```
 
 _Random string_ is a random &-delimited piece of the dialog string with the given id. _Normalized_ means that all whitespace (including line breaks) is collapsed to single spaces.
