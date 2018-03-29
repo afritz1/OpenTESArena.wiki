@@ -39,7 +39,7 @@ foreach x, y in points
    quarter <- getQuarter(x, y)
    weather <- Weather[quarter]
    terrain <- getTerrain(x, y)
-   speed <- speedTable[month][terrain]*weatherMod[month][weather]
+   speed <- speedTable[month][terrain]*weatherMod[weather][terrain]
    time <- 2000 / speed
    totalTime <- totalTime + time
 travelDays <- totalTime / 10
@@ -55,7 +55,7 @@ Ranger PCs adjust the calculated travel time according to their level.
 ## Tables
 `speedTable @428c6` 7 arrays of 12 bytes, for each climate.
 
-`weatherMod @4291a` 5 arrays of 12 bytes, for each weather. The value of 0 represents 100.
+`weatherMod @4291a` 7 arrays of 8 bytes, for each climate. The value of 0 represents 100.
 
 ## Terrain types
 Each point on the world map corresponds to a point on `TERRAIN.IMG` which defines the terrain.
