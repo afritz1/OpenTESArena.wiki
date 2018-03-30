@@ -42,7 +42,7 @@ wilderness[2080] <- 4
 To generate blocks 1 to 4, the map is copied into 128x128 arrays and following transformations are made:
 - All not-walls are erased;
 - `A`-type blocks in 0x33..0x35 range are replaced with solid blocks 0x30 for the first story, 0xB for the second;
-- Walls in 0x2E..0x30 range are preserved, otherwise replaced by 0x30;
+- 0x2F blocks are replaced by 0x30 (walls), 0x2d with 0x2f, and 0x2e is unchanged (swap the halves of city gates);
 - Second-story walls are replaced by 0x30, but their height flags (0x8080) are preserved;
 - Floors are unchanged
 - The unused space is filled with zeroes.
