@@ -39,10 +39,10 @@ foreach x, y in points
    quarter <- getQuarter(x, y)
    weather <- Weather[quarter]
    terrain <- getTerrain(x, y)
-   speed <- speedTable[month][terrain]*weatherMod[weather][terrain]
+   speed <- (speedTable[month][terrain]*weatherMod[weather][terrain])/100
    time <- 2000 / speed
    totalTime <- totalTime + time
-travelDays <- totalTime / 10
+travelDays <- totalTime / 100
 if travelDays < 1 then travelDays <- 1
 if travelDays > 2000 then travelDays <- 2000
 
