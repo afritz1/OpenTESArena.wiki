@@ -126,3 +126,4 @@ else
 endif
 ```
 `dayLetters` is a 32-byte array `@4108A`
+`nightLetters` is a 4-byte array `@46211`
