@@ -93,7 +93,7 @@ This is a rough list of features acting as the long-term roadmap. Features may b
 - [ ] Random quests
 - [ ] Camping
 - [x] World map locations
-- [ ] Fast traveling
+- [x] Fast traveling
 - [ ] Spells
 - [ ] Weather (rain, snow)
 - [ ] Saving/loading
@@ -104,5 +104,6 @@ This is a rough list of features acting as the long-term roadmap. Features may b
 - [ ] 3D sound
 - [x] Floppy version support
 - [ ] CD version support
+- [ ] Original save support
 - [ ] Key bindings
 - [ ] Localization
