@@ -41,3 +41,42 @@ endif
 ## Morrowind
 
 In Morrowind, the skybox contain the volcano image. It is positioned as if it was located at 132, 52 in the province coordinates. The filename is chosen from the list located `@46f59`, if the ArenaDistance between the settlement and the volcano is less than 150, the second element is used, otherwise third. Probably, the first element was intended to be used when the distance is less than 80, but it doesn't, probably due to the bug.
+
+## Stars
+Arena draws the sky by projecting stars onto the screen, depending on diurnal sky rotation, player angle, and the latitude.
+
+```ruby
+getRndCoord() <-
+   d <- 0x800 + rnd() & 0x0FFF
+   if (d & 2) then d <- -(d)
+
+stars <- []
+planets <- [false, false, false]
+
+srand(0x12345679)
+for i <- 0, 39
+   star <- new Star
+   star.x <- getRndCoord()
+   star.y <- getRndCoord()
+   star.z <- getRndCoord()
+   s <- rnd() mod 4
+   if s then # constellation
+      starlist <- []
+      n <- 2 + rnd() mod 4
+      for j <- 0, n-1
+         ss <- new SubStar
+         ss.dx <- rnd() sar 9 # -64 .. 63
+         ss.dy <- rnd() sar 9
+         ss.color <- rnd() mod 10 + 64
+         starlist.append(ss)
+      star.sublist <- starlist
+   else # large star
+      do
+         var <- rnd() mod 8
+      while var>=5 and planets[var-5]
+      if var>=5 then planets[var-5] <- true
+      star.type <- var
+   endif
+   stars.append(star)
+```
+Stars are drawn either by drawing `STARx.IMG` at projected screen coordinates, or putting a single pixel around that point. If any color component of that point in the sky is larger than 1/4, (during sunrise/sunset?) no star is drawn there.
