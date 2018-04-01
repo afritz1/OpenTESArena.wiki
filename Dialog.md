@@ -113,3 +113,16 @@ Strings 0 to 4 and 14 in `TEMPLATE.DAT` have several variants and stored several
 
 To get the corresponding letter:
 ``` ruby
+id <- 0
+if 6 <= gameHour <= 18 then
+   w <- 0
+   if <overcast or raining> then w <- 1
+   if <snow overcast or snowing> then w <- 2
+   if <raining or snowing> then w <- w + 4
+   id <- w + getSeason() * 8
+   letter <- dayLetters[id]
+else
+   letter <- nightLetters[getSeason()]
+endif
+```
+`dayLetters` is a 32-byte array `@4108A`
