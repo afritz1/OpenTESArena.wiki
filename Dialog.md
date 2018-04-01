@@ -13,8 +13,8 @@
 %ba   Active quest bonus reward (unused)
 %ccs  current MQ city
 %ccl  current MQ dungeon
-%cn   ???
-%cn2  ???
+%cn   if outside, current province name; otherwise, the current city name
+%cn2  the nearest settlement name (same city type as the current)
 %cp   current MQ province
 %ct   current city type
 %da   Active quest deadline date (short format)
@@ -107,3 +107,9 @@ BYTE x, y;
 szlist strings;
 ```
 The `strings` array has x + 2y elements. The first `x` elements are gender-neutral, followed by `y` male and `y` female strings.
+
+## TEMPLATE.DAT variants
+Strings 0 to 4 and 14 in `TEMPLATE.DAT` have several variants and stored several times.
+
+To get the corresponding letter:
+``` ruby
