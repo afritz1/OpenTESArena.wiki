@@ -52,6 +52,8 @@ if travelDays > 20 then
 
 Ranger PCs adjust the calculated travel time according to their level.
 
+After the travel, the time is advanced by 0..22 hours.
+
 ## Tables
 `speedTable @428c6` 7 arrays of 12 bytes, for each climate.
 
