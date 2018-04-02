@@ -38,6 +38,17 @@ applyDrunkenness(npc, magn) <-
 
 ## Temple services
 
+### Blessing
+``` ruby
+cost <- adjustHoliday((pc.level + 1) * 5, 4)
+if donate >= pc.gold then
+   pc.gold <- pc.gold - donate
+   magnitude <- donate / cost
+   globalBlessing <- hexPercent(magnitude)
+endif
+```
+`globalBlessing` is set to 0 each new week.
+
 ### Healing
 ``` ruby
 if pc.curHP == pc.maxHP then
