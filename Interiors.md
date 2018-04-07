@@ -1,3 +1,40 @@
+## Block menu indices
+**In cities**
+```
+0  store
+1  tavern
+2  mages' guild
+3  temple
+4  house
+5  house
+6  house
+7  wilderness
+8  wilderness
+9  noble house
+10 (no action)
+11 palace
+12 palace
+13 palace
+```
+
+**In wilderness**
+```
+0  no action
+1  crypt
+2  house
+3  tavern
+4  temple
+5  tower
+6  city
+7  city
+8  dungeon
+9  dungeon
+```
+
+**In dungeons,** all menus are a way outside.
+
+- To activate a menu block, the player should be no further than 220 units from its top right corner (i.e. origin).
+
 ## Interior locks
 The lock level for an interior is defined as follows (X, Y are the coordinates of the door block on the city map corresponding to it.
 
