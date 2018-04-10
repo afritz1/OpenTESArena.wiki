@@ -9,7 +9,7 @@
 4  Towers and Crypts
 5  Wilderness (unused?)
 ```
-Each zone type corresponds to a `DWORD` array `@44150`. Those are chances for generating a particular class of loot.
+Each zone type corresponds to an item in the `DWORD` array `@44150`. Those are chances for generating a particular class of loot.
 
 ### Loot generation
 The maximum number of loot heaps is `max(len(level.targets), 1)`.
@@ -28,7 +28,7 @@ coord <- level.targets[id].pos
 if classes[0] then lootitem <- generateGold()
 addLootItem(currentFloor, coord, lootitem)
 if classes[1] then lootitem <- generateMagicPotion()
-addLootItem(currentFloor, coord, lootitem)
+if lootitem then addLootItem(currentFloor, coord, lootitem)
 if classes[2] then lootitem <- generateArmorWeapon()
 addLootItem(currentFloor, coord, lootitem)
 if classes[3] then lootitem <- generateMagicArmorWeapon()
@@ -36,6 +36,38 @@ addLootItem(currentFloor, coord, lootitem)
 ```
 
 Loot items are a combination of an inventory item, an amount of gold, associated with a certain floor and coordinates.
+
+``` ruby
+generateGold() <-
+   a <- 1
+   if zoneType == 0 or zoneType ==2 then
+      a <- rnd(2, 11)
+      if cityType == 0 then a <- a * 2
+      if cityType == 2 then a <- a / 2
+      if zoneType == 2 then a <- a * 10
+   else if zoneType >= 3 then
+      a <- rnd(1, 101) + currentFloor * currentFloor
+   return a
+
+getQuality() <- 
+   if zoneType == 0 then return rnd(1, 6) # 1..5
+   else if zoneType == 2 then return rnd(2, 11)
+   else if zoneType == 3 then return ( currentFloor + 1 ) * 5
+   else return ( currentFloor + 1 ) * 3
+
+generateMagicPotion <-
+   q <- getQuality()
+   if getRandomSeed() & 1 then
+      if q >= 3 then
+         return generateMagicItem(q)
+      endif
+   else
+      return generateRandomPotion() # 0..14
+   endif
+   return null
+```
+
+The magic items and potions generated in this way are unidentified.
 
 ### Loot flat selection
 ```
@@ -47,5 +79,9 @@ endif
 ```
 
 ## Creature loot
+The monster loot chances are stored in a `DWORD` array `@3b135`.
+
++ The gold is calculated as `rnd(1,11) * (mon.level + 1)`
++ The quality value for various item generation is `mon.level + 1`
 
 ## Magic item generation
