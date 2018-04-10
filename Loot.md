@@ -69,6 +69,28 @@ generateMagicPotion <-
 
 The magic items and potions generated in this way are unidentified.
 
+``` ruby
+generateArmorWeapon() <-
+   rnd()
+   q <- 16
+   if rnd() & 1 then
+      item <- generateArmor(q, slot=any, type=any)
+   else
+      item <- generateWeapon(q, slot=any)
+   endif
+   good <- condBool[zoneType]
+   if good then
+      idx <- rnd(1, 4)
+      if idx == 3 then idx <- 2
+   else
+      idx <- rnd(3)
+   endif
+   cond <- condPct[idx]
+   item.health <- (item.maxHealth * 100) / cond
+```
+
+`condBool` is a byte array `@44164`. `condPct` is a 3-item byte array `@44169`.
+
 ### Loot flat selection
 ```
 if classes[0] and not (classes[1] or classes[2] or classes[3]) then
