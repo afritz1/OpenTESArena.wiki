@@ -87,9 +87,77 @@ generateArmorWeapon() <-
    endif
    cond <- condPct[idx]
    item.health <- (item.maxHealth * 100) / cond
+   return item
 ```
 
 `condBool` is a byte array `@44164`. `condPct` is a 3-item byte array `@44169`.
+
+```
+generateMagicArmorWeapon() <-
+   rnd()
+   q <- 16
+   if rnd() & 1 then
+      item <- generateMagicWeapon(q, slot=Any)
+   else
+      item <- generateMagicArmor(q, slot=Any)
+   endif
+   return item
+
+generateMagicWeapon(q, slot) <-
+   if slot != Any then
+      q <- 20
+      if weaponQuality[slot] < q then slot <- Any
+   endif
+   if slot == Any then
+      do
+         slot <- rnd() mod 18
+      while weaponQuality[slot] < q
+   endif
+   item <- generateWeapon(q, slot=slot)
+   item.hash <- 10 + slot
+   v <- rnd(1,11)
+   for i <- 0, 3
+      if enchChance[i] > v then break
+   if i == 0 then addWeapMaterial(item)
+   else if i == 1 then addItemEnchantment(item, q)
+   else addWeapMatEnch(item, q)
+   return item
+
+addWeapMaterial(item) <-
+   v <- rnd(1,100)
+   for i <- 0, 8
+      if matChance[i] > v then break
+   item.hash <- item.hash + 10 + i
+   item.material <- i
+   item.price <- max((item.price*matPriceMult[i])/4, 1)
+   if i > 0 then
+      item.minDamage <- item.minDamage + matBonus[i]/5
+      item.maxDamage <- item.maxDamage + matBonus[i]/5
+   else # iron
+      item.maxDamage <- item.maxDamage - 2
+   endif
+
+addItemEnchantment(item, quality, withMat=False) <- 
+   if not withMat then item.hash <- item.hash + 20
+   if item.class == Armor then 
+      qa <- magicArmorQualities
+      pa <- magicArmorPrice
+      sa <- magicArmorSpells
+   else
+      qa <- magicWeaponQualities
+      pa <- magicWeaponPrice
+      sa <- magicWeaponSpells
+   endif
+   do
+      i <- rnd() mod 14
+   while qa[i] > quality
+   item.hash <- item.hash + i
+   item.price <- pa[i]
+   if sa[i] == 255 then
+      item.attribute <- i
+   else
+      item.spell <- sa[i]
+```
 
 ### Loot flat selection
 ```
