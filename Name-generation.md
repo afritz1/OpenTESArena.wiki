@@ -35,5 +35,7 @@ else if cityType == 0 then title <- ("King", "Queen")
 else if cityType == 2 then title <- ("Lord", "Lady")
 else title <- titles[((rnd() % 4) + 1) + (if female then 7 else 0)]
 
+srand(rulerSeed)
+
 rulerName <- generateName(province, female)
 ```
