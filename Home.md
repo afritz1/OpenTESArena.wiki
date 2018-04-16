@@ -73,10 +73,12 @@ This is a rough list of features acting as the long-term roadmap. Features may b
 - [ ] Character creation
 - [x] Character classes
 - [ ] Character stats/traits/specials
-- [ ] Chasm climbing
 - [ ] Cinematics
 - [ ] Clicking in game world
 - [ ] Collision detection
+- [ ] Jumping
+- [ ] Swimming
+- [ ] Chasm climbing
 - [ ] Inventory
 - [ ] Items (equipment, potions, quest items, ...)
 - [ ] Journal
@@ -91,10 +93,12 @@ This is a rough list of features acting as the long-term roadmap. Features may b
 - [x] Ranged weapon animation
 - [ ] Main quest
 - [ ] Random quests
+- [ ] Holidays
 - [ ] Camping
 - [x] World map locations
 - [x] Province map searching
 - [x] Fast traveling
+- [ ] City entrance jingle
 - [ ] Spells
 - [ ] Weather (rain, snow)
 - [ ] Saving/loading
