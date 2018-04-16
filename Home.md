@@ -93,6 +93,7 @@ This is a rough list of features acting as the long-term roadmap. Features may b
 - [ ] Random quests
 - [ ] Camping
 - [x] World map locations
+- [x] Province map searching
 - [x] Fast traveling
 - [ ] Spells
 - [ ] Weather (rain, snow)
