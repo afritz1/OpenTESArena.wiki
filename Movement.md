@@ -1,6 +1,6 @@
 ## Camera height
 * Normal: 60
-* Levitating: (to do)
+* Levitating: 68 to 76, in sawtooth manner, 2 units per frame (?)
 * In a chasm: -80
 * Swimming, interior: -25
 * Swimming, interior, boat: -10
@@ -11,6 +11,15 @@
 ## Falling and climbing
 * Fall speed: `2^(2+(frame/2))`, player is attracted to the block center by 16 units/frame.
 * Climbing speed: 6
+
+## Jumping
+* When in boat, leave boat instead (spawn boat at player location)
+* Impossible to jump if camera height < 60, or over chasm of any type
+* Impossible to jump during jumping or levitation
+* Jump duration is 10 frames, twice as long for Acrobats (i.e. `n` is increased each other frame)
+* Standing jump adds forward movement for at least 30 units (or the current speed).
+  The actual movement per frame is `(dist*pc.attr[STRENGTH])/128`.
+* Jump vertical distance per frame is `10-(2*n)`.
 
 ## Speed
 * Base speed: `(((pc.attr[SPEED]*20)/256)*(256-pc.encumbranceMod))/256 + 20`
@@ -24,7 +33,8 @@
 dist <- speed
 if backward then dist <- dist / 2
 if pc.swimming and not pc.inBoat then
-if pc.race == ARGONIAN then dist <- dist / 2 else dist <- dist / 4
+   if pc.race == ARGONIAN then dist <- dist / 2 else dist <- dist / 4
+endif
 pc.move(<corresponding angle>, dist * speedMod)
 endif
 ```
