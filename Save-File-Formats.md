@@ -75,7 +75,13 @@ WORD Flags2;
 WORD GameOptions;
 DWORD GameTime;
 WORD DateTime[5]; // YMDHm
-BYTE junk[34];
+DWORD junk;
+WORD MovementAngle;
+WORD Flags6;
+BYTE junk;
+BYTE JumpPhase;
+BYTE Flags7; // 1 if in the starting dungeon
+BYTE junk[23];
 DWORD RandomDungeonSeed;
 WORD WildernessX, WildernessY;
 BYTE WildernessBlocks[4];
@@ -98,8 +104,8 @@ BASEQUEST CityQuests[4]; // 41 bytes
 EXTQUEST PalaceQuests[4]; // 52 bytes
 EXTQUEST RumorsBuffer;
 DWORD unk1;
-MQDATA MainQuest; // 12 bytes
-BYTE junk2[7];
+MQDATA MainQuest; // 11 bytes
+BYTE junk2[8];
 WORD PickedLocks[32];
 BYTE junk3[6];
 WORD WorldX, WorldY;
@@ -180,12 +186,41 @@ BYTE EscorteeIsFemale;
 **EXTQUEST**
 ``` c
 BASEQUEST q;
-...
+BYTE unk1[5];
+BYTE Faction;
+BYTE NPCRace;
+BYTE MonsterRace;
+BYTE LocationName;
+BYTE LocNameTmpl;
 ```
 
 **AQDATA**
-```c
+``` c
 BYTE CurrentArtifact;
+DWORD TavernLocation;
+BYTE MapDungeonId;
+BYTE MapProvince;
+BYTE ArtifactDungeonId;
+BYTE ArtifactProvince;
+BYTE ArtifactQuestFlags;
+WORD ArtifactBitmask;
+DWORD ArtifactQuestStarted;
+BYTE ArtifactDays;
+WORD ArtPriceOrOffset;
+```
+
+**MQDATA**
+``` c
+BYTE CanHaveVision;
+BYTE NextStep;
+BYTE DungeonLocationKnown;
+BYTE AcceptedKeyQuest;
+BYTE HadVision;
+BYTE TalkedToRuler;
+BYTE StepDone;
+BYTE HasKeyItem;
+BYTE HasStaffPiece;
+BYTE ShowKey;
 ```
 
 (more structs to come)
