@@ -59,11 +59,25 @@ WORD Gold;
 DWORD Experience; // NPC only
 WORD StatusFlags;
 BYTE StatusCounters[10];
+BYTE EncumbranceMod;
 WORD ActiveEffects;
 WORD ShieldValue;
 ```
 NPC attributes are stored in the internal format, where 255 corresponds to a displayed value of 100. `ActorValues` are internally multiplied by 5.
 
+**Actor values**
+```
+0  Damage bonus
+1  Carry limit
+5  Magic defense
+7  Defense bonus
+8  Attack bonus
+9  Bonus AC
+11 Bonus health
+13 Bonus healing
+14 Charisma
+15 Bonus luck
+```
 (to be continued)
 
 **PLAYERDATA**
@@ -145,16 +159,25 @@ BYTE Attribute;
 
 Interpretation of `SlotID, Param1, Param2, Flags, X` and `Y` depends on the item type.
 
-Flag byte: `evttccim`
+Flag byte: `evttccnm`
 
 * `e` Equipped
+* `v` This item record is in use
+* `t` Subtype
+* `c` Class
+* `n` Not identified
+* `m` Magic item (trinket, potion, artifact, or enchanted armor/weapon)
 
 ```
-0   Armor
-1   Weapon
-2   Magic item
-3   Potion
+c               t                  X            Y       Param1  Param2    Weight
+0   Armor       Plt/Chn/Lthr       Enchantment  Spell   AC      -         Weight
+1   Weapon      -                  Enchantment  Spell   MinDmg  MaxDmg    Weight
+2   Trinket     Spell/AttrBonus/AC (see below)
+3   Potion      -                  -            Spell   -       -         Stack size
 ```
+For spell-casting trinkets, 'Material' shows its classification: offensive, defensive or misc, and 'Hands' stores the charges left.
+
+For attribute-enchancing trinkets, `Y` contains the decimal bonus value.
 
 **CITYGENDATA**
 ``` c
