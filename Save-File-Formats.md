@@ -145,6 +145,17 @@ BYTE Attribute;
 
 Interpretation of `SlotID, Param1, Param2, Flags, X` and `Y` depends on the item type.
 
+Flag byte: `evttccim`
+
+* `e` Equipped
+
+```
+0   Armor
+1   Weapon
+2   Magic item
+3   Potion
+```
+
 **CITYGENDATA**
 ``` c
 char CityName[20];
