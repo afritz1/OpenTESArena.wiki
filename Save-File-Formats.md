@@ -183,6 +183,11 @@ BASEQUEST q;
 ...
 ```
 
+**AQDATA**
+```c
+BYTE CurrentArtifact;
+```
+
 (more structs to come)
 
 ## STATES.0x
