@@ -343,6 +343,10 @@ WORD HoursLeft;
 DWORD TimeLimit;
 ```
 
+`n` is the third and following digits of the tavern identifier:
+* For cities, door coordinates: `(Y<<8)+X`.
+* For the wilderness, block coordinates: `(wY<<16)+wX`
+
 ## AUTOMAP.0x
 FoW caches.
 ``` c
