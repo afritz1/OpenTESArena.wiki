@@ -347,6 +347,18 @@ DWORD TimeLimit;
 * For cities, door coordinates: `(Y<<8)+X`.
 * For the wilderness, block coordinates: `(wY<<16)+wX`
 
+## REn.0x
+Items being repaired.
+``` c
+REPAIRJOB jobs[5];
+```
+**REPAIRJOB**
+```
+BYTE Valid;
+DWORD DueTo;
+INVENTORYITEM item;
+```
+
 ## AUTOMAP.0x
 FoW caches.
 ``` c
