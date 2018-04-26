@@ -121,7 +121,6 @@ NPC attributes are stored in the internal format, where 255 corresponds to a dis
 **PLAYERDATA**
 ``` c
 DWORD PCGold;
-DWORD PCExperience;
 WORD Blessing;
 WORD Flags2;
 WORD GameOptions;
@@ -142,21 +141,21 @@ WORD someCoord[4];
 WORD PCAngle;
 DWORD WildernessSeed;
 BYTE junk[8];
-TRIGGER DynamicTriggers[6]; // 4 bytes
+DYNTRIGGER DynamicTriggers[8]; // 6 bytes
 BYTE Keyring[14];
 BUFF PlayerBuffs[16]; // 60 bytes
 BYTE junk[2];
-CITYGENDATA CurrentCity; // 38 bytes
+CITYGENDATA CurrentCity; // 56 bytes
 BYTE Weather[36];
 BYTE junk[53];
 NPCSPRITE NPCs[15];
 NPCSPRITE Enemies[8]; // 28 bytes
-BYTE junk[93];
+BYTE junk[147];
 BASEQUEST CityQuests[4]; // 41 bytes
 EXTQUEST PalaceQuests[4]; // 52 bytes
 EXTQUEST RumorsBuffer;
 DWORD unk1;
-MQDATA MainQuest; // 11 bytes
+MQDATA MainQuest; // 10 bytes
 BYTE junk2[8];
 WORD PickedLocks[32];
 BYTE junk3[6];
@@ -164,7 +163,8 @@ WORD WorldX, WorldY;
 WORD junk4;
 BYTE Portrait[9];
 AQDATA ArtifactQuest; // 19 bytes
-BYTE junk1[5];
+BYTE junk1[2];
+BYTE LootRecordCount;
 ```
 (to be contunued)
 
