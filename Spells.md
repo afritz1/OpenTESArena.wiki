@@ -224,31 +224,81 @@ else
 endif
 ```
 
+**Damage Health**
+``` ruby
+magnitude <- -( rnd(P0, P1+1) + rnd(P2, P3+1) * [LVL/P4] )
+magnitude <- target.damageShield(magnitude) # the magic shield
+magnitude <- target.correctMagnitude(magnitude, element)
+if target.hasEffect(REGENERATION) and target!=player then
+   target.maxHP <- target.maxHP + magnitude
+endif
+target.curHP <- min(target.curHP + magnitude, target.maxHP)
+if target==player then <check PC death>
+<handle the target health change as after the physical attack>
+```
+
+**Damage Stamina**
+``` ruby
+magnitude <- -( rnd(P0, P1+1) + rnd(P2, P3+1) * [LVL/P4] )
+target.curStamina <- target.curStamina + magnitude
+```
+
+**Damage Spellpoints**
+``` ruby
+magnitude <- -( rnd(P0, P1+1) + rnd(P2, P3+1) * [LVL/P4] )
+target.curMana <- max(target.curMana + magnitude, 0)
+```
+
+**Designate as non-target**
+```
+chance <- P0 + P1 * [LVL/P4]
+if chance > rnd() mod 100 then
+   if caster == player then message("Success")
+   duration <- ([LVL/P2] + 1) * P5
+   if flag & 0x100 then opt <- 0 else opt <- -1
+   target.setTimer(TIMER_NONTARGET, duration, opt)
+   target.addEffect(NONTARGET)
+else
+   if caster == player then message("Failure")
+```
+
+**Destroy wall (floor)**
+``` ruby
+if caster != player then return
+if currentZoneType == CITY then
+   message("Failure")
+   return
+endif
+wallsToCreateDestroy <- -(P0) # (or floorsToCreateDestroy)
+```
+
+**Desintegrate**
+```
+chance <- P0 + P1 * [LVL/P4]
+if chance > rnd() mod 100 then
+   if caster == player then message("Success")
+   target.curHP <- -1
+   <handle the target health change as after the physical attack>
+else
+   if caster == player then message("Failure")
+```
+
+**Drain Attribute**
+(to do)
+
+**Elemental resistance**
+``` ruby
+duration <- P0 + P1 * [LVL/P4]
+chance <- P5 * [(player.level + 1)/P2]
+target.setTimer(TIMER_FIRERESISTANCE+element, duration, chance)
+target.addEffect(FIRERESISTANCE+element)
+```
+
 Different spell effects use different parameters:
 ```
-Damage {health/fatigue/spell points}	
-    param0 to param1 pts damage +param2 to param3 pts per param4 levels
-
-Designate as non-target
-    param0% chance caster is ignored + param1% per param4 levels
-    param5 rounds per param2 levels. (you may cast other spells: check flags)s
-
-Destroy wall/floor
-    param0 walls permanently negated
-
-Disintegrate
-    param0% chance to disintegrate +param1% every param4 levels	
-
-Dispel
-    param0% chance + param1% every param4 level. Area is param5 meter radius
-
 Drain Attribute
     param0 pts of attribute drained for param5 rounds per level. Target recover
     attribute at param1 pts per param4 rounds
-
-Elemental resistance
-    resistance to element +param0% for param5 rounds per param2 levels of caster
-    +param1% per param4 levels
 
 Fortify attribute
     +param0 pts of attribute for param5 rnds per level. attribute loss of param1
@@ -259,9 +309,6 @@ Heal attribute
 
 Transfer attribute
     Transfers param0 pts of attribute from target to caster
-
-Imprison
-    param0 hit pts cage created, + param1 pts per param4 levels
 
 Invisibility
     param0 rounds + param1 rounds per param4 levels
