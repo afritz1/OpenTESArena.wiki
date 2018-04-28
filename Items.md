@@ -38,7 +38,7 @@ There are 11 types of armor.
 
 There are 14 possible enchantments.
 
-* Names: `szlist @419709`
+* Names: `szlist @41979`
 * Quality: `@41A41`
 * Spells: byte array `@41A33`. A `255` value means that the attribute bonus must be set instead of the spell.
 * Bonus price: `@41A4F`
