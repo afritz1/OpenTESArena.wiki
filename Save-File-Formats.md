@@ -295,6 +295,31 @@ BYTE HasStaffPiece;
 BYTE ShowKey;
 ```
 
+**NPCSPRITE**
+
+This is an extremely versatile structure, and it is used in many different ways.
+``` c
+WORD X, Z, Y;
+PVOID pDynamicLight;
+WORD Speed;
+WORD Angle;
+BYTE Flat;
+BYTE Frame;
+BYTE Param1;
+WORD Flags;
+BYTE Param2;
+WORD Data;
+WORD Param3;
+WORD unk1, unk2;
+WORD Param4;
+```
+
+If `Flags` have `0x4000` bit set, the structure is not used.
+
+For town NPCs, `Data` is a random value used for color transformation. For enemies, this is a pointer to a `NPCDATA` structure.
+
+If `Flat` has two highest bits set, the (lower bits + 1) specify the animation index, 1 to 5. `Param2` specifies the slot the animation was loaded into. There are many preloaded animations, and NPCs use only the slots `52` and `57`. Apparently, only a single type of creature can be shown at one time by Arena.
+
 (more structs to come)
 
 ## STATES.0x
