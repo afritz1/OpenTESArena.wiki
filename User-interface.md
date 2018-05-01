@@ -31,3 +31,9 @@ For Argonians, the `xLIZn.IMG` is drawn over the helmet instead. `x` is ether `M
 10  NEWPOP      44447     Room selection, cures
 11  NEWPOP      443F2     Loot, selling, repair, etc.
 ```
+
+## Overlays
+
+The **portraits** are located at the points stored in a `WORD` array `@46F30` in X, Y format.
+
+The **keys** are drawn vertically from (8,16) with 10 px increment.
