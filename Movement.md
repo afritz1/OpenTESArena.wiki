@@ -40,7 +40,9 @@ endif
 ```
 `speedMod` is a proportion of the click location to the movement screen zone.
 
-TODO: speedMod from the keyboard movement
+Keyboard movement simulates clicks at 0, X=316, and Y=144 correspondingly.
+
+On each forward/backward movement frame, `acceleration` increases by 32 to the maximal value of 256. After movement ends, `acceleration` decreases by 64 each frame, and the character keeps moving until it is positive. `acceleration` affect the distance as `(acceleration * dist)/256`.
 
 **Turning**
 ``` ruby
