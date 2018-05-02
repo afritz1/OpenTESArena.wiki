@@ -396,6 +396,8 @@ struct {
    BYTE bitmap[4096]; // 2 bits per block
 } cache[16];
 ```
+If `x` has the `0x8000` bit set, then it is absolute pixel coordinates. Otherwise, it is the automap block coordinates.
+
 (to do)
 
 ## LOG.0x
