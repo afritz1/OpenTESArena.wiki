@@ -398,7 +398,13 @@ struct {
 ```
 If `x` has the `0x8000` bit set, then it is absolute pixel coordinates. Otherwise, it is the automap block coordinates.
 
-(to do)
+Bitmap values range from 0 - hidden to 3 - completely visible.
+
+The `hash` value is `0xC0000000` for the starting dungeon, and the following 32-bit value otherwise:
+
+`tttpppff cityid Y X`
+
+where X and Y are the wilderness block coordinates if it is a wilderness dungeon, `cityid` is a dungeon or city id, `t` is the dungeon type (3), `p` the province, and `f` is the floor.
 
 ## LOG.0x
 
