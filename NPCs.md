@@ -51,7 +51,7 @@ Male sprites (`@4559A`) are chosen by the tileset. Special female sprites are ch
 
 ### Color transformation
 
-For clothing transformation, the random value `Data & 0xffff` is used. `colorBase` is a byte array `@47096`.
+For clothing transformation, the random value `Data & 0x7fff` is used. `colorBase` is a byte array `@47096`.
 
 ``` ruby
 val <- seed
