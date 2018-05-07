@@ -51,4 +51,33 @@ Male sprites (`@4559A`) are chosen by the tileset. Special female sprites are ch
 
 ### Color transformation
 
-(to do)
+For clothing transformation, the random value `Data & 0xffff` is used. `colorBase` is a byte array `@47096`.
+
+``` ruby
+val <- seed
+for i <- 0, 16
+   flag <- val & 0x8000
+   val <- ror16(val)
+   if flag then
+      block <- val & 0xF
+      dest <- colorBase[i]
+      if dest == 128 and block == 11 then continue  # no green hair
+      src <- colorBase[block]
+      for j <- 0, 10
+         new[src+j] <- old[dest+j]
+```
+
+For skin transformation, the following values are used:
+
+* Bretons, Nords, Wood Elves, Khajiits - no transformation
+* Dark Elves - `52`
+* High Elves - `192`
+* Argonians - `116`
+* Everyone else - `148`
+
+`skinColor` is a byte array `@470A6`.
+
+``` ruby
+for i <- 0, 10
+   new[skinColor[i]] <- old[VAL+i]
+```
