@@ -1,3 +1,26 @@
+## General notes
+
+The sprite size formula:
+
+``` ruby
+# mul2 == mul3 == 160
+# scale2 == 200
+# var3 == ???
+
+baseH <- ((sprite.H * obj.Scale)/256*scale2)/256
+baseW <- (sprite.W * obj.Scale)/256
+
+pX,pY <- project(obj.X-camera.X,obj.Y-camera.Y)
+if pY<=20 then return
+pX <- pX + var3
+
+WW <- (baseW*mul2)/pY
+HH <- (baseH*mul3)/pY
+
+XX <- (pX*mul2)/pY + centerX - WW/2
+YY <- (((sprite.Z+camera.Z)-baseH)*mul3)/pY + centerY
+```
+
 ## Monsters
 
 The monster races are 1-based. The lists below are indexed by `race - 1`. There are 24 different monster types.
