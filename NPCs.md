@@ -45,6 +45,12 @@ Creature experience is calculated as `baseExperience + maxHP * experienceMultipl
 
 * Animation: `@4222B`. Monsters have a special 3-frame death animation at the index 5 (`...6`).
 
+```
+00..05  walk
+06..07  look around (a special sequence of 6, 0, 7, 0)
+08..11  attack (damage is done  in the frame 10)
+```
+
 ## Humanoids
 
 Humanoids have an animation combined of walk and attack part. The attack part is also overlaid with a weapon animation, when applicable.
