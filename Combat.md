@@ -28,17 +28,28 @@ The armor class is separate for each of 7 paperdoll slots. It is calculated as t
 
 Successful attacks break the invisibility for 20 frames.
 
-(to do)
+``` ruby
+if attacker.race in (REDGUARD, DARKELF, WOODELF) then
+   racial <- attacker.level*256/100
+else
+   racial <- 0
+endif
+
+chance1 <- 128+((attacker.level-defender.level)*5)*256/100+(attacker.luckBonus-defender.luckBonus)+racial+(attacker.hitBonus-defender.defenceBonus)-defender.AC[slot]
+chance2 <- player.level*256/100+51
+
+return (rnd(256)<max(chance1,chance2))
+```
 
 ## Critical hit
 
 Critical hit is an x3 multiplier. It's chances are:
 
-Thieves: 2%/level if no ranged weapon equipped (ranged weapons include daggers for some reason)
-Assassins: 3%/level
-Monks: 3%/(level*2)
-Archers: 3%/level if a ranged weapon equipped
-Everyone else who has Critical hit: 1%/level, no ranged weapon.
+- Thieves: 2%/level if no ranged weapon equipped (ranged weapons include daggers for some reason)
+- Assassins: 3%/level
+- Monks: 3%/(level*2)
+- Archers: 3%/level if a ranged weapon equipped
+- Everyone else who has Critical hit: 1%/level, no ranged weapon.
 
 ## Damage modifiers
 
@@ -74,8 +85,21 @@ If the weapon is Ebony Blade, the half of the damage is added to the player.
 
 ## Item degradation
 
-(to do)
+``` ruby
+itm <- defender.equipped[SHIELD]
+if itm and not shieldHasAC(itm, slot) then itm <- none
+if not itm then itm <- defender.equipped[slot]
+if itm then
+   dmg <- (damage * materialStrength[itm.material] + 50) / 100
+   if itm.isArtifact then dmg <- dmg / 2
+   itm.damage(dmg)
+endif
+```
 
 ### From bashing
 
-(to do)
+``` ruby
+dmg <- damage
+if itm.isArtifact then dmg <- dmg / 2
+itm.damage(dmg)
+```
