@@ -83,6 +83,14 @@ If the weapon is Volendrung and the target is not a Knight, the target is paraly
 
 If the weapon is Ebony Blade, the half of the damage is added to the player.
 
+## Material resistance
+
+* Golems are resistant to materials below `ELVEN + (race - ICEGOLEM)`.
+* Fire demons and higher monsters are resistant to materials given in the 4-element array `@4762B`.
+* Vampires are also not resistant to silver.
+
+Successful material resistance is equivalent to a miss.
+
 ## Item degradation
 
 ``` ruby
