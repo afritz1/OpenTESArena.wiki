@@ -29,7 +29,7 @@ This is a rough list of features acting as the long-term roadmap. Features may b
 - [ ] Back-to-front transparent voxel rendering
 - [ ] Loop unrolling
 - [ ] Nearest-neighbor mipmapping
-- [ ] Occlusion culling
+- [x] Occlusion buffer
 - [ ] Projected vertex reuse
 - [ ] SSE2
 - [ ] Struct of arrays format
