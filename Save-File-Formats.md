@@ -6,7 +6,7 @@ GAMESTATE GameState; // 3559 bytes
 WORD GameLevel[0xC000];
 ```
 
-**GAMESTATE***
+**GAMESTATE**
 ``` c
 BYTE junk;
 BYTE WeatherFlags; // 0x80 precipitation, 1 rain, 2 snow
@@ -43,6 +43,14 @@ TRIGGER Triggers[64]; // 4 bytes
 BYTE TriggerCount;
 BYTE junk[136];
 ```
+
+### Important flags
+
+**Flags4**
+
+|Value|Comment|
+|---:|---|
+|`0x200`|Player is in the wilderness|
 
 ## SAVEENGN.0x
 
@@ -137,8 +145,9 @@ DWORD RandomDungeonSeed;
 WORD WildernessX, WildernessY;
 BYTE WildernessBlocks[4];
 WORD WildernessBlockX, WildernessBlockY;
-WORD someCoord[4];
-WORD PCAngle;
+WORD ReturnBlockX, ReturnBlockY;
+WORD ReturnX, ReturnY;
+WORD ReturnAngle;
 DWORD WildernessSeed;
 BYTE junk[8];
 DYNTRIGGER DynamicTriggers[8]; // 6 bytes
@@ -166,6 +175,14 @@ AQDATA ArtifactQuest; // 19 bytes
 BYTE junk1[2];
 BYTE LootRecordCount;
 ```
+
+**Flags2**
+
+|Value|Comment|
+|---:|---|
+|0x800|Player is in a dungeon|
+|0x4000|Dungeon entered from wilderness, need to return to the wilderness pos|
+
 (to be contunued)
 
 **LOOTITEM**
