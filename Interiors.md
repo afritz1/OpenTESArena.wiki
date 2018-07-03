@@ -40,7 +40,7 @@ The lock level for an interior is defined as follows (X, Y are the coordinates o
 
 ``` ruby
 getIntLockLevel() <-
-   offset <- (Y << 8) + (X << 2)
+   offset <- (Y << 8) + (X << 1)
    seed <- offset + (offset << 16)
    srand(seed)
    return random(10) + 1 # 0..9 + 1
