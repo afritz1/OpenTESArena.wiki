@@ -61,11 +61,14 @@ This is a rough list of features acting as the long-term roadmap. Features may b
 - [x] Main quest locations
 - [x] Interior locations
 - [x] Interior <-> interior transitions
-- [ ] Interior <-> exterior transitions
+- [x] Interior <-> exterior transitions
+- [ ] Exterior <-> wilderness transitions
 - [x] Premade cities
 - [x] City generation
 - [x] Dungeon generation
 - [ ] Wilderness generation
+- [x] City building names
+- [ ] Wilderness building names
 
 #### Gameplay
 - [x] Automap
