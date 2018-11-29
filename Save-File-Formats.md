@@ -97,7 +97,9 @@ WORD ActorValues[16];
 WORD HP, MaxHP, Stamina;
 BYTE misc[7];
 WORD Mana, MaxMana;
-BYTE misc2[4];
+BYTE misc2;
+BYTE face; // face index in appropriate CIF file
+BYTE misc3[2];
 INVENTORYITEM Inventory[40];
 BYTE KnownSpellCount;
 BYTE KnownSpellIDs[160];
@@ -123,6 +125,35 @@ NPC attributes are stored in the internal format, where 255 corresponds to a dis
 13 Bonus healing
 14 Charisma
 15 Bonus luck
+```
+
+**Status flags**
+```
+0x01 - diseased
+0x02 - poisoned
+0x04 - cursed
+0x08 - blessed
+0x10 - fortified
+0x20 - drunk
+0x40 - paralyzed
+0x80 - regenerating
+0x200 - being drained
+```
+
+**Active effects**
+```
+0x01 - invisible
+0x02 - a non-target
+0x04 - resistant to fire
+0x08 - resistant to cold
+0x10 - resistant to shock
+0x20 - resistant to acid
+0x40 - resistant to poison
+0x80 - levitating
+0x0200 - silenced
+0x0400 - able to absorb spells
+0x0800 - able to reflect spells
+0x1000 - resistant to spells
 ```
 (to be continued)
 
@@ -199,12 +230,12 @@ INVENTORYITEM Item; // 19 bytes
 ``` c
 BYTE SlotID;
 WORD Weight;
-BYTE Hands;
+BYTE Hands; // Also # of charges left? (could be wrong because there is `Health` field)
 BYTE Param1;
 BYTE Param2;
-WORD Health;
-WORD MaxHealth;
-DWORD Price;
+WORD Health; // Also amount of money left for King Orgnum's coffer
+WORD MaxHealth; // Also # of max charges
+DWORD Price; // Repair cost * Repair time is related to this field.
 BYTE Flags;
 BYTE X;
 BYTE Material;
@@ -361,12 +392,12 @@ Indices of custom spells have the highest bit set.
 
 **SPELLDATA**
 ``` c
-WORD Param0[3];
-WORD Param1[3];
-WORD Param2[3];
-WORD Param3[3];
-WORD Param4[3];
-WORD Param5[3];
+WORD Param0[3]; // Spell damage range start (chance)?
+WORD Param1[3]; // Spell damage range end (chance)?
+WORD Param2[3]; // Spell damage increase range start?
+WORD Param3[3]; // Spell damage increase range end?
+WORD Param4[3]; // Number of levels to spell damage increase (chance)?
+WORD Param5[3]; // Number of uses to spell damage increase?
 BYTE TargetType;
 BYTE unk;
 BYTE Element;
@@ -377,6 +408,8 @@ BYTE AffectedAttr[3]; // e.g. 'Strength'
 WORD Cost;
 char Name[33];
 ```
+
+The parameters likely depend on the spell type.
 
 ## INn.0x
 Inn room reservation.
