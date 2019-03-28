@@ -21,7 +21,7 @@ This is a rough list of features acting as the long-term roadmap. Features may b
 - [ ] Transparent sprites
 - [ ] Lights
 - [x] Night light textures
-- [ ] Distant sky (mountains, sun, clouds, stars)
+- [x] Distant sky (mountains, sun, clouds, stars)
 - [ ] Water and lava
 - [x] Y-shearing
 
