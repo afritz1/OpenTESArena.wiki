@@ -33,8 +33,8 @@ for pos in (0,4095)
              else blockList <- templeBlocks
     block <- blockList[(rnd() & 0xFF) mod len(blockList)]
     wilderness[pos] <- block
-wilderness[2016] <- 1
-wilderness[2017] <- 2
+wilderness[2015] <- 1
+wilderness[2016] <- 2
 wilderness[2079] <- 3
 wilderness[2080] <- 4
 ```
