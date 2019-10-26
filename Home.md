@@ -16,7 +16,7 @@ This is a rough list of features acting as the long-term roadmap. Features may b
 - [x] Chasms
 - [x] Doors (swinging, raising, sliding)
 - [x] Transparent walls
-- [ ] Fading walls
+- [x] Fading walls
 - [x] Sprites
 - [ ] Transparent sprites
 - [ ] Lights
