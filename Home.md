@@ -18,7 +18,7 @@ This is a rough list of features acting as the long-term roadmap. Features may b
 - [x] Transparent walls
 - [x] Fading walls
 - [x] Sprites
-- [ ] Transparent sprites
+- [x] Transparent sprites
 - [ ] Lights
 - [x] Night light textures
 - [x] Distant sky (mountains, sun, clouds, stars)
@@ -55,7 +55,7 @@ This is a rough list of features acting as the long-term roadmap. Features may b
 
 #### Level data
 - [x] Voxel data
-- [ ] Sprite data
+- [x] Sprite data
 - [x] Sound/text triggers
 - [ ] Miscellaneous (locked doors, spawn locations, loot locations, ...)
 - [x] Main quest locations
