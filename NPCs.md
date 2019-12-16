@@ -86,7 +86,7 @@ For clothing transformation, the random value `Data & 0x7fff` is used. `colorBas
 val <- seed
 for i <- 0, 16
    flag <- val & 0x8000
-   val <- ror16(val)
+   val <- rol16(val,1)
    if flag then
       block <- val & 0xF
       dest <- colorBase[i]
