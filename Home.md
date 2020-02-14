@@ -22,7 +22,7 @@ This is a rough list of features acting as the long-term roadmap. Features may b
 - [ ] Lights
 - [x] Night light textures
 - [x] Distant sky (mountains, sun, clouds, stars)
-- [ ] Water and lava
+- [x] Water and lava
 - [x] Y-shearing
 
 #### Renderer optimizations
@@ -77,7 +77,7 @@ This is a rough list of features acting as the long-term roadmap. Features may b
 - [x] Character classes
 - [ ] Character stats/traits/specials
 - [ ] Cinematics
-- [ ] Clicking in game world
+- [x] Clicking in game world
 - [ ] Collision detection
 - [ ] Jumping
 - [ ] Swimming
@@ -109,7 +109,7 @@ This is a rough list of features acting as the long-term roadmap. Features may b
 #### Other
 - [x] Modern interface mode
 - [x] Options menu
-- [ ] 3D sound
+- [x] 3D sound
 - [x] Floppy version support
 - [x] CD version support
 - [ ] Original save support
