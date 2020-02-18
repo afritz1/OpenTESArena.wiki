@@ -87,6 +87,7 @@ This is a rough list of features acting as the long-term roadmap. Features may b
 - [ ] Journal
 - [ ] Hostile NPCs
 - [ ] Wandering NPCs
+- [x] Periodic creature sounds
 - [ ] NPC name generation
 - [ ] NPC conversations
 - [ ] NPC services (bartender, blacksmith, priest, wizard)
