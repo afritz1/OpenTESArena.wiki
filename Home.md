@@ -19,7 +19,7 @@ This is a rough list of features acting as the long-term roadmap. Features may b
 - [x] Fading walls
 - [x] Sprites
 - [x] Transparent sprites
-- [ ] Lights
+- [x] Lights
 - [x] Night light textures
 - [x] Distant sky (mountains, sun, clouds, stars)
 - [x] Water and lava
