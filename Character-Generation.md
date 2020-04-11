@@ -65,3 +65,7 @@ function pc::initStats() <-
 ```
 
 Attribute values are stored in an array `@39cf3`. There are 16 8-byte subarrays for males and females of each of 8 races, followed by guard stats (9 entries), followed by 24 entries for each monster type.
+
+## Health roll
+Max health is rolled before bonus points are distributed. +25 is then added to this roll.
+Although adding bonus points to Endurance to increase the health bonus value doesn't change character health displayed on this screen, the change does take effect once the game starts.
