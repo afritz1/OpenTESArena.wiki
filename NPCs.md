@@ -110,7 +110,7 @@ FFh Iron Golem: None
 2Ah Medusa: Medusa's Gaze
 10h Vampire: Fireball
 1Ch Lich: Lightning
-(from here the 6-element array for the final boss starts)
+(From the next byte is the 6-element array for the final boss's spell IDs)
 
 CreatureSpellUnknowns
 3h Wraith
