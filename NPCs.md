@@ -66,7 +66,7 @@ For other enemy-types, the following is done. "creatureID" is a 0-based byte for
       npcData->KnownSpellCount = 1;
       npcData->KnownSpellIDs[0] = 0xc; // Ice Bolt
       *(byte *)(npcData + 8) = 0xff; // Unknown (number of spell casts? 0xFF for infinite?)
-      *(byte *)(npcData + 5) = 6; // Caster level?
+      *(byte *)(npcData + 5) = 6; // Unknown (caster level?)
     }
     if (creatureID == 0xB) { // Ghost
       npcData->KnownSpellCount = 1;
