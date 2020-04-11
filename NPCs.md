@@ -74,7 +74,7 @@ For other enemy-types, the following is done. "creatureID" is a 0-based byte for
       *(byte *)(npcData + 8) = 0xff; // Unknown
       *(byte *)(npcData + 5) = 5; // Unknown
     }
-    if (creatureID == 10) { // Hell Hound
+    if (creatureID == 0xA) { // Hell Hound
       npcData->KnownSpellCount = 1;
       npcData->KnownSpellIDs[0] = 0x10; // Fireball
       *(byte *)(npcData + 8) = 0xff; // Unknown
