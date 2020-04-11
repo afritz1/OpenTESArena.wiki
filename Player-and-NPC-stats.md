@@ -48,7 +48,7 @@ uint GetMaxSpellPoints(NPCDATA* npcData, uint currentIntelligence)
 }
 ```
 
-The "SpellPointModifiers" array location for aExeStrings.txt is 0x40110. For acdExeStrings.txt it is 0x40750. It looks like:
+The "SpellPointModifiers" array location for `aExeStrings.txt` is `0x40110`. For `acdExeStrings.txt` it is `0x40750`. It looks like:
 
 ```
 SpellPointModifiers
