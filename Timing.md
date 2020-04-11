@@ -12,6 +12,8 @@ The length of a tick in real-world time depends on the CPU speed.
 "Game speed SLOWER."
 "Pixelation toggled."
 "Normal roll."
+"Severe roll."
+"Cross hatch."
 "Artifact Quest now possible."
 
 15 ticks:
