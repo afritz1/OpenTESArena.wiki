@@ -101,15 +101,15 @@ CreatureKnownSpellCounts
 6h Final boss (unused?)
 
 CreatureKnownSpellIDs
-10h Wraith spell: Fireball
-1Ch Homonculus spell: Lightning
-FFh Ice Golem spell: None
-1Ch Stone Golem spell: Lightning
-FFh Iron Golem spell: None
-23h Fire Daemon spell: Fire Storm
-2Ah Medusa spell: Medusa's Gaze
-10h Vampire spell: Fireball
-1Ch Lich spell: Lightning
+10h Wraith: Fireball
+1Ch Homonculus: Lightning
+FFh Ice Golem: None
+1Ch Stone Golem: Lightning
+FFh Iron Golem: None
+23h Fire Daemon: Fire Storm
+2Ah Medusa: Medusa's Gaze
+10h Vampire: Fireball
+1Ch Lich: Lightning
 (no entry for the final boss)
 
 CreatureSpellUnknowns
