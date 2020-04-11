@@ -6,7 +6,7 @@ void LookAtLock(ushort lockDifficulty)
   if (TopOfScreenTextCounter == 0 || TopOfScreenText != "Failure...")
   {
     ushort lockpickingChance;
-    AttemptLockpick(lockDifficulty, &lockpickingChance);
+    AttemptLockpick(lockDifficulty, lockpickingChance);
     lockpickingChance /= 5;
     int index = lockpickingChance - 6;
     if (lockpickingChance < 6)
