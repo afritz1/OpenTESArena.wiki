@@ -4,7 +4,7 @@ The length of time messages shown at the top of the screen are shown varies per 
 
 A new message can be made to display while a previous one is still showing, which will reset the timer to the new message's value. The one exception is messages for showing lock difficulties. If the last top-of-screen message was "Failure...", these will not show until the timer has reached 0.
 
-The length of a tick in real-world time depends on the CPU speed.
+The length of a tick in real-world time depends on CPU speed.
 
 10 ticks:
 "Game speed FASTER."
