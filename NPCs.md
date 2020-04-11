@@ -39,7 +39,104 @@ The monster races are 1-based. The lists below are indexed by `race - 1`. There 
 * Blood: byte array `@4762F` (index into animation list `@42EFC`)
 * Disease chance: signed byte array `@42212`. Negative values have special meaning.
 
-TODO: spells and regeneration
+## Spell assignment
+
+For the final boss, `npcData->KnownSpellCount` is set to 6, and a byte-array `@421F9` is used for assigning to `npcData->KnownSpellIDs`. These IDs (0-based) match the order of the spells as seen in the "SPELLS" files, such as `SPELLS.LST`.
+
+```
+@421F9
+6h       Wizard's Fire
+Ch       Ice Bolt
+14h      Wyvern's Sting
+1Ch      Lightning
+20h      Far Silence
+3Fh      Spell Drain
+```
+
+For other enemy-types, the following is done. "creatureID" is a 0-based byte for the enemy index. "npcData" is a pointer to an NPCDATA structure.
+
+```
+  if (creatureID != 0x23) { // If not the final boss
+    if (npcData->Race == 0x16 || npcData->Race == 0x0E || npcData->Race == 0x17) // If Vampire, Troll or Lich
+    {
+      AddRegeneration(); // TODO: Parameters passed to this function differ for these three enemy types
+    }
+    npcData->KnownSpellCount = 0;
+    if (creatureID == 4) { // Snow Wolf
+      npcData->KnownSpellCount = 1;
+      npcData->KnownSpellIDs[0] = 0xc; // Ice Bolt
+      *(byte *)(npcData + 8) = 0xff; // Unknown
+      *(byte *)(npcData + 5) = 6; // Caster level?
+    }
+    if (creatureID == 0xB) { // Ghost
+      npcData->KnownSpellCount = 1;
+      npcData->KnownSpellIDs[0] = 0x3f; // Spell Drain
+      *(byte *)(npcData + 8) = 0xff; // Unknown
+      *(byte *)(npcData + 5) = 5; // Caster level?
+    }
+    if (creatureID == 10) { // Hell Hound
+      npcData->KnownSpellCount = 1;
+      npcData->KnownSpellIDs[0] = 0x10; // Fireball
+      *(byte *)(npcData + 8) = 0xff; // Unknown
+      *(byte *)(npcData + 5) = 6; // Caster level?
+    }
+    if (creatureID >= 0xE) { // Wraith or higher
+      npcData->KnownSpellCount = CreatureKnownSpellCounts[creatureID]; // Byte-array at @421E6
+      npcData->KnownSpellIDs[0] = CreatureKnownSpellIDs[creatureID]; // Byte-array at @421F0
+     *(byte *)(npcData + 8) = CreatureSpellUnknowns[creatureID]; // Byte-array at @42209
+     *(byte *)(npcData + 5) = CreatureSpellUnknowns2[creatureID]; // Caster levels? Byte-array at @421FF
+    }
+  }
+
+CreatureKnownSpellCounts
+1h Wraith
+1h Homonculus
+0h Ice Golem
+1h Stone Golem
+0h Iron Golem
+1h Fire Daemon
+1h Medusa
+1h Vampire
+1h Lich
+6h Final boss (unused?)
+
+CreatureKnownSpellIDs
+10h Wraith spell: Fireball
+1Ch Homonculus spell: Lightning
+FFh Ice Golem spell: None
+1Ch Stone Golem spell: Lightning
+FFh Iron Golem spell: None
+23h Fire Daemon spell: Fire Storm
+2Ah Medusa spell: Medusa's Gaze
+10h Vampire spell: Fireball
+1Ch Lich spell: Lightning
+(no entry for the final boss)
+
+CreatureSpellUnknowns
+3h Wraith
+5h Homonculus
+0h Ice Golem
+3h Stone Golem
+0h Iron Golem
+5h Fire Daemon
+5h Medusa
+5h Vampire
+5h Lich
+5h Final boss (unused?)
+
+CreatureSpellUnknowns2 (caster levels?)
+Bh Wraith
+Ch Homonculus
+0h Ice Golem
+Eh Stone Golem
+0h Iron Golem
+10h Fire Daemon
+11h Medusa
+12h Vampire
+13h Lich
+13h Final boss (unused?)
+```
+TODO: spells for enemy humanoids, regeneration/ability details
 
 Creature experience is calculated as `baseExperience + maxHP * experienceMultiplier`.
 
