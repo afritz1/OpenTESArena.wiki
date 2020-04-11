@@ -8,7 +8,7 @@ void LookAtLock(ushort lockDifficulty)
     ushort lockpickingChance;
     GetLockpickingChance(lockDifficulty, &lockpickingChance);
     lockpickingChance /= 5;
-    uint index = lockpickingChance - 6;
+    int index = lockpickingChance - 6;
     if (lockpickingChance < 6)
     {
       index = 0;
@@ -38,7 +38,7 @@ bool AttemptLockpick(ushort lockpickDifficulty, ushort& lockPickingChance)
 {
   byte playerSkill = Convert255ValueTo100Value(PlayerCurrentIntelligence + PlayerCurrentAgility);
   int chanceOfSuccess = ((playerSkill / LockpickingDivisors[PlayerClass & ID_Mask] * (PlayerLevel + 1)) * 100) / (lockpickingDifficulty * 100);
-  uint random = Random() % 100;
+  int random = Random() % 100;
   if (chanceOfSuccess < 0)
   {
     chanceOfSuccess = 0;
