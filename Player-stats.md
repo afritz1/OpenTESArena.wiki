@@ -1,5 +1,5 @@
 ## Health on generation
-Health for the player is rolled in character generation as follows. In player character generation, 25 is added to this value.
+Health for the player is rolled in character generation as follows. 25 is then added to this value.
 ```
 void GetStartingHealth(NPCDATA* npcData)
 {
