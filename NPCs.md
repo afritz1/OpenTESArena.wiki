@@ -65,26 +65,26 @@ For other enemy-types, the following is done. "creatureID" is a 0-based byte for
     if (creatureID == 4) { // Snow Wolf
       npcData->KnownSpellCount = 1;
       npcData->KnownSpellIDs[0] = 0xc; // Ice Bolt
-      *(byte *)(npcData + 8) = 0xff; // Unknown
+      *(byte *)(npcData + 8) = 0xff; // Unknown (number of spell casts? 0xFF for infinite?)
       *(byte *)(npcData + 5) = 6; // Caster level?
     }
     if (creatureID == 0xB) { // Ghost
       npcData->KnownSpellCount = 1;
       npcData->KnownSpellIDs[0] = 0x3f; // Spell Drain
       *(byte *)(npcData + 8) = 0xff; // Unknown
-      *(byte *)(npcData + 5) = 5; // Caster level?
+      *(byte *)(npcData + 5) = 5; // Unknown
     }
     if (creatureID == 10) { // Hell Hound
       npcData->KnownSpellCount = 1;
       npcData->KnownSpellIDs[0] = 0x10; // Fireball
       *(byte *)(npcData + 8) = 0xff; // Unknown
-      *(byte *)(npcData + 5) = 6; // Caster level?
+      *(byte *)(npcData + 5) = 6; // Unknown
     }
     if (creatureID >= 0xE) { // Wraith or higher
       npcData->KnownSpellCount = CreatureKnownSpellCounts[creatureID]; // Byte-array at @421E6
       npcData->KnownSpellIDs[0] = CreatureKnownSpellIDs[creatureID]; // Byte-array at @421F0
      *(byte *)(npcData + 8) = CreatureSpellUnknowns[creatureID]; // Byte-array at @42209
-     *(byte *)(npcData + 5) = CreatureSpellUnknowns2[creatureID]; // Caster levels? Byte-array at @421FF
+     *(byte *)(npcData + 5) = CreatureSpellUnknowns2[creatureID]; // Byte-array at @421FF
     }
   }
 
@@ -112,7 +112,7 @@ FFh Iron Golem: None
 1Ch Lich: Lightning
 (From the next byte is the 6-element array for the final boss's spell IDs)
 
-CreatureSpellUnknowns
+CreatureSpellUnknowns (numbers of spell casts?)
 3h Wraith
 5h Homonculus
 0h Ice Golem
