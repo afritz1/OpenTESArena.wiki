@@ -81,10 +81,10 @@ For other enemy-types, the following is done. "creatureID" is a 0-based byte for
       *(byte *)(npcData + 5) = 6; // Unknown
     }
     if (creatureID >= 0xE) { // Wraith or higher
-      npcData->KnownSpellCount = CreatureKnownSpellCounts[creatureID]; // Byte-array at @421E6
-      npcData->KnownSpellIDs[0] = CreatureKnownSpellIDs[creatureID]; // Byte-array at @421F0
-     *(byte *)(npcData + 8) = CreatureSpellUnknowns[creatureID]; // Byte-array at @42209
-     *(byte *)(npcData + 5) = CreatureSpellUnknowns2[creatureID]; // Byte-array at @421FF
+      npcData->KnownSpellCount = CreatureKnownSpellCounts[creatureID]; // Byte-array @421E6
+      npcData->KnownSpellIDs[0] = CreatureKnownSpellIDs[creatureID]; // Byte-array @421F0
+     *(byte *)(npcData + 8) = CreatureSpellUnknowns[creatureID]; // Byte-array @42209
+     *(byte *)(npcData + 5) = CreatureSpellUnknowns2[creatureID]; // Byte-array @421FF
     }
   }
 
