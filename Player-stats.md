@@ -1,5 +1,5 @@
 ## Health on generation
-Health for the player and NPCs is rolled in character generation or enemy instantiation as follows. In player character generation, 25 is added to this value.
+Health for the player is rolled in character generation as follows. In player character generation, 25 is added to this value.
 ```
 void GetStartingHealth(NPCDATA* npcData)
 {
@@ -16,7 +16,7 @@ void GetStartingHealth(NPCDATA* npcData)
 ```
 
 ## Maximum spell points
-Maximum spell points for the player and NPCs are obtained as follows:
+Maximum spell points for the player is obtained as follows:
 ```
 uint GetMaxSpellPoints(NPCDATA* npcData, uint currentIntelligence)
 {
