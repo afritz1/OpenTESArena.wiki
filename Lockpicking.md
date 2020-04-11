@@ -36,11 +36,6 @@ void LookAtLock(ushort lockDifficulty)
 // The same function is used both to get the chance of success for showing the lockpicking message and for actual attempts.
 bool AttemptLockpick(ushort lockpickDifficulty, ushort& lockPickingChance)
 {
-  uint uVar1;
-  uint uVar2;
-  
-  Startup_CallLoad0xaea0WithAX(DAT_4b80_0ffa);
-  Startup_CallLoadaea2WithAX(DAT_4b80_1002);
   byte playerSkill = Convert255ValueTo100Value(PlayerCurrentIntelligence + PlayerCurrentAgility);
   int chanceOfSuccess = ((playerSkill / LockpickingDivisors[PlayerClass & ID_Mask] * (PlayerLevel + 1)) * 100) / (lockpickingDifficulty * 100);
   uint random = Random() % 100;
