@@ -68,4 +68,4 @@ Attribute values are stored in an array `@39cf3`. There are 16 8-byte subarrays 
 
 ## Health roll
 Max health is rolled before bonus points are distributed. +25 is then added to this roll.
-Although adding bonus points to Endurance to increase the health bonus value doesn't change character health displayed on this screen, the change does take effect once the game starts.
+Although adding bonus points to Endurance to increase the health bonus value doesn't change the character health displayed during character generation, the change can be seen to have taken effect once character generation is over.
