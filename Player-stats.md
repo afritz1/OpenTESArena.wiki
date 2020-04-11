@@ -1,5 +1,22 @@
-### Maximum spell points
-Maximum spell points for the player are obtained as follows:
+## Health on generation
+Health for the player and NPCs is rolled in character generation or enemy instantiation as follows. In player character generation, 25 is added to this value.
+```
+void GetStartingHealth(NPCDATA* npcData)
+{
+  int health = Roll(HealthDice[npcData->Class] & ID_MASK)); // Get a value between min and max
+  health = health + npcData->BonusHealth;
+  if (health == 0)
+  {
+    health = 1;
+  }
+  npcData->currentHealth = health;
+  npcData->maxHealth = health;
+  return;
+}
+```
+
+## Maximum spell points
+Maximum spell points for the player and NPCs are obtained as follows:
 ```
 uint GetMaxSpellPoints(NPCDATA* npcData, uint currentIntelligence)
 {
