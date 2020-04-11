@@ -47,7 +47,8 @@ bool AttemptLockpick(ushort lockpickDifficulty, ushort& lockPickingChance)
   {
     chanceOfSuccess = 100;
   }
-  if (chanceOfSuccess < random) {
+  if (chanceOfSuccess < random)
+  {
     return true; // Lockpick failed
   }
   return false; // Lockpick succeeded
