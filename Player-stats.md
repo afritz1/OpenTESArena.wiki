@@ -3,7 +3,7 @@ Health for the player is rolled in character generation as follows. 25 is then a
 ```C++
 void GetStartingHealth(NPCDATA* npcData)
 {
-  int health = Roll(HealthDice[npcData->Class] & ID_MASK)); // Get a value between min and max
+  unsigned int health = Roll(HealthDice[npcData->Class] & ID_MASK)); // Get a value between min and max
   health = health + npcData->BonusHealth;
   if (health == 0)
   {
@@ -17,14 +17,14 @@ void GetStartingHealth(NPCDATA* npcData)
 
 ## Maximum spell points
 Maximum spell points for the player is obtained as follows:
-```
-uint GetMaxSpellPoints(NPCDATA* npcData, uint currentIntelligence)
+```C
+unsigned int GetMaxSpellPoints(NPCDATA* npcData, uint currentIntelligence)
 {
     // See the wiki page on "Save File Formats" for the NPCDATA structure
-    byte class = npcData->class; // Get the character class
+    unsigned char class = npcData->class; // Get the character class
 
     // Default of 0 spell points. (For non-spellcasters)
-    uint spellPoints = 0;
+    int spellPoints = 0;
 
     // If class is a spellcaster and not a sorcerer
     if ((class & SPELLCASTER_MASK != 0) && (class != 0x23))
