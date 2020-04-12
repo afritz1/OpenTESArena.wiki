@@ -55,7 +55,7 @@ Ch       Ice Bolt
 
 For other enemy-types, the following is done. "creatureID" is a 0-based byte for the enemy index. "npcData" is a pointer to an NPCDATA structure.
 
-```
+```C
   if (creatureID != 0x23) { // If not the final boss
     if (npcData->Race == 0x16 || npcData->Race == 0x0E || npcData->Race == 0x17) // If Vampire, Troll or Lich
     {
@@ -65,29 +65,31 @@ For other enemy-types, the following is done. "creatureID" is a 0-based byte for
     if (creatureID == 4) { // Snow Wolf
       npcData->KnownSpellCount = 1;
       npcData->KnownSpellIDs[0] = 0xc; // Ice Bolt
-      *(byte *)(npcData + 8) = 0xff; // Unknown (number of spell casts? 0xFF for infinite?)
-      *(byte *)(npcData + 5) = 6; // Unknown (caster level?)
+      *(unsigned char *)(npcData + 8) = 0xff; // Unknown (number of spell casts? 0xFF for infinite?)
+      *(unsigned char *)(npcData + 5) = 6; // Unknown (caster level?)
     }
     if (creatureID == 0xB) { // Ghost
       npcData->KnownSpellCount = 1;
       npcData->KnownSpellIDs[0] = 0x3f; // Spell Drain
-      *(byte *)(npcData + 8) = 0xff; // Unknown
-      *(byte *)(npcData + 5) = 5; // Unknown
+      *(unsigned char *)(npcData + 8) = 0xff; // Unknown
+      *(unsigned char *)(npcData + 5) = 5; // Unknown
     }
     if (creatureID == 0xA) { // Hell Hound
       npcData->KnownSpellCount = 1;
       npcData->KnownSpellIDs[0] = 0x10; // Fireball
-      *(byte *)(npcData + 8) = 0xff; // Unknown
-      *(byte *)(npcData + 5) = 6; // Unknown
+      *(unsigned char *)(npcData + 8) = 0xff; // Unknown
+      *(unsigned char *)(npcData + 5) = 6; // Unknown
     }
     if (creatureID >= 0xE) { // Wraith or higher
       npcData->KnownSpellCount = CreatureKnownSpellCounts[creatureID]; // Byte-array @421E6
       npcData->KnownSpellIDs[0] = CreatureKnownSpellIDs[creatureID]; // Byte-array @421F0
-     *(byte *)(npcData + 8) = CreatureSpellUnknowns[creatureID]; // Byte-array @42209
-     *(byte *)(npcData + 5) = CreatureSpellUnknowns2[creatureID]; // Byte-array @421FF
+     *(unsigned char *)(npcData + 8) = CreatureSpellUnknowns[creatureID]; // Byte-array @42209
+     *(unsigned char *)(npcData + 5) = CreatureSpellUnknowns2[creatureID]; // Byte-array @421FF
     }
   }
+```
 
+```
 CreatureKnownSpellCounts
 1h Wraith
 1h Homonculus
@@ -136,6 +138,7 @@ Eh Stone Golem
 13h Lich
 13h Final boss (unused?)
 ```
+
 TODO: spells for enemy humanoids, regeneration/ability details
 
 Creature experience is calculated as `baseExperience + maxHP * experienceMultiplier`.
