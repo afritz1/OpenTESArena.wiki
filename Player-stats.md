@@ -1,6 +1,6 @@
 ## Health on generation
 Health for the player is rolled in character generation as follows. 25 is then added to this value.
-```
+```C++
 void GetStartingHealth(NPCDATA* npcData)
 {
   int health = Roll(HealthDice[npcData->Class] & ID_MASK)); // Get a value between min and max
