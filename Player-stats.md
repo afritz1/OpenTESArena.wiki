@@ -106,7 +106,7 @@ void DeriveStats(NPCSTATS* npcStats)
   npcStats->BonusAC = agilityMod;
 
   // Speed-related
-  *(short *)(npcStats + 0x4d) = (0x10c - npcStats->CurrentSpeed) / 0x19; // npcStats + 0x4d is unknown
+  *(short *)(npcStats + 0x4d) = (0x10c - npcStats->CurrentSpeed) / 0x19; // Unknown
 
   // Endurance-related
   int enduranceMod = (npcStats->CurrentEndurance - 0x74) / 0x19;
