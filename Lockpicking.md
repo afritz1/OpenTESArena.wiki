@@ -1,11 +1,11 @@
 ## Looking at a lock & lockpick formula
 
-```C++
-void LookAtLock(ushort lockDifficulty)
+```C
+void LookAtLock(unsigned short lockDifficulty)
 {
   if (TopOfScreenTextCounter == 0 || TopOfScreenText != "Failure...")
   {
-    ushort lockpickingChance;
+    unsigned short lockpickingChance;
     AttemptLockpick(lockDifficulty, lockpickingChance);
     lockpickingChance /= 5;
     int index = lockpickingChance - 6;
@@ -18,7 +18,7 @@ void LookAtLock(ushort lockDifficulty)
       index = 12;
     }
     
-    string displayString;
+    char[] displayString;
     if (lockDifficulty >= 20)
     {
       displayString = "This is a magically held lock...";
@@ -34,11 +34,11 @@ void LookAtLock(ushort lockDifficulty)
 }
 
 // The same function is used both to get the chance of success for showing the lockpicking message and for actual attempts.
-bool AttemptLockpick(ushort lockpickDifficulty, ushort& lockPickingChance)
+bool AttemptLockpick(unsigned short lockpickDifficulty, unsigned short& lockPickingChance)
 {
-  byte playerSkill = Convert255ValueTo100Value(PlayerCurrentIntelligence + PlayerCurrentAgility);
+  unsigned char playerSkill = Convert255ValueTo100Value(PlayerCurrentIntelligence + PlayerCurrentAgility);
   int chanceOfSuccess = ((playerSkill / LockpickingDivisors[PlayerClass & ID_Mask] * (PlayerLevel + 1)) * 100) / (lockpickingDifficulty * 100);
-  int random = Random() % 100;
+  int random = rand() % 100;
   if (chanceOfSuccess < 0)
   {
     chanceOfSuccess = 0;
