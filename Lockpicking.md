@@ -1,6 +1,6 @@
 ## Looking at a lock & lockpick formula
 
-```
+```C++
 void LookAtLock(ushort lockDifficulty)
 {
   if (TopOfScreenTextCounter == 0 || TopOfScreenText != "Failure...")
