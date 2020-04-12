@@ -79,7 +79,7 @@ SpellPointModifiers
 ```
 
 ## Maximum stamina
-Maximum stamina (fatigue) for the player is obtained as follows:
+Maximum stamina for the player is obtained as follows:
 ```C
 npcStats->Stamina = (npcStats->CurrentStrength + npcStats->CurrentEndurance) * 64;
 ```
