@@ -16,7 +16,7 @@ void GetStartingHealth(NPCDATA* npcData)
 ```
 
 ## Maximum spell points
-Maximum spell points for the player is obtained as follows:
+Maximum spell points are obtained as follows:
 ```C
 unsigned int GetMaxSpellPoints(NPCDATA* npcData, uint currentIntelligence)
 {
@@ -76,6 +76,12 @@ SpellPointModifiers
       02 Healer
       00 Nightblade
       FF Bard // Unused
+```
+
+## Maximum stamina
+Maximum stamina (fatigue) for the player is obtained as follows:
+```C
+npcStats->Stamina = (npcStats->CurrentStrength + npcStats->CurrentEndurance) * 64;
 ```
 
 ## Derived stats
