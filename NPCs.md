@@ -173,7 +173,7 @@ The weapon sprite array is located `@45D97`
 Humanoids do not have the death animation, they are replaced with a 'corpse' sprite (`ITEM 2`).
 
 ### Max Health
-Humanoids roll for max health in the same manner as the player, using the same per-class health dice. However, instead of having 25 added to the total as the player does in character generation, they roll their level + 1 times.
+Humanoids roll for max health in the same manner as the player, using the same per-class health dice. However, instead of having 25 added to the total as the player does in character generation, they roll their level + 1 times. (TODO: Needs more research)
 
 ## Townsfolk
 
