@@ -248,9 +248,9 @@ void SetHumanoidEXP(NPCSTATS* npcStats)
 }
 
 HumanoidExpModifiers `@43591`
-0Fh // Mage
-14h // Thief
-19h // Warrior
+0Fh // Mage-type
+14h // Thief-type
+19h // Warrior-type
 ```
 
 ## Townsfolk
