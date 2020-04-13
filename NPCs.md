@@ -227,6 +227,32 @@ Humanoids do not have the death animation, they are replaced with a 'corpse' spr
 ### Max Health
 Humanoids roll for max health in the same manner as the player, using the same per-class health dice. However, instead of having 25 added to the total as the player does in character generation, they roll their level + 1 times. (TODO: Needs more research)
 
+### Experience
+Humanoid experience values are calculated as follows. Note that this function appears to not work as intended because the class value does not have `ID_MASK` applied to it, resulting in every class getting the "warrior-type" multiplier.:
+```C
+void SetHumanoidEXP(NPCSTATS* npcStats)
+{
+  unsigned char class = npcStats->Class;
+  int index = 0;
+  if (class > 5) // Not a mage-type class
+  {
+    index = 1;
+    if (class > 12) // Not a thief-type class
+    {
+      index = 2;
+    }
+  }
+  unsigned char level = npcStats->Level;
+  npcStats->Experience = (level * level * HumanoidExpModifiers[index]);
+  return;
+}
+
+HumanoidExpModifiers `@43591`
+0Fh // Mage
+14h // Thief
+19h // Warrior
+```
+
 ## Townsfolk
 
 Townsfolk do not have NPC properties. They are dying with a single hit, yielding 1..4 gold and corresponding message.
