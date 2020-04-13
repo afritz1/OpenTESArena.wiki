@@ -228,7 +228,7 @@ Humanoids do not have the death animation, they are replaced with a 'corpse' spr
 Humanoids roll for max health in the same manner as the player, using the same per-class health dice. However, instead of having 25 added to the total as the player does in character generation, they roll their level + 1 times. (TODO: Needs more research)
 
 ### Experience
-Humanoid experience values are calculated as follows. Note that this function appears to not work as intended because the class value does not have `ID_MASK` applied to it, resulting in every class getting the "warrior-type" multiplier.:
+Humanoid experience values are calculated as follows. Note that this function appears to not work as intended because the class value does not have `ID_MASK` applied to it, resulting in every class getting the "warrior type" multiplier.:
 ```C
 void SetHumanoidEXP(NPCSTATS* npcStats)
 {
@@ -248,9 +248,9 @@ void SetHumanoidEXP(NPCSTATS* npcStats)
 }
 
 HumanoidExpModifiers `@43591`
-0Fh // Mage-type
-14h // Thief-type
-19h // Warrior-type
+0Fh // Mage type
+14h // Thief type
+19h // Warrior type
 ```
 
 ## Townsfolk
