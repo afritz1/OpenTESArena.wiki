@@ -130,7 +130,7 @@ void DeriveStats(NPCSTATS* npcStats)
   *(char *)(npcStats + 0x5f) = ((npcStats->CurrentWillpower + npcStats->CurrentEndurance) + 0x200) / 0x400; // Unknown
   *(char *)(npcStats + 0x6a) = ((npcStats->CurrentStrength + npcStats->CurrentIntelligence) + 0x400) / 0x800; // Unknown
   *(char *)(npcStats + 0x62) = (npcStats->CurrentEndurance) >> 2; // Unknown
-  *(char *)(npcStats + 0x64) = npcStats->MagicDefense; // Unknown
+  npcStats->ParalysisAndPoisonResist = npcStats->MagicDefense;
 
   return;
 }
