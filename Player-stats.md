@@ -127,10 +127,10 @@ void DeriveStats(NPCSTATS* npcStats)
   npcStats->Bonus Luck = ((npcStats->CurrentLuck - 0x74) / 0x19) * 2;
 
   // Other
-  *(char *)(npcStats + 0x5f) = ((npcStats->CurrentWillpower + npcStats->CurrentEndurance) + 0x200) / 0x400; // Unknown
-  *(char *)(npcStats + 0x6a) = ((npcStats->CurrentStrength + npcStats->CurrentIntelligence) + 0x400) / 0x800; // Unknown
-  *(char *)(npcStats + 0x62) = (npcStats->CurrentEndurance) >> 2; // Unknown
-  npcStats->ParalysisAndPoisonDefense = npcStats->MagicDefense; // npcStats + 0x64
+  *(char *)(npcStats + 0x5f) = (npcStats->CurrentWillpower + npcStats->CurrentEndurance + 0x200) / 0x400; // Unknown
+  *(char *)(npcStats + 0x6a) = (npcStats->CurrentStrength + npcStats->CurrentIntelligence + 0x400) / 0x800; // Unknown
+  npcStats->ParalysisAndPoisonResist = npcStats->CurrentEndurance >> 2; // npcStats + 0x62
+  *(char *)(npcStats + 0x64) = npcStats->MagicDefense; // Unknown
 
   return;
 }
