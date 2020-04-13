@@ -161,7 +161,7 @@ void DeriveStats(NPCSTATS* npcStats)
   npcStats->CarryLimit = npcStats->CurrentStrength * 2;
 
   // Intelligence-related
-  int intelligence = Convert255Valueto100(npcStats->CurrentIntelligence);
+  int intelligence = Convert256Valueto100Value(npcStats->CurrentIntelligence);
   int spellPoints = GetSpellPoints(npcStats, intelligence);
   npcStats->MaxSpellPoints = spellPoints;
   *(short *)(npcStats + 0x3d) = spellPoints; // Unknown
