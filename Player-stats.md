@@ -84,7 +84,7 @@ Maximum stamina for the player (as stored internally) is obtained as follows:
 npcStats->Stamina = (npcStats->CurrentStrength + npcStats->CurrentEndurance) * 64;
 ```
 
-## Maximum stamina
+## Home city ID
 Home city ID for the player and enemy humanoids is obtained as follows:
 ```C
 void SetHomeCity(NPCSTATS* npcStats)
