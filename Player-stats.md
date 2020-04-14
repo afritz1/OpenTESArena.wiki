@@ -83,3 +83,17 @@ Maximum stamina for the player (as stored internally) is obtained as follows:
 ```C
 npcStats->Stamina = (npcStats->CurrentStrength + npcStats->CurrentEndurance) * 64;
 ```
+
+## Maximum stamina
+Home city ID for the player and enemy humanoids is obtained as follows:
+```C
+void SetHomeCity(NPCSTATS* npcStats)
+{
+  int maximum = 32;
+  if (npcStats->Race == 7) { // Argonian
+    maximum = 31;
+  }
+  int random = GetRandomBetween0AndMaximum(maximum);
+  npcStats->HomeCityID = npc->Race * 32 + random;
+  return;
+}
