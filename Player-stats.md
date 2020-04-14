@@ -93,7 +93,7 @@ void SetHomeCity(NPCSTATS* npcStats)
   if (npcStats->Race == 7) { // Argonian
     maximum = 31;
   }
-  int random = GetRandomBetween0AndMaximum(maximum);
+  int random = GetRandomBetween0AndMaximum(maximum); // Gets a random value between 0 and "maximum"
   npcStats->HomeCityID = npc->Race * 32 + random;
   return;
 }
