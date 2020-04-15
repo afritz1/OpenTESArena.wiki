@@ -16,7 +16,7 @@ void GetStartingHealth(NPCDATA* npcData)
 ```
 
 ## Maximum spell points
-Maximum spell points are obtained as follows:
+Maximum spell points for the player and NPCs is obtained as follows:
 ```C
 unsigned int GetMaxSpellPoints(NPCDATA* npcData, uint currentIntelligence)
 {
@@ -79,13 +79,13 @@ SpellPointModifiers
 ```
 
 ## Maximum stamina
-Maximum stamina for the player (as stored internally) is obtained as follows:
+Maximum stamina for the player and NPCs (as stored internally) is obtained as follows:
 ```C
 npcStats->Stamina = (npcStats->CurrentStrength + npcStats->CurrentEndurance) * 64;
 ```
 
 ## Home city ID
-Home city ID for the player and enemy humanoids is obtained as follows:
+Home city ID for the player and NPC humanoids is obtained as follows:
 ```C
 void SetHomeCity(NPCSTATS* npcStats)
 {
@@ -97,3 +97,55 @@ void SetHomeCity(NPCSTATS* npcStats)
   npcStats->HomeCityID = npc->Race * 32 + random;
   return;
 }
+
+## Derived stats
+Derived stats for the player and NPCs are obtained as follows:
+```C
+void DeriveStats(NPCSTATS* npcStats)
+{
+  // Strength-related
+  npcStats->DamageBonus = (npcStats->CurrentStrength - 0x7a) / 0xd;
+  npcStats->CarryLimit = npcStats->CurrentStrength * 2;
+
+  // Intelligence-related
+  int intelligence = Convert256Valueto100Value(npcStats->CurrentIntelligence);
+  int spellPoints = GetSpellPoints(npcStats, intelligence);
+  npcStats->MaxSpellPoints = spellPoints;
+  *(short *)(npcStats + 0x3d) = spellPoints; // Unknown
+  *(short *)(npcStats + 0x3f) = npcStats->CurrentIntelligence - 0x80; // Unknown
+  
+  // Willpower-related
+  int willpowerMod = npcStats->CurrentWillpower - 0x80;
+  npcStats->MagicDefense = -(willpowerMod);
+  *(short *)(npcStats + 0x45) = willpowerMod >> 1; // Unknown
+
+  // Agility-related
+  int agilityMod = npcStats->CurrentAgility - 0x80;
+  npcStats->AttackBonus = agilityMod;
+  npcStats->DefenseBonus = agilityMod;
+  npcStats->BonusAC = agilityMod;
+
+  // Speed-related
+  *(short *)(npcStats + 0x4d) = (0x10c - npcStats->CurrentSpeed) / 0x19; // Unknown
+
+  // Endurance-related
+  int enduranceMod = (npcStats->CurrentEndurance - 0x74) / 0x19;
+  npcStats->BonusHealth = enduranceMod;
+  npcStats->BonusHealing = enduranceMod;
+  *(short *)(npcStats + 0x51) = npcStats->CurrentEndurance * 2; // Unknown
+
+  // Personality-related
+  npcStats->Charisma = npcStats->CurrentPersonality - 0x74;
+
+  // Luck-related
+  npcStats->Bonus Luck = ((npcStats->CurrentLuck - 0x74) / 0x19) * 2;
+
+  // Other
+  *(char *)(npcStats + 0x5f) = (npcStats->CurrentWillpower + npcStats->CurrentEndurance + 0x200) / 0x400; // Unknown
+  *(char *)(npcStats + 0x6a) = (npcStats->CurrentStrength + npcStats->CurrentIntelligence + 0x400) / 0x800; // Unknown
+  npcStats->PoisonSavingThrow = npcStats->CurrentEndurance >> 2; // npcStats + 0x62
+  npcStats->MagicSavingThrow = (char)npcStats->MagicDefense; // npcStats + 0x64
+
+  return;
+}
+```
