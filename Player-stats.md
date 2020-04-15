@@ -97,6 +97,7 @@ void SetHomeCity(NPCSTATS* npcStats)
   npcStats->HomeCityID = npc->Race * 32 + random;
   return;
 }
+```
 
 ## Derived stats
 Derived stats for the player and NPCs are obtained as follows:
