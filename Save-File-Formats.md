@@ -138,6 +138,7 @@ NPC attributes are stored in the internal format, where 255 corresponds to a dis
 0x40 - paralyzed
 0x80 - regenerating
 0x200 - being drained
+0x1000 - creature
 ```
 
 **Active effects**
