@@ -55,19 +55,18 @@ Critical hit is an x3 multiplier. It's chances are:
 
 ### Weapons
 The damage total is calculated in the order of the steps shown here.:
-1. Calculate the base damage.
-The base damage covers the range `minDamage .. (maxDamage - 1)` range. (This is probably a bug.)
-
-If no weapon is equipped, damage depends on if and what kind of gauntlets are equipped. These min-max damage values are stored in pairs in a 3-word array `@475FC`.
+1. The base minimum and maximum damage is retrieved and a random value chosen from between them as the base damage.
+The random value is chosen from the `minDamage .. (maxDamage - 1)` range. (This is probably a bug.)
 
 If a weapon is equipped, that weapon's min-max damage is used.
+If no weapon is equipped, damage depends on if and what kind of gauntlets are equipped. These min-max damage values are stored in pairs in a 3-word array `@475FC`.
 
-2. Add racial bonus. (Redguards and Wood Elf bonus are probably reversed from what they were supposed to be):
+2. If there is a racial bonus it is added. (Redguards and Wood Elf bonus are probably reversed from what they were supposed to be):
 * Dark Elves: `npc.level/4`
 * Redguards: `npc.level/3` if a ranged weapon is equipped (see above).
 * Wood Elves: `npc.level/3` if no ranged weapon is equipped.
 
-3. Multiply the damage by the critical hit multiplier (x1 if no critical hit).
+3. The damage is multiplied by the critical hit multiplier (x1 if no critical hit).
 
 4. For rangers, their `npc.level+1` is added to the damage if the target is not undead. (This is broken in the original game(see below).)
 
@@ -106,17 +105,19 @@ bool IsUndead(int creatureID)
 
 5. If the target is undead and the weapon is silver, the damage is doubled.
 
-6. Calculate weapon degradation and damage the weapon.
+6. The damage to the weapon is calculated and applied.
 
-7. If the target is a Skeleton and the weapon is in blade/axe/bow family, the damage is halved.
+7. If the target is a Skeleton and the weapon is in blade/axe/bow family, the damage to the target is halved.
 
-8. Calculate the target's armor degradation and damage the target's armor.
+8. The damage to the target's armor is calculated and applied.
 
-9. If the weapon is Volendrung or Auriel's Bow, the damage is tripled.
+9. If the weapon is Volendrung or Auriel's Bow, the damage to the target is tripled.
 
 10. If the weapon is Volendrung and the target is not a Knight, the target is paralyzed for 10 minutes (?), and the weapon's health is decreased by 800.
 
-11. If the weapon is the Ebony Blade, half of the damage is added to the player's health.
+11. The damage is subtracted from the target's health.
+
+12. If the weapon is the Ebony Blade, half of the damage applied to the target is added to the player's health.
 
 ## Material resistance
 
