@@ -62,10 +62,11 @@ The primary damage lies in the `minDamage .. (maxDamage - 1)` range. (That is pr
 If a weapon is equipped, a racial bonus is added:
 
 * Dark elves: `npc.level/4`
-* Redguards: `npc.level/3` if a ranged weapon equipped (see above). (That is probably a bug.)
+* Redguards: `npc.level/3` if a ranged weapon equipped (see above). (This is probably a bug.)
 * Wood elves: `npc.level/3` if no ranged weapon equipped.
 
-For rangers, their `npc.level+1` is added if the target is not undead. (This is broken in the original game.)
+Next, the damage is multiplied by the critical hit multiplier (x1 if no critical hit).
+Next, for rangers, their `npc.level+1` is added if the target is not undead. (This is broken in the original game.)
 
 ```C
 int ApplyRangerBonus(NPCDATA* npcData, int damage)
