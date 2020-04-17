@@ -61,7 +61,7 @@ The random value is chosen from the `minDamage .. (maxDamage - 1)` range. (This 
 If a weapon is equipped, that weapon's min-max damage is used.
 If no weapon is equipped, damage depends on if and what kind of gauntlets are equipped. These min-max damage values are stored in pairs in a 3-word array `@475FC`.
 
-2. If there is a racial bonus it is added. (Redguards and Wood Elf bonus are probably reversed from what they were supposed to be):
+2. If there is a racial bonus it is added to the damage. (Redguards and Wood Elf bonus are probably reversed from what they were supposed to be):
 * Dark Elves: `npc.level/4`
 * Redguards: `npc.level/3` if a ranged weapon is equipped (see above).
 * Wood Elves: `npc.level/3` if no ranged weapon is equipped.
