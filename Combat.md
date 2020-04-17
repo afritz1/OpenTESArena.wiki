@@ -77,6 +77,7 @@ int ApplyRangerBonus(NPCDATA* npcData, int damage)
   {
     // There are 2 bugs here. The player's status flags are checked instead of the opponent's, and IsUndead() is
     // passed the current damage total although it expects the enemy type ID.
+    // It may also be a bug that the bonus is given for non-creature enemies.
     if ((npcData->StatusFlags & 0x1000) && IsUndead(damage)) // The 0x1000 flag means a creature (non-class) enemy. 
     {
       return damage; // No bonus.
