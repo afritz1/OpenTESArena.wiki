@@ -67,7 +67,7 @@ If a weapon is equipped, that weapon's min-max damage is used.
 * Redguards: `npc.level/3` if a ranged weapon is equipped (see above).
 * Wood Elves: `npc.level/3` if no ranged weapon is equipped.
 
-3. The damage at this point is multiplied by the critical hit multiplier (x1 if no critical hit).
+3. Multiply the damage by the critical hit multiplier (x1 if no critical hit).
 
 4. For rangers, their `npc.level+1` is added to the damage if the target is not undead. (This is broken in the original game(see below).)
 
