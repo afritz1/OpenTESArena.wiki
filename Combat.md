@@ -117,7 +117,7 @@ bool IsUndead(int creatureID)
 
 11. The damage is subtracted from the target's health.
 
-12. If the weapon is the Ebony Blade, half of the damage applied to the target is added to the player's health.
+12. If the weapon is the Ebony Blade, half of the damage that was subtracted from the target is added to the player's health.
 
 ## Material resistance
 
