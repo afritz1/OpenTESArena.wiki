@@ -59,7 +59,7 @@ The damage total calculation and application when the player attacks an enemy is
 The random value is chosen from the `minDamage .. (maxDamage - 1)` range. (This is probably a bug.)
 
 If a weapon is equipped, that weapon's min-max damage is used.
-If no weapon is equipped, damage depends on if and what kind of gauntlets are equipped. These min-max damage values are stored in pairs in a 3-word array `@475FC`.
+If no weapon is equipped, damage depends on if and what kind of gauntlets are equipped. These min-max damage values are stored in pairs in a 6-byte array `@475FC`.
 
 2. If there is a racial bonus it is added to the damage. (Redguards and Wood Elf bonus are probably reversed from what they were supposed to be):
 * Dark Elves: `npc.level/4`
