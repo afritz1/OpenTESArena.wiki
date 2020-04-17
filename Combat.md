@@ -54,7 +54,7 @@ Critical hit is an x3 multiplier. It's chances are:
 ## Damage modifiers
 
 ### Weapons
-The damage total is calculated in the order of the steps shown here.:
+The damage total calculation and application is done in the order of the steps shown here.:
 1. The base minimum and maximum damage is retrieved and a random value chosen from between them as the base damage.
 The random value is chosen from the `minDamage .. (maxDamage - 1)` range. (This is probably a bug.)
 
