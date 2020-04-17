@@ -115,7 +115,7 @@ bool IsUndead(int creatureID)
 
 10. If the weapon is Volendrung and the target is not a Knight, the target is paralyzed for 10 minutes (?), and the weapon's health is decreased by 800.
 
-11. The damage is subtracted from the target's health.
+11. The damage to the target is subtracted from the target's health.
 
 12. If the weapon is the Ebony Blade, half of the damage that was subtracted from the target is added to the player's health.
 
