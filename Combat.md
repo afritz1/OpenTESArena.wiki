@@ -65,9 +65,40 @@ If a weapon is equipped, a racial bonus is added:
 * Redguards: `npc.level/3` if a ranged weapon equipped (see above). (That is probably a bug.)
 * Wood elves: `npc.level/3` if no ranged weapon equipped.
 
-For rangers, their `npc.level+1` is added, if the target is not undead. (This is broken in the original game.)
+For rangers, their `npc.level+1` is added if the target is not undead. (This is broken in the original game.)
 
-> **Undead monsters** are the seven from the list `@47624`.
+```C
+int RangerBonus(NPCDATA* npcData, int damage)
+{
+  if (npcData->Class == 0xe) // is a Ranger
+  {
+    // There are 2 bugs here. The player's status flags are checked instead of the opponent's, and IsUndead() is
+    // passed the current damage total although it expects the enemy type ID.
+    if ((npcData->StatusFlags & 0x1000) && IsUndead(damage)) // The 0x1000 flag means a creature (non-class) enemy. 
+    {
+      return damage; // No bonus.
+    }
+    damage = damage + npcData->Level + 1;
+  }
+  return damage;
+}
+
+bool IsUndead(int creatureID)
+{
+  int i = 7;
+  int index = 0;
+  do {
+    if ((UndeadCreatureIDs[index] == creatureID)
+    {
+      return true;
+    }
+    index++;
+    i--;
+  } while (i != 0);
+  return false;
+}
+```
+`UndeadCreatureIDs` are the seven from the list `@47624`.
 
 If the target is undead, and the weapon is silver, the damage is doubled.
 
