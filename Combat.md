@@ -68,7 +68,7 @@ If a weapon is equipped, a racial bonus is added:
 For rangers, their `npc.level+1` is added if the target is not undead. (This is broken in the original game.)
 
 ```C
-int RangerBonus(NPCDATA* npcData, int damage)
+int ApplyRangerBonus(NPCDATA* npcData, int damage)
 {
   if (npcData->Class == 0xe) // is a Ranger
   {
