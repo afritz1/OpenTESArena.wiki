@@ -66,7 +66,8 @@ If a weapon is equipped, a racial bonus is added:
 * Wood elves: `npc.level/3` if no ranged weapon equipped.
 
 Next, the damage is multiplied by the critical hit multiplier (x1 if no critical hit).
-Next, for rangers, their `npc.level+1` is added if the target is not undead. (This is broken in the original game.)
+
+Then, for rangers, their `npc.level+1` is added if the target is not undead. (This is broken in the original game.)
 
 ```C
 int ApplyRangerBonus(NPCDATA* npcData, int damage)
