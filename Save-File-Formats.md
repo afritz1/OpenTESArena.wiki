@@ -138,6 +138,7 @@ NPC attributes are stored in the internal format, where 255 corresponds to a dis
 0x40 - paralyzed
 0x80 - regenerating
 0x200 - being drained
+0x1000 - is a creature
 ```
 
 **Active effects**
@@ -252,7 +253,7 @@ Flag byte: `evttccnm`
 * `t` Subtype
 * `c` Class
 * `n` Not identified
-* `m` Magic item (trinket, potion, artifact, or enchanted armor/weapon)
+* `m` Has a material
 
 ```
 c               t                  X            Y       Param1  Param2    Weight
