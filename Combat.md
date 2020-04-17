@@ -78,7 +78,7 @@ int ApplyRangerBonus(NPCDATA* npcData, int damage)
     {
       return damage; // No bonus.
     }
-    damage = damage + npcData->Level + 1;
+    damage = damage + (npcData->Level + 1);
   }
   return damage;
 }
