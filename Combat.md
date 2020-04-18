@@ -92,7 +92,7 @@ rollforCriticalStrike:
   return 1; // No critical strike
 }
 ```
-`IsEquippedWeaponARangedWeaponOrDagger()` returns true if a weapon is equipped and it's `SlotID` matches any of the entries in the 3-byte array `@3CF50`.
+`IsEquippedWeaponARangedWeaponOrDagger()` returns true if a weapon is equipped and its `SlotID` matches any of the entries in the 3-byte array `@3CF50`.
 
 ## Damage modifiers
 
