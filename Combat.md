@@ -41,15 +41,58 @@ chance2 <- player.level*256/100+51
 return (rnd(256)<max(chance1,chance2))
 ```
 
-## Critical hit
+## Critical strike
 
-Critical hit is an x3 multiplier. It's chances are:
-
-- Thieves: 2%/level if no ranged weapon equipped (ranged weapons include daggers for some reason)
-- Assassins: 3%/level
-- Monks: 3%/(level*2)
-- Archers: 3%/level if a ranged weapon equipped
-- Everyone else who has Critical hit: 1%/level, no ranged weapon.
+```C
+int GetCriticalStrikeMultipler(NPCDATA* attacker)
+{
+  int level = attacker->level;
+  int class = attacker->class;
+  if ((class & 0x40) != 0) // Has critical strikes
+  {
+    int percentChancePerLevel = 1;
+    if ((class & 0x1f) == 10) // Thief
+    {
+      percentChancePerLevel = 2;
+    }
+    else if (class == 0x4d) // Archer
+    { 
+      if (!IsEquippedWeaponARangedWeaponOrDagger(attacker)) {
+        return 1; // No critical hits
+      }
+      percentChancePerLevel = 3;
+      goto rollforCriticalStrike;
+    }
+    else if (class == 0xcb) // Assassin
+    {
+      percentChancePerLevel = 3;
+    }
+    if (!IsEquippedWeaponARangedWeaponOrDagger(attacker))
+    {
+      if (class == 0x4c) // Monk
+      {
+        percentChancePerLevel = 3;
+        level = level >> 1;
+      }
+rollforCriticalStrike:
+      int percentChance = percentChancePerLevel * level;
+      int random = rand() % 100;
+      int damageMultiplier = 1;
+      if (random < percentChance)
+      {
+        if (attacker == Player)
+        {
+          ShowCriticalStrikeMessage();
+        }
+        damageMultiplier = 3;
+      }
+      return damageMultiplier;
+    }
+  }
+  return 1; // No critical strike
+}
+```
+`IsEquippedWeaponARangedWeaponOrDagger()` returns true if a weapon is equipped and it's `SlotID` matches any of the entries in the 3-byte array `@3CF50`.
 
 ## Damage modifiers
 
@@ -66,7 +109,7 @@ If no weapon is equipped, damage depends on if and what kind of gauntlets are eq
 * Redguards: `npc.level/3` if a ranged weapon is equipped (see above).
 * Wood Elves: `npc.level/3` if no ranged weapon is equipped.
 
-3. The damage is multiplied by the critical hit multiplier (x1 if no critical hit).
+3. The damage is multiplied by the critical strike multiplier.
 
 4. For rangers, their `npc.level+1` is added to the damage if the target is not undead. (This is broken in the original game(see below).)
 
