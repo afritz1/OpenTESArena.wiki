@@ -59,7 +59,7 @@ int GetCriticalStrikeMultipler(NPCDATA* attacker)
     { 
       if (!IsEquippedWeaponARangedWeaponOrDagger(attacker))
       {
-        return 1; // No critical hits
+        return 1; // No critical strike
       }
       percentChancePerLevel = 3;
       goto rollforCriticalStrike;
