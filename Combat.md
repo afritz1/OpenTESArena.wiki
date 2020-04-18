@@ -57,7 +57,8 @@ int GetCriticalStrikeMultipler(NPCDATA* attacker)
     }
     else if (class == 0x4d) // Archer
     { 
-      if (!IsEquippedWeaponARangedWeaponOrDagger(attacker)) {
+      if (!IsEquippedWeaponARangedWeaponOrDagger(attacker))
+      {
         return 1; // No critical hits
       }
       percentChancePerLevel = 3;
