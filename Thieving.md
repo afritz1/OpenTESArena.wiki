@@ -50,9 +50,9 @@ bool AttemptThieving(unsigned short& chanceOfSuccess)
   }
   if (chanceOfSuccess < random)
   {
-    return true; // Lockpick failed
+    return true; // Thieving failed
   }
-  return false; // Lockpick succeeded
+  return false; // Thieving succeeded
 }
 ```
 
