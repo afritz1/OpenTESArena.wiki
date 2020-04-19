@@ -72,7 +72,7 @@ void AttemptPickpocket(void)
     {
       int random = randomBetweenMinMax(0,4);
       PlayerGold = PlayerGold + random + 1;
-      TemplateDatIndex = random + 1379; // You stole -- gold pieces messages 
+      TemplateDatIndex = random + 1379; // You stole -- gold pieces
     }
     else
     {
