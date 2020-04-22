@@ -5,7 +5,7 @@ The **weekday** is `currentDay mod 7` (`currentDay` is 1-based).
 The **date format string** is located `@44224`. It takes the weekday, day, ordinal suffix, month and year. To get the **short date string**, the part starting with ` in the` is removed.
 
 The values for the date format string are gotten as follows:
-```C
+```C++
 string GetDateString(unsigned int gameMinutes)
 {
   // Get the year
@@ -41,7 +41,7 @@ string GetDateString(unsigned int gameMinutes)
 
 NumbersOfMinutesPerMonth is a 12-element DWORD array `@442BA`.
 
-```C
+```C++
 string GetDaySuffix(int day)
 {
   if (day == 11 || day == 12 || day == 13)
@@ -50,7 +50,7 @@ string GetDaySuffix(int day)
   }
   
   day /= 10;
-  return DaySuffixes[DaySuffixAddresses[day]];
+  // Return DaySuffixes entry pointed to by DaySuffixAddresses[day]
 }
 ```
 
