@@ -4,6 +4,60 @@ The **weekday** is `currentDay mod 7` (`currentDay` is 1-based).
 
 The **date format string** is located `@44224`. It takes the weekday, day, ordinal suffix, month and year. To get the **short date string**, the part starting with ` in the` is removed.
 
+The values for the date format string are gotten as follows:
+```C
+string GetDateString(unsigned int gameMinutes)
+{
+  // Get the year
+  int year = gameMinutes / 518,400; // 518,400 minutes are in an in-game year
+  year += 389; // Starting year
+
+  // Get how many minutes into the year have passed
+  int minutesPassed = gameMinutes % 518,400;
+
+  // Use the number of minutes into the year to get the month
+  int i = 0;
+  while (minutesPassed >= NumbersOfMinutesPerMonth[i])
+  {
+    minutesPassed -= NumbersOfMinutesPerMonth[i];
+    i++;
+  }
+
+  // Get the day. At this point "minutesPassed" refers to how many minutes into the month have passed.
+  int day = (minutesPassed / 1440) + 1; // 1440 minutes in a day
+  string daySuffix = GetDaySuffix(day);
+
+  while (day >= 7)
+  {
+    day -= 7; // Day must be 0 through 6
+  }
+  
+  // From here, use the numerical values obtained for month and day to get the corresponding strings from the
+  // string arrays, and combine with year, day suffix and the date format string.
+
+  return dateString;
+}
+```
+
+NumbersOfMinutesPerMonth is a 12-element DWORD array `@442BA`.
+
+```C
+string GetDaySuffix(int day)
+{
+  if (day == 11 || day == 12 || day == 13)
+  {
+    return DaySuffixes[3]; // "th"
+  }
+  
+  day /= 10;
+  return DaySuffixes[DaySuffixAddresses[day]];
+}
+```
+
+DaySuffixes is a 4-element string array `@443E6`.
+DaySuffixAddresses is a 10-element WORD array `@443D2` that points to the entries of DaySuffixes.
+(To translate its values to the addresses being used here, add 0x3F527 to them.)
+
 The **time format** is `%d:02%d %s`, where the hour is 12-based, and the last string is taken from the strings located `@44259, 44267, 44276, 4427B, 4428C, 4429B, 442A4`. The mapping is as follows:
 ```
 00      midnight
