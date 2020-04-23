@@ -88,6 +88,35 @@ Those are controlled by `phase <- currentDay mod 32`. Moon1 uses `phase`, Moon2 
   + The weather changes
   + Knights repair their equipment
 
+Knight equipment repair
+```C
+void KnightItemRepair(void)
+{
+  int maxRepairAmount = (PlayerLevel + 1) * 10;
+  int i = 0;
+  INVENTORYITEM* item = &PlayerInventoryItems[i];
+  int numberOfUsedInventorySlots = GetNumberOfInventorySlotsInUse();
+  while (numberOfUsedInventorySlots != 0)
+  {
+    byte flags = ((item->Flags) & 0xc) >> 2;
+    if ((flags != 2 && flags != 3)) // Not a potion or trinket
+    {
+      int amountToRepair = item->MaxHealth - item->Health; // Only repair as much as is damaged
+      if (amountToRepair != 0 && amountToRepair > maxRepairAmount)
+      {
+        amountToRepair = maxRepairAmount; // Max repair amount depends on level
+      }
+      item->Health += amountToRepair;
+    }
+    i++;
+    item = &PlayerInventoryItems[i];
+    numberOfUsedInventorySlots--;
+  }
+  return;
+}
+
+```
+
 ## Holidays
 There is 15 holidays. Their dates (day number in the year) are stored in the `WORD` array `@427D9`. Their names are stored in `szlist @4268D`. The info popups for them are resource strings starting with `#47`, and their descriptions with `#169`.
 
