@@ -1,6 +1,4 @@
-The game tracks time by counting minutes since the start of year 3E 389.
-
-The starting minutes value is set as ‭346320‬, which will give a date & time of 12:00 noon, Tirdas, 1st of Hearthfire in the year 3E 389.
+The game tracks time by counting minutes. The starting minutes value is set as ‭346320‬, which will give a date & time of 12:00 noon, Tirdas, 1st of Hearthfire in the year 3E 389.
 
 The **date format string** is located `@44224`. It takes the weekday, day, ordinal suffix, month and year. To get the **short date string**, the part starting with ` in the` is removed.
 
