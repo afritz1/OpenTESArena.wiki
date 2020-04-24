@@ -119,7 +119,7 @@ int ApplyRangerBonus(NPCDATA* npcData, int damage)
 {
   if (npcData->Class == 0xe) // is a Ranger
   {
-    // IsUndead() is　passed the current damage total although it expects the enemy type ID.
+    // IsUndead() is passed the current damage total although it expects the enemy type ID.
     // It may also be a bug that the bonus is given for non-creature enemies.
     if ((TargetNpcData->StatusFlags & 0x1000) && IsUndead(damage)) // The 0x1000 flag means a creature (non-class) enemy. 
     {
