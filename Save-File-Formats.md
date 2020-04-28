@@ -412,19 +412,19 @@ WORD Cost;
 char Name[33];
 ```
 
-**BUFF**
+**BUFF** (Fortify spells, drunkenness, poison, disease, etc. that affect attributes)
 ```
 WORD RemainingDuration2 (Not sure, is 1 higher than RemainingDuration and counts down with it)
 WORD RemainingDuration (Remaining duration in game minutes before the effect starts wearing off)
 WORD
-BYTE STRFortifyAmount
-BYTE INTFortifyAmount
-BYTE WILFortifyAmount
-BYTE AGIFortifyAmount
-BYTE SPDFortifyAmount
-BYTE ENDFortifyAmount
-BYTE PERFortifyAmount
-BYTE LUCFortifyAmount
+SBYTE STRModifyAmount
+SBYTE INTModifyAmount
+SBYTE WILModifyAmount
+SBYTE AGIModifyAmount
+SBYTE SPDModifyAmount
+SBYTE ENDModifyAmount
+SBYTE PERModifyAmount
+SBYTE LUCModifyAmount
 Unknown (6 bytes)
 WORD
 WORD
@@ -437,7 +437,7 @@ WORD
 Unknown (6 bytes)	
 BYTE	
 BYTE
-BYTE StatusCounterIndex? (0xFF when this BUFF slot is unused)
+BYTE Index (0xFF when this BUFF slot is unused. 0-based index of this status effect (see the order in "Status Flags"))
 BYTE ReleasedAmount (0xFF when this BUFF slot is unused. "1" while the effect is active, then starts increasing as the effect wears off, counting the number of points that the affected attribute has returned from its modified value to the original value. When the count reaches the full amount that the effect was modified while active, the effect has completely worn off and the BUFF slot is cleared to an unused state.)
 ```
 
