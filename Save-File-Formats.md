@@ -412,6 +412,35 @@ WORD Cost;
 char Name[33];
 ```
 
+**BUFF**
+```
+WORD RemainingDuration2 (Not sure, is 1 higher than RemainingDuration and counts down with it)
+WORD RemainingDuration (Remaining duration in game minutes before the effect starts wearing off)
+WORD
+BYTE STRFortifyAmount
+BYTE INTFortifyAmount
+BYTE WILFortifyAmount
+BYTE AGIFortifyAmount
+BYTE SPDFortifyAmount
+BYTE ENDFortifyAmount
+BYTE PERFortifyAmount
+BYTE LUCFortifyAmount
+Unknown (6 bytes)
+WORD
+WORD
+WORD
+Unknown (14 bytes)		
+DWORD npcDataPtr (Points to the NPCDATA of the affected entity)
+WORD
+WORD
+WORD
+Unknown (6 bytes)	
+BYTE	
+BYTE
+BYTE StatusCounterIndex? (0xFF when this BUFF slot is unused)
+BYTE ReleasedAmount (0xFF when this BUFF slot is unused. "1" while the effect is active, then starts increasing as the effect wears off, counting the number of points that the affected attribute has returned from its modified value to the original value. When the count reaches the full amount that the effect was modified while active, the effect has completely worn off and the BUFF slot is cleared to an unused state.)
+```
+
 The parameters likely depend on the spell type.
 
 ## INn.0x
