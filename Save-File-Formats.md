@@ -223,7 +223,7 @@ BYTE LootRecordCount;
 |Value|Comment|
 |---:|---|
 |0x10|Player's weapon/fists are readied|
-|0x100|Have shown holiday text. Reset to 0 on day change.|
+|0x100|Have shown holiday text. Cleared on day change.|
 |0x2000|Player is moving|
 
 **LOOTITEM**
