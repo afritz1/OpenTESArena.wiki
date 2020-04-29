@@ -215,9 +215,17 @@ BYTE LootRecordCount;
 |Value|Comment|
 |---:|---|
 |0x800|Player is in a dungeon|
+|0x2000|Draw compass|
 |0x4000|Dungeon entered from wilderness, need to return to the wilderness pos|
 
-(to be contunued)
+**Flags6**
+
+|Value|Comment|
+|---:|---|
+|0x10|Player's weapon/fists are drawn|
+|0x2000|Player is moving|
+
+(to be continued)
 
 **LOOTITEM**
 ``` c
