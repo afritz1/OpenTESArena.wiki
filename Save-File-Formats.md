@@ -226,8 +226,6 @@ BYTE LootRecordCount;
 |0x100|Have shown holiday text. Reset to 0 on day change.|
 |0x2000|Player is moving|
 
-(to be continued)
-
 **LOOTITEM**
 ``` c
 WORD unknown1;
