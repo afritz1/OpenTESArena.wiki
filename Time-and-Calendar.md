@@ -153,7 +153,7 @@ bool IsHoliday(int gameMinutes, int& holidayIndex)
     holidayIndex = 0;
     while( true )
     {
-      bool isHoliday = HolidayDates[i] == dayOfYear;
+      bool isHoliday = (HolidayDates[i] == dayOfYear);
       if (isHoliday)
       {
         return true;
