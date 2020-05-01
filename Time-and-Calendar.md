@@ -132,6 +132,20 @@ BYTE services[5]
 4  Blessings, Potions/Spells
 ```
 
+Checking whether a service provider is affected by a holiday
+``` C
+bool DoesHolidayServiceAdjustmentApply(void)
+{
+  int holidayIndex;
+  bool isHoliday = IsHoliday(GameMinutes, holidayIndex);
+  if (isHoliday && (HolidayData[holidayIndex].venueType) == CurrentBuildingType)
+  {
+    return true;
+  }
+  return false;
+}
+```
+
 Displaying holiday text
 ``` C
 // Within an update loop function. "UpdateCount" is a guess but this seems to be a global that is used for timing when
