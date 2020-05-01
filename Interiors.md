@@ -53,9 +53,9 @@ For the interiors other than palace, the formula is as follows (see `offset` def
 For palaces:
 `var <- ((rulerSeed >> 8) & 0xFFFF) mod 3`
 
-## Building type
+## Interior type
 ```
-The original game tracks the current building type, which is used for various things including checking holiday effects.
+The original game tracks the current interior type, which is used for various things including checking holiday effects.
 Palace	        1
 Home	        2
 Manor?	        3
