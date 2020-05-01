@@ -116,18 +116,54 @@ void KnightItemRepair(void)
 ```
 
 ## Holidays
-There is 15 holidays. Their dates (day number in the year) are stored in the `WORD` array `@427D9`. Their names are stored in `szlist @4268D`. The info popups for them are resource strings starting with `#47`, and their descriptions with `#169`.
+There are 15 holidays. Their names are stored in `szlist @4268D`. The info popups for them are resource strings starting with `#47`, and their descriptions are resource strings starting with `#169`.
 
-The holiday data itself are stored `@4277F`. They have the following structure:
+The holiday data itself is stored `@4277F`. It has the following structure:
 ```
 BYTE venueType
 BYTE services[5]
 ```
 `venueType` is the interior index, and the value of `services` is individual for each venue type. Values 1..4 are used as `(cost/4)*n`.
 ```
-0  Is opened at this day
+0  Is opened on this day
 1  Drinks, Heals, Weapons, Spells
 2  Rooms, Cures, Armor, Identifies
 3  Magical items
 4  Blessings, Potions/Spells
 ```
+
+Displaying holiday text
+``` C
+// Within an update loop function. "UpdateCount" is a guess but this seems to be a global that is used for timing when
+// certain updates happen. In this case it might be waiting until 3 updates have happened so the holiday text doesn't show
+// immediately on loading a game.
+if (UpdateCount > 3 && IsHoliday(GameMinutes) && (PlayerFlags3 & HaveShownHolidayText) == 0
+    && (PlayerEnvFlags & InWildernessOrDungeon) == 0 && (PlayerEnvFlags2 & Outdoors) != 0)
+  {
+    PlayerFlags3 = PlayerFlags3 | HaveShownHolidayText; // This flag will be cleared when the date changes.
+    TEMPLATE_DATIndex = holidayIndex + 47;
+    ShowTEMPLATE_DATMessage();
+  }
+
+bool IsHoliday(int gameMinutes, int& holidayIndex)
+{  
+  int dayOfYear = (gameMinutes % 518400‬) / 1440; // 518400 minutes in a game year, 1440 minutes in a day
+  if (dayOfYear < 345) // The last holiday in the game data is on the 344th day.
+  {
+    holidayIndex = 0;
+    while( true )
+    {
+      bool isHoliday = HolidayDates[i] == dayOfYear;
+      if (isHoliday)
+      {
+        return true;
+      }
+      if (!isHoliday && dayOfYear <= HolidayDates[i]) break;
+      holidayIndex++;
+    }
+  }
+  return false;
+}
+```
+
+`HolidayDates` (day number in the year) is the `WORD` array `@427D9`.
