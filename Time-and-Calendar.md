@@ -139,11 +139,11 @@ Displaying holiday text
 // immediately on loading a game.
 if (UpdateCount > 3 && IsHoliday(GameMinutes) && (PlayerFlags3 & HaveShownHolidayText) == 0
     && (PlayerEnvFlags & InWildernessOrDungeon) == 0 && (PlayerEnvFlags2 & Outdoors) != 0)
-  {
-    PlayerFlags3 = PlayerFlags3 | HaveShownHolidayText; // This flag will be cleared when the date changes.
-    TEMPLATE_DATIndex = holidayIndex + 47;
-    ShowTEMPLATE_DATMessage();
-  }
+{
+  PlayerFlags3 = PlayerFlags3 | HaveShownHolidayText; // This flag will be cleared when the date changes.
+  TEMPLATE_DATIndex = holidayIndex + 47;
+  ShowTEMPLATE_DATMessage();
+}
 
 bool IsHoliday(int gameMinutes, int& holidayIndex)
 {  
