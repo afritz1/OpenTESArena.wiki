@@ -138,7 +138,7 @@ bool DoesHolidayServiceAdjustmentApply(void)
 {
   int holidayIndex;
   bool isHoliday = IsHoliday(GameMinutes, holidayIndex);
-  if (isHoliday && (HolidayData[holidayIndex].venueType) == CurrentBuildingType)
+  if (isHoliday && (HolidayData[holidayIndex].venueType) == CurrentInteriorType)
   {
     return true;
   }
