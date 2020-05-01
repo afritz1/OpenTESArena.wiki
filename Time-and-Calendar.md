@@ -158,7 +158,10 @@ bool IsHoliday(int gameMinutes, int& holidayIndex)
       {
         return true;
       }
-      if (!isHoliday && dayOfYear <= HolidayDates[i]) break;
+      if (!isHoliday && dayOfYear <= HolidayDates[i])
+      {
+        break;
+      }
       holidayIndex++;
     }
   }
