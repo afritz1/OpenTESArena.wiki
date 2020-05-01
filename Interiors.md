@@ -54,6 +54,7 @@ For palaces:
 `var <- ((rulerSeed >> 8) & 0xFFFF) mod 3`
 
 ## Building type
+```
 The original game tracks the current building type, which is used for various things including checking holiday effects.
 Palace	        1
 Home	        2
@@ -64,3 +65,4 @@ EquipStore	6
 MagesGuild	7
 Dungeon?	8
 Dungeon?	11
+```
