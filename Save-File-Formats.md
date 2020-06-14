@@ -368,7 +368,8 @@ WORD Flags;
 BYTE Param2;
 WORD Data;
 WORD Param3;
-WORD unk1, unk2;
+WORD unk1;
+WORD hasPlayedBodyFallSound;
 WORD Param4;
 ```
 
