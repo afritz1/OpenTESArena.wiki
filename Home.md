@@ -77,6 +77,7 @@ This is a rough list of features acting as the long-term roadmap. Features may b
 - [x] Character classes
 - [ ] Character stats/traits/specials
 - [ ] Cinematics
+- [x] Cinematic voice (CD version only)
 - [x] Clicking in game world
 - [ ] Collision detection
 - [ ] Jumping
@@ -86,7 +87,7 @@ This is a rough list of features acting as the long-term roadmap. Features may b
 - [ ] Items (equipment, potions, quest items, ...)
 - [ ] Journal
 - [ ] Hostile NPCs
-- [ ] Wandering NPCs
+- [x] Wandering NPCs
 - [x] Periodic creature sounds
 - [ ] NPC name generation
 - [ ] NPC conversations
@@ -102,7 +103,7 @@ This is a rough list of features acting as the long-term roadmap. Features may b
 - [x] World map locations
 - [x] Province map searching
 - [x] Fast traveling
-- [ ] City entrance jingle
+- [x] City entrance jingle
 - [ ] Spells
 - [ ] Weather (rain, snow)
 - [ ] Saving/loading
