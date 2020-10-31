@@ -64,8 +64,8 @@ Lockpicking messages `@3B304`.
 void AttemptPickpocket(void)
 {
   ThievingTargetDifficulty = 4 - CityType;
-  unsigned short dummyValue;
-  bool attemptFailed = AttemptThieving(dummyValue);
+  unsigned short chanceOfSuccess;
+  bool attemptFailed = AttemptThieving(chanceOfSuccess);
   if (!attemptFailed)
   {
     if (arenaRand() < 20000)
@@ -81,7 +81,11 @@ void AttemptPickpocket(void)
     // Show message from TEMPLATE.DAT
     return;
   }
-  // TODO: Unknown check can cause function to return here
+  bool guardsCanSpawn = IsFailedStealNoticed(chanceOfSuccess); // TODO
+  if (guardsCanSpawn) {
+    SetGuardSpawningForTheft(); // TODO
+    return;
+  }
   TopOfScreenText = "You are not successful...";
   TopOfScreenTextCounter = 15;
   return;
