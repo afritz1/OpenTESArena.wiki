@@ -239,3 +239,115 @@ For skin transformation, the following values are used:
 for i <- 0, 10
    new[skinColor[i]] <- old[VAL+i]
 ```
+
+Movement logic (whether to stop and idle near the player or wander around the area) is as follows:
+
+```C
+  int xDiff = PlayerX - CitizenX;
+  if (xDiff < 0) {
+    xDiff = -xDiff;
+  }
+  int zDiff = PlayerZ - CitizenZ;
+  if (zDiff < 0) {
+    zDiff = -zDiff;
+  }
+  int shorterDist = xDiff;
+  int longerDist = zDiff;
+  if (zDiff <= xDiff) {
+    shorterDist = zDiff;
+    longerDist = xDiff;
+  }
+  int calculatedDistance = (shorterDist >> 2) + longerDist;
+  if ((calculatedDistance < 200) &&
+     ((MouseCursorIsXIcon || PlayerTargetMoveSpeed == 0) || !LeftMouseButtonPressed) &&
+      (!PlayerWeaponDrawn && !PlayerInvisible)) {
+    npcIdlingFlag = true;
+    if (npcSprite->Frame < 6) {
+      npcSprite->Frame = 6;
+      return;
+    }
+  }
+  else {
+    npcIdlingFlag = false;
+    int coordinateOfMovement;
+    if ((npcSprite->Angle & 0x80) == 0) { // Moving along the Z-axis, so center on the X-axis of the voxel
+      npcSprite->X = npcSprite->X & 0xff80;
+      npcSprite->X += 0x40;
+      coordinateOfMovement = npcSprite->Z;
+    }
+    else { // Moving along the X-axis, so center on the Z-axis of the voxel
+      npcSprite->Z = npcSprite->Z & 0xff80;
+      npcSprite->Z += 0x40;
+      coordinateOfMovement = npcSprite)->X;
+    }
+    if ((49 < (coordinateOfMovement & 0x7f)) && ((coordinateOfMovement & 0x7f) < 79)) { // Collision check every once in a while
+      bool collision = TownspersonCollisionCheck();
+      if (collision) {
+        int angleChange = 128;
+        ushort rand = GetRandomNumber();
+        if (rand + rand > 65535) { // If adding the 16-bit number from GetRandomNumber() to itself overflows, in other words a 1 out of 2 random chance
+          angleChange = -angleChange;
+        }
+        npcSprite->Angle += angleChange; // Ex. Change from angle 0 to angle -128.
+        puVar4 = &npcSprite->Angle;
+        npcSprite->Angle = npcSprite->Angle & 0x1ff; // Limit to 511 or lower
+        return;
+      }
+    }
+    int index = (npcSprite->Angle >> 7) * 4; // Angle >> 7 will be a value from 0 to 3
+    int xMovement = CitizenMovementsX[index]; // 0, 16 or -16
+    int zMovement = CitizenMovementsZ[index]; // 0, 16 or -16
+    npcSprite->X += xMovement;
+    npcSprite->Z += zMovement;
+  }
+  return;
+  }
+
+// CitizenMovementsX are at offset 0x45586, and CitizenMovementsZ are at 0x45588, in the unpacked 1.06 executable.
+// You could also treat them like a 4-element array of XZ pairs starting from 0x45586.
+
+00 00 // X0 0x45586
+10 00 // Z0 0x45588
+10 00 // X1
+00 00 // Z1
+00 00 // X2
+F0 FF // Z2
+F0 FF // X3
+00 00 // Z3
+```
+
+The logic for animation is as follows:
+
+```C
+// (the "stop if close to player" code sets CitizenIdling flag to 1 and npcSprite->Frame to 6 (the start of the idle frames) if it was at a lower value // (one of the walking frames))
+
+    if ((npcSprite->Flags & CitizenIdling) == 0) { // if not idling
+      npcSprite->Frame += 1; // animate walking animation by advancing 1 frame
+      if (npcSprite->Frame > 5) {
+        npcSprite->Frame = 0; // cycle back to first frame
+        return;
+      }
+    }
+    else { // Is idling
+      if (npcSprite->Frame < 7) { // is frame 6
+        unsigned short random = GetRandomNumber();
+        if ((random & 7) == 0) {
+          npcSprite->Frame += 1; // advance idle animation
+          return;
+        }
+      }
+      else { // frame is 7 or above
+        if ((UpdateCount & 7) == 0) { // UpdateCount is a counter incremented by 1 every main game loop
+           npcSprite->Frame += 1;
+           if (npcSprite->Frame > 8) { // if past the final frame
+               npcSprite->Frame = 6; // reset to start of idle animation
+           }
+        }
+      }
+    }
+
+```
+
+// The UpdateCount value is a 16-bit value that is incremented by 1 in the main game update loop.
+// It gets reset to 0 when transitioning to a new area. The above function is for each citizen every game loop, so
+// UpdateCount will be 1 higher than the last time the function was called for each citizen.
