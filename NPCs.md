@@ -346,8 +346,9 @@ The logic for animation is as follows:
       }
     }
 
-```
-
 // The UpdateCount value is a 16-bit value that is incremented by 1 in the main game update loop.
 // It gets reset to 0 when transitioning to a new area. The above function is for each citizen every game loop, so
 // UpdateCount will be 1 higher than the last time the function was called for each citizen.
+
+```
+
