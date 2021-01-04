@@ -17,40 +17,42 @@ Features may come and go from here, or be moved around, depending on how the pro
 - City entrance jingle
 
 ### 0.13.0
-- Chunk system to replace fixed-size game world
-- Texture system redesign to decouple SDL2 from texture management and allow greater support for other image formats (PNG, etc.)
+- Chunk system to replace fixed-size game world ([#181](https://github.com/afritz1/OpenTESArena/issues/181))
+- Texture system redesign to decouple SDL2 from texture management and allow greater support for other image formats (PNG, etc.) ([#192](https://github.com/afritz1/OpenTESArena/pull/192))
 
 ### 0.14.0
-- Redesign existing software renderer to be "classic" renderer closer to the original game
-- Initial work on dedicated "modern" software ray tracer (not intended to be feature-complete)
-- Renderer API redesign to support the above (texture handle allocation, intermediate chunk render format, per-frame data via RenderFrameSettings, etc.)
-- UI rendering redesign (less hardcoded per-panel, draw call lists, vector space, anchoring, etc.)
 - Weather effects (rain, snow, lightning)
+- Redesign existing software renderer to be "classic" renderer closer to the original game (8-bit paletted, dithering)
+- Renderer API redesign to support future renderers (public texture handle allocation, intermediate chunk render format, per-frame data via RenderFrameSettings, etc.)
+- UI rendering redesign (less hardcoded per-panel, draw call lists, vector space, anchoring, etc.)
 
 ### 0.15.0
-- Entity interaction support (entity types, selection, initial placeholder UI)
-- Initial item implementation and player inventory (picking up/dropping items)
+- Entity interaction support (entity types, selection, placeholder UI for conversation just shows entity type)
+- Initial combat implementation and AI (player health from class, enemies run towards player)
+- Items and player inventory implementation (picking up/dropping items, loot corpses, not quest items)
+- Enemy loot tables (based on level)
+- Key locks implementation (pick up key and open associated door)
+- Preliminary work on "modern" software ray tracer (simple shading, not intended to be feature-complete)
 
 ### 0.16.0
-- Initial combat implementation and AI
-- Initial player stats (health, attributes, weight, etc.)
-- Initial NPC service support (tavern room, temple healing, equipment repair)
-- NPC conversation support
+- More player stats (attributes, stat calculation, weight, stamina, etc.)
+- NPC conversation support (citizen name, ask directions, rumors/work, empty merchant inventories)
+- NPC name generation
+- Camping
+- Finish "modern" software ray tracer implementation (lights, shading, etc.)
 
 ### TBD
 - Automap notes
-- Camping
 - Character class traits/specials
 - Character class questions
 - Collision detection (+ climbing, jumping, swimming)
 - Crime (pickpocketing, guards)
 - Holidays
 - Loading/saving
-- Lockpicking/keys
+- Lockpicking
 - Logbook
-- Loot tables
-- NPC item tables (tavern, blacksmith, wizard)
-- NPC name generation
+- NPC merchant item tables (tavern, blacksmith, wizard)
+- NPC services (tavern room, temple healing, equipment repair)
 - Quests
 - Spells/enchantments
 
