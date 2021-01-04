@@ -41,6 +41,7 @@ Features may come and go from here, or be moved around, depending on how the pro
 - Automap notes
 - Camping
 - Character class traits/specials
+- Character class questions
 - Collision detection (+ climbing, jumping, swimming)
 - Crime (pickpocketing, guards)
 - Holidays
@@ -48,6 +49,7 @@ Features may come and go from here, or be moved around, depending on how the pro
 - Lockpicking/keys
 - Logbook
 - Loot tables
+- NPC item tables (tavern, blacksmith, wizard)
 - NPC name generation
 - Quests
 - Spells/enchantments
