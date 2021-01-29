@@ -48,6 +48,9 @@ Features may come and go from here, or be moved around, depending on how the pro
 - Collision detection (+ climbing, jumping, swimming)
 - Crime (pickpocketing, guards)
 - Holidays
+- Keymappings
+  - Predefined keymaps for English, French and German keyboards (just like original Arena)
+  - The ability to remap keys to anything the user desires
 - Loading/saving
 - Lockpicking
 - Logbook
@@ -73,7 +76,6 @@ Features may come and go from here, or be moved around, depending on how the pro
   - Temporal super-sampling
 - Automap zoom-in/out
 - Original save support
-- Key bindings
 - Gamepad support
 - Localization
 - UI scaling
