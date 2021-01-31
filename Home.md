@@ -49,7 +49,7 @@ Features may come and go from here, or be moved around, depending on how the pro
 - Crime (pickpocketing, guards)
 - Holidays
 - Keymappings
-  - Predefined keymaps for English, French and German keyboards (just like original Arena)
+  - Predefined keymaps for English, French, and German keyboards (just like original Arena. See AZERTY and QWERTZ strings in the executable for reference).
   - The ability to remap keys to anything the user desires
 - Loading/saving
 - Lockpicking
