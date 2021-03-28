@@ -16,7 +16,7 @@ Features may come and go from here, or be moved around, depending on how the pro
 - Music library system (user-defined MIDI filenames in text file)
 - City entrance jingle
 
-### 0.13.0
+### 0.13.0 - Mar. 28, 2021
 - Chunk system to replace fixed-size game world ([#181](https://github.com/afritz1/OpenTESArena/issues/181))
 - Texture system redesign to decouple SDL2 from texture management and allow greater support for other image formats (PNG, etc.) ([#192](https://github.com/afritz1/OpenTESArena/pull/192))
 
