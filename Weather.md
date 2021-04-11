@@ -38,6 +38,8 @@ When it is snowing or snow overcast, the following NPCs are missing from cities:
 
 ### Lightning
 
+Lightning bolts and sky flashes can occur >6:01pm and <6:00am.
+
 ``` ruby
 chance <- rnd()
 if chance < 2000 then
