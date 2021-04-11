@@ -35,3 +35,24 @@ In terrain type `3` (different from `climate` above), there is raining instead o
 Rain in cities uses `W` tileset. Overcast and rain in the wilderness use `R` tileset.
 
 When it is snowing or snow overcast, the following NPCs are missing from cities: fire-eater, prostitutes, and snake enchanter (_bugged in the original game_).
+
+### Lightning
+
+``` ruby
+chance <- rnd()
+if chance < 2000 then
+   lightning <- chance mod 6
+   angle <- rnd() mod 512
+   x,y <- polar_to_xy(10000, angle)
+   # this happens for next 3 frames
+   paint_sky(flash_color[frame])
+   X,Y <- project_to_screen(x,y)
+   blit(lightnings[lightning],X,Y)
+   # when done, do thunder
+   play_sound(28, player_position)
+endif
+```
+
+`flash_colors` is a 3-byte array `@43602`
+
+`lightnings` is an image array of `lglit01.cfa`, `lglit02.cfa`, etc.
