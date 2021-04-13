@@ -24,7 +24,7 @@ Features may come and go from here, or be moved around, depending on how the pro
 - Weather effects (rain, snow, lightning)
 - Redesign existing software renderer to be "classic" renderer closer to the original game (8-bit paletted, dithering)
 - Renderer API redesign to support future renderers (public texture handle allocation, intermediate chunk render format, per-frame data via RenderFrameSettings, etc.)
-- UI rendering redesign (less hardcoded per-panel, draw call lists, vector space, anchoring, etc.)
+- UI system redesign (de-hardcode panels, add UI building blocks like image texture functions, vector space geometry, anchoring, draw calls, etc.)
 
 ### 0.15.0
 - Entity interaction support (entity types, selection, placeholder UI for conversation just shows entity type)
