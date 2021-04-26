@@ -21,7 +21,7 @@ Features may come and go from here, or be moved around, depending on how the pro
 - Texture system redesign to decouple SDL2 from texture management and allow greater support for other image formats (PNG, etc.) ([#192](https://github.com/afritz1/OpenTESArena/pull/192))
 
 ### 0.14.0
-- Weather effects (rain, snow, lightning)
+- Weather effects (rain, snow, lightning, fog)
 - Redesign existing software renderer to be "classic" renderer closer to the original game (8-bit paletted, dithering)
 - Renderer API redesign to support future renderers (public texture handle allocation, intermediate chunk render format, per-frame data via RenderFrameSettings, etc.)
 - UI system redesign (de-hardcode panels, add UI building blocks like image texture functions, vector space geometry, anchoring, draw calls, etc.)
@@ -60,11 +60,14 @@ Features may come and go from here, or be moved around, depending on how the pro
 - Spells/enchantments
 
 ### Wishlist
-- "Classic" software renderer features
-  - Paletted (8-bit textures only)
-  - Point texture filtering + mipmapping
+- "Classic" software renderer
+  - Paletted (8-bit textures)
+  - Point texture filtering
   - Dithering
-- "Modern" software ray tracer features
+  - Any resolution (320x200 to 3840x2160)
+  - Intended to look fairly close to the original game
+  - Scales well with several threads
+- "Modern" software ray tracer
   - True color (32-bit textures)
   - 3D camera
   - Trilinear texture filtering + mipmapping
