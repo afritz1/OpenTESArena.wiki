@@ -22,24 +22,23 @@ Features may come and go from here, or be moved around, depending on how the pro
 
 ### 0.14.0
 - Weather effects (rain, snow, lightning, fog)
-- Redesign existing software renderer to be "classic" renderer closer to the original game (8-bit paletted, dithering)
-- Renderer API redesign to support future renderers (public texture handle allocation, intermediate chunk render format, per-frame data via RenderFrameSettings, etc.)
-- UI system redesign (de-hardcode panels, add UI building blocks like image texture functions, vector space geometry, anchoring, draw calls, etc.)
+- UI system redesign (replace panels with UI collections, add UI texture handle allocation, UI building blocks like image texture functions, vector space geometry, anchoring, draw calls)
 
 ### 0.15.0
+- 3D renderer API redesign (instance geometry, texture handle allocation for voxels/entities/sky, intermediate chunk render format, per-frame data via RenderFrameSettings, etc.)
+- Redesign existing software renderer to be "classic" renderer closer to the original game (8-bit paletted, dithering)
 - Entity interaction support (entity types, selection, placeholder UI for conversation just shows entity type)
 - Initial combat implementation and AI (player health from class, enemies run towards player)
 - Items and player inventory implementation (picking up/dropping items, loot corpses, not quest items)
 - Enemy loot tables (based on level)
 - Key locks implementation (pick up key and open associated door)
-- Preliminary work on "modern" software ray tracer (simple shading, not intended to be feature-complete)
 
 ### 0.16.0
 - More player stats (attributes, stat calculation, weight, stamina, etc.)
 - NPC conversation support (citizen name, ask directions, rumors/work, empty merchant inventories)
 - NPC name generation
 - Camping
-- Finish "modern" software ray tracer implementation (lights, shading, etc.)
+- "Modern" software renderer implementation with ray tracing
 
 ### TBD
 - Automap notes
