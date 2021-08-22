@@ -35,7 +35,7 @@ Features may come and go from here, or be moved around, depending on how the pro
 - Initial combat implementation (player health bar from class, enemies run towards player and attack, death animations, sounds)
 
 ### 0.16.0: Core stats and preliminary NPC conversations
-- Attributes, stat calculation, weight, stamina, speed, restrictions
+- Attributes, level + experience, stat calculation, weight, stamina, speed, restrictions
 - NPC conversation support (citizen name, personality, ask directions, placeholder rumors/work)
 - NPC name generation
 - Initial camping implementation (pass time, heal, no enemy spawning)
