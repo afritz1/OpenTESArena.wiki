@@ -58,6 +58,7 @@ Features may come and go from here, or be moved around, depending on how the pro
 - Lockpicking (locked containers and buildings)
 - Random enemy spawning (based on level)
 - Pickpocketing
+- Vehicle support (rowboats)
 - No wandering NPCs at night
 
 ### 0.19.0: Quests and spells
