@@ -18,66 +18,60 @@ Features may come and go from here, or be moved around, depending on how the pro
 
 ### 0.13.0 - Mar. 28, 2021
 - Chunk system to replace fixed-size game world ([#181](https://github.com/afritz1/OpenTESArena/issues/181))
-- Texture system redesign to decouple SDL2 from texture management and allow greater support for other image formats (PNG, etc.) ([#192](https://github.com/afritz1/OpenTESArena/pull/192))
+- Texture system redesign to decouple SDL2 from texture management and allow future support for other image formats (PNG, etc.) ([#192](https://github.com/afritz1/OpenTESArena/pull/192))
 
-### 0.14.0
-- Weather effects (rain, snow, lightning, fog)
+### 0.14.0: Weather
+- Weather effects (rain, snow, thunderstorms), no screen-space fog
+- Input system redesign (input listener registration, input action definitions, easier to add key rebinding later on)
 - UI system redesign (replace panels with UI collections, add UI texture handle allocation, UI building blocks like image texture functions, vector space geometry, anchoring, draw calls)
 
-### 0.15.0
+### 0.15.0: "Minimum playable" starting dungeon
+- Scene change redesign (combine interior/exterior/wilderness transitions into one "scene change" type)
 - 3D renderer API redesign (instance geometry, texture handle allocation for voxels/entities/sky, intermediate chunk render format, per-frame data via RenderFrameSettings, etc.)
-- Redesign existing software renderer to be "classic" renderer closer to the original game (8-bit paletted, dithering)
-- Entity interaction support (entity types, selection, placeholder UI for conversation just shows entity type)
-- Initial combat implementation and AI (player health from class, enemies run towards player)
-- Items and player inventory implementation (picking up/dropping items, loot corpses, not quest items)
-- Enemy loot tables (based on level)
+- Redesign existing software renderer to be "classic" renderer (8-bit paletted, any resolution from 320x200 to 4k, point texture filtering, light tables, dithering, scales with several CPU threads)
+- Entity interaction support (interaction types, usable containers, placeholder conversation UI)
 - Key locks implementation (pick up key and open associated door)
+- Initial inventory implementation (pick up/equip/drop placeholder items, generate placeholder items in loot/corpses, quest items do nothing)
+- Initial combat implementation (player health bar from class, enemies run towards player and attack, death animations, sounds)
 
-### 0.16.0
-- More player stats (attributes, stat calculation, weight, stamina, etc.)
-- NPC conversation support (citizen name, ask directions, rumors/work, empty merchant inventories)
+### 0.16.0: Core stats and preliminary NPC conversations
+- Attributes, stat calculation, weight, stamina, speed, restrictions
+- NPC conversation support (citizen name, personality, ask directions, placeholder rumors/work)
 - NPC name generation
-- Camping
-- "Modern" software renderer implementation with ray tracing
+- Initial camping implementation (pass time, heal, no enemy spawning)
+- "Modern" software renderer implementation (true color, 3D camera, trilinear texture filtering + mipmapping, ray cast hard shadows)
+- Screen-space fog
 
-### TBD
+### 0.17.0: Item generation and saving
 - Automap notes
-- Character class traits/specials
-- Character class questions
-- Collision detection (+ climbing, jumping, swimming)
-- Crime (pickpocketing, guards)
-- Holidays
-- Keymappings
-  - Predefined keymaps for English, French, and German keyboards (just like original Arena. See AZERTY and QWERTZ strings in the executable for reference).
-  - The ability to remap keys to anything the user desires
-- Loading/saving
-- Lockpicking
-- Logbook
+- Character class generation questions
+- Items generated from original data (no magical effects)
+- Enemy loot tables (based on level)
+- Ground loot tables
+- Loading/saving (+ classic save support)
 - NPC merchant item tables (tavern, blacksmith, wizard)
 - NPC services (tavern room, temple healing, equipment repair)
+
+### 0.18.0: Crime, collision detection, and random enemy generation
+- Collision detection (+ climbing, jumping, swimming)
+- City guards after committing a crime
+- Lockpicking (locked containers and buildings)
+- Random enemy spawning (based on level)
+- Pickpocketing
+- No wandering NPCs at night
+
+### 0.19.0: Quests and spells
+- Character class traits/specials
+- Holidays
+- Logbook
 - Quests
 - Spells/enchantments
 
-### Wishlist
-- "Classic" software renderer
-  - Paletted (8-bit textures)
-  - Point texture filtering
-  - Dithering
-  - Any resolution (320x200 to 3840x2160)
-  - Intended to look fairly close to the original game
-  - Scales well with several threads
-- "Modern" software ray tracer
-  - True color (32-bit textures)
-  - 3D camera
-  - Trilinear texture filtering + mipmapping
-  - Ray cast hard shadows
-  - Ambient occlusion
-- Vulkan ray tracer
-  - Compute shaders for compatibility with more GPUs (no ray tracing hardware required)
-  - Global illumination
-  - Temporal super-sampling
+### TBD/Wishlist
 - Automap zoom-in/out
-- Original save support
+- AZERTY + QWERTZ keyboard support (see strings in original executable)
 - Gamepad support
+- Key rebinding
 - Localization
+- Save game versioning support
 - UI scaling
