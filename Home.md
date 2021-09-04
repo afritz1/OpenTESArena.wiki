@@ -42,7 +42,7 @@ Features may come and go from here, or be moved around, depending on how the pro
 - "Modern" software renderer implementation (true color, 3D camera, trilinear texture filtering + mipmapping, ray cast hard shadows)
 - Screen-space fog
 
-### 0.17.0: Item generation and saving
+### 0.17.0: Item generation and game saving
 - Automap notes
 - Character class generation questions
 - Items generated from original data (no magical effects)
