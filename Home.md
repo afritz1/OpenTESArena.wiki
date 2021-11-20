@@ -22,8 +22,8 @@ Features may come and go from here, or be moved around, depending on how the pro
 
 ### 0.14.0: Weather
 - Weather effects (rain, snow, thunderstorms), no screen-space fog
-- Input system redesign (input listener registration, input action definitions, easier to add key rebinding later on)
-- UI system redesign (add UI texture handle allocation, UI building blocks like image texture functions, vector space geometry, anchoring, draw calls)
+- Input system redesign (input listener registration, input action definitions, easier to add key rebinding later on) ([#219](https://github.com/afritz1/OpenTESArena/pull/219))
+- UI system redesign (add UI texture handle allocation, UI building blocks like image texture functions, vector space geometry, anchoring, draw calls) ([#209](https://github.com/afritz1/OpenTESArena/pull/209), [#216](https://github.com/afritz1/OpenTESArena/pull/216), [#220](https://github.com/afritz1/OpenTESArena/pull/220))
 
 ### 0.15.0: "Minimum playable" starting dungeon
 - Scene change redesign (combine interior/exterior/wilderness transitions into one "scene change" type)
