@@ -9,22 +9,6 @@ The Arena manual is also an excellent resource for understanding the game's rule
 
 Features may come and go from here, or be moved around, depending on how the project is progressing. This list is not exhaustive. Several other features like support for all of the original game's major data formats and city generation, wild generation, and main quest dungeons are already implemented.
 
-### 0.12.0 - Oct. 10, 2020
-- Initial citizen spawning and color variation support
-- Puddle reflections
-- Voiced cinematic support (CD version only)
-- Music library system (user-defined MIDI filenames in text file)
-- City entrance jingle
-
-### 0.13.0 - Mar. 28, 2021
-- Chunk system to replace fixed-size game world ([#181](https://github.com/afritz1/OpenTESArena/issues/181))
-- Texture system redesign to decouple SDL2 from texture management and allow future support for other image formats (PNG, etc.) ([#192](https://github.com/afritz1/OpenTESArena/pull/192))
-
-### 0.14.0: Weather - Nov. 29, 2021
-- Weather effects (rain, snow, thunderstorms), no screen-space fog
-- Input system redesign (input listener registration, input action definitions, easier to add key rebinding later on) ([#219](https://github.com/afritz1/OpenTESArena/pull/219))
-- UI system redesign (add UI texture handle allocation, UI building blocks like image texture functions, vector space geometry, anchoring, draw calls) ([#209](https://github.com/afritz1/OpenTESArena/pull/209), [#216](https://github.com/afritz1/OpenTESArena/pull/216), [#220](https://github.com/afritz1/OpenTESArena/pull/220))
-
 ### 0.15.0: "Minimum playable" starting dungeon
 - Scene change redesign (combine interior/exterior/wilderness transitions into one "scene change" type)
 - 3D renderer API redesign (instance geometry, texture handle allocation for voxels/entities/sky, intermediate chunk render format, per-frame data via RenderFrameSettings, etc.)
@@ -77,3 +61,21 @@ Features may come and go from here, or be moved around, depending on how the pro
 - Save game versioning support
 - Replace UI panels with more data-driven "UI collections"
 - UI scaling
+
+## Project History
+
+### 0.12.0 - Oct. 10, 2020
+- Initial citizen spawning and color variation support
+- Puddle reflections
+- Voiced cinematic support (CD version only)
+- Music library system (user-defined MIDI filenames in text file)
+- City entrance jingle
+
+### 0.13.0 - Mar. 28, 2021
+- Chunk system to replace fixed-size game world ([#181](https://github.com/afritz1/OpenTESArena/issues/181))
+- Texture system redesign to decouple SDL2 from texture management and allow future support for other image formats (PNG, etc.) ([#192](https://github.com/afritz1/OpenTESArena/pull/192))
+
+### 0.14.0: Weather - Nov. 29, 2021
+- Weather effects (rain, snow, thunderstorms), no screen-space fog
+- Input system redesign (input listener registration, input action definitions, easier to add key rebinding later on) ([#219](https://github.com/afritz1/OpenTESArena/pull/219))
+- UI system redesign (add UI texture handle allocation, UI building blocks like image texture functions, vector space geometry, anchoring, draw calls) ([#209](https://github.com/afritz1/OpenTESArena/pull/209), [#216](https://github.com/afritz1/OpenTESArena/pull/216), [#220](https://github.com/afritz1/OpenTESArena/pull/220))
