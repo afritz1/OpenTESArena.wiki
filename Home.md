@@ -7,7 +7,7 @@ The Arena manual is also an excellent resource for understanding the game's rule
 
 ## Roadmap
 
-Features may come and go from here, or be moved around, depending on how the project is progressing. This list is not exhaustive. Several other features like support for all of the original game's major data formats and city generation, wild generation, and main quest dungeons are already implemented.
+Features may come and go from here, or be moved around, depending on how the project is progressing. This list is not exhaustive.
 
 ### 0.15.0: "Minimum playable" starting dungeon
 - Scene change redesign (combine interior/exterior/wilderness transitions into one "scene change" type)
@@ -63,6 +63,13 @@ Features may come and go from here, or be moved around, depending on how the pro
 - UI scaling
 
 ## Project History
+
+### Pre-0.12.0
+
+- Support for all of the original game's major data formats
+- City generation
+- Wild generation
+- Main quest dungeons
 
 ### 0.12.0 - Oct. 10, 2020
 - Initial citizen spawning and color variation support
