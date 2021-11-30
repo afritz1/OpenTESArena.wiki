@@ -20,7 +20,7 @@ Features may come and go from here, or be moved around, depending on how the pro
 - Chunk system to replace fixed-size game world ([#181](https://github.com/afritz1/OpenTESArena/issues/181))
 - Texture system redesign to decouple SDL2 from texture management and allow future support for other image formats (PNG, etc.) ([#192](https://github.com/afritz1/OpenTESArena/pull/192))
 
-### 0.14.0: Weather
+### 0.14.0: Weather - Nov. 29, 2021
 - Weather effects (rain, snow, thunderstorms), no screen-space fog
 - Input system redesign (input listener registration, input action definitions, easier to add key rebinding later on) ([#219](https://github.com/afritz1/OpenTESArena/pull/219))
 - UI system redesign (add UI texture handle allocation, UI building blocks like image texture functions, vector space geometry, anchoring, draw calls) ([#209](https://github.com/afritz1/OpenTESArena/pull/209), [#216](https://github.com/afritz1/OpenTESArena/pull/216), [#220](https://github.com/afritz1/OpenTESArena/pull/220))
