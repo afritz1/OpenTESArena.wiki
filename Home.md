@@ -9,11 +9,9 @@ The Arena manual is also an excellent resource for understanding the game's rule
 
 Features may come and go from here, or be moved around, depending on how the project is progressing. This list is not exhaustive.
 
-### 0.15.0: "Minimum playable" starting dungeon
-- Scene change redesign (combine interior/exterior/wilderness transitions into one "scene change" type)
-- 3D renderer API redesign (instance geometry, texture handle allocation for voxels/entities/sky, intermediate chunk render format, per-frame data via RenderFrameSettings, etc.)
-- Redesign existing software renderer to be "classic" renderer (8-bit paletted, any resolution from 320x200 to 4k, point texture filtering, light tables, dithering, scales with several CPU threads)
-- Entity interaction support (interaction types, usable containers, placeholder conversation UI)
+### 0.15.0: Vanilla+ renderer and minimum-playable starting dungeon
+- Classic 8-bit software renderer with modern enhancements (true 3D, custom scene graph, any screen resolutions, multi-threaded)
+- Entity interaction support (usable containers, placeholder conversation UI)
 - Key locks implementation (pick up key and open associated door)
 - Initial inventory implementation (pick up/equip/drop placeholder items, generate placeholder items in loot/corpses, quest items do nothing)
 - Initial combat implementation (player health bar from class, enemies run towards player and attack, death animations, sounds)
@@ -23,7 +21,6 @@ Features may come and go from here, or be moved around, depending on how the pro
 - NPC conversation support (citizen name, personality, ask directions, placeholder rumors/work)
 - NPC name generation
 - Initial camping implementation (pass time, heal, no enemy spawning)
-- "Modern" software renderer implementation (true color, 3D camera, trilinear texture filtering + mipmapping, ray cast hard shadows)
 - Screen-space fog
 
 ### 0.17.0: Item generation and game saving
