@@ -36,6 +36,9 @@ else
 endif
 
 chance1 <- 128+((attacker.level-defender.level)*5)*256/100+(attacker.luckBonus-defender.luckBonus)+racial+(attacker.hitBonus-defender.defenceBonus)-defender.AC[slot]
+if defender.class in (MONK, ACROBAT) then
+   chance1 <- (chance1*8/256)*(defender.level+1)
+endif
 chance2 <- player.level*256/100+51
 
 return (rnd(256)<max(chance1,chance2))
