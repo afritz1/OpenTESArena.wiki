@@ -9,23 +9,23 @@ The Arena manual is also an excellent resource for understanding the game's rule
 
 Features may come and go from here, or be moved around, depending on how the project is progressing. This list is not exhaustive.
 
-### 0.15.0: Vanilla+ renderer and minimum-playable starting dungeon
+### 0.15.0: Vanilla+ renderer
 - Classic 8-bit software renderer with modern enhancements (true 3D, custom scene graph, any screen resolutions, multi-threaded)
+
+### 0.16.0: Minimum-playable starting dungeon and core stats
+- Attributes, level + experience, stat calculation, weight, stamina, speed, restrictions
 - Entity interaction support (usable containers, placeholder conversation UI)
 - Key locks implementation (pick up key and open associated door)
 - Initial inventory implementation (pick up/equip/drop placeholder items, generate placeholder items in loot/corpses, quest items do nothing)
 - Initial combat implementation (player health bar from class, enemies run towards player and attack, death animations, sounds)
-
-### 0.16.0: Core stats and preliminary NPC conversations
-- Attributes, level + experience, stat calculation, weight, stamina, speed, restrictions
 - NPC conversation support (citizen name, personality, ask directions, placeholder rumors/work)
 - NPC name generation
-- Initial camping implementation (pass time, heal, no enemy spawning)
 - Screen-space fog
 
 ### 0.17.0: Item generation and game saving
 - Automap notes
 - Character class generation questions
+- Initial camping implementation (pass time, heal, no enemy spawning)
 - Items generated from original data (no magical effects)
 - Enemy loot tables (based on level)
 - Ground loot tables
