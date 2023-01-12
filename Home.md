@@ -12,18 +12,19 @@ Features may come and go from here, or be moved around, depending on how the pro
 ### 0.15.0: Vanilla+ renderer
 - Classic 8-bit software renderer with modern enhancements (true 3D, custom scene graph, any screen resolutions, multi-threaded)
 
-### 0.16.0: Minimum-playable starting dungeon and core stats
+### 0.16.0: Minimum-playable starting dungeon, collision detection, and core stats
 - Attributes, level + experience, stat calculation, weight, stamina, speed, restrictions
+- Collision detection (+ climbing, jumping, swimming)
 - Entity interaction support (usable containers, placeholder conversation UI)
+- Movement sounds (walking, swimming)
 - Key locks implementation (pick up key and open associated door)
 - Initial inventory implementation (pick up/equip/drop placeholder items, generate placeholder items in loot/corpses, quest items do nothing)
 - Initial combat implementation (player health bar from class, enemies run towards player and attack, death animations, sounds)
 - NPC conversation support (citizen name, personality, ask directions, placeholder rumors/work)
 - NPC name generation
-- Screen-space fog
 
 ### 0.17.0: Item generation and game saving
-- Automap notes
+- Automap notes and fog of war
 - Character class generation questions
 - Initial camping implementation (pass time, heal, no enemy spawning)
 - Items generated from original data (no magical effects)
@@ -33,9 +34,8 @@ Features may come and go from here, or be moved around, depending on how the pro
 - NPC merchant item tables (tavern, blacksmith, wizard)
 - NPC services (tavern room, temple healing, equipment repair)
 
-### 0.18.0: Crime, collision detection, and random enemy generation
-- Collision detection (+ climbing, jumping, swimming)
-- City guards after committing a crime
+### 0.18.0: Crime, random enemy generation, and vehicles
+- City guards spawn after committing a crime
 - Lockpicking (locked containers and buildings)
 - Random enemy spawning (based on level)
 - Pickpocketing
@@ -56,6 +56,7 @@ Features may come and go from here, or be moved around, depending on how the pro
 - Key rebinding
 - Localization
 - Save game versioning support
+- Screen-space fog shader
 - Replace UI panels with more data-driven "UI collections"
 - UI scaling
 
