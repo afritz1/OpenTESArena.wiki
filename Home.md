@@ -54,6 +54,7 @@ Features may come and go from here, or be moved around, depending on how the pro
 - AZERTY + QWERTZ keyboard support (see strings in original executable)
 - Gamepad support
 - Key rebinding
+- Launcher application/better means of setting ArenaPath in options
 - Localization
 - Save game versioning support
 - Screen-space fog shader
