@@ -1,3 +1,6 @@
+## Sky gradient
+The game uses the fraction of a day (6 to 18 hours) in `0..255` range to copy 8 consecutive values from `DREARY/DAYTIME.COL` into indices `1..8` of the VGA palette, and uses `DITHER/DITHER2.IMG` to draw the sky gradient. The dither textures are 8x100 and are columns of pixels to fill the upper half of the screen.
+
 ## Mountains and clouds
 ``` ruby
 placeSkyboxStatics(num, template, pos, var, randomht) <-
