@@ -289,7 +289,6 @@ Movement logic (whether to stop and idle near the player or wander around the ar
           angleChange = -angleChange;
         }
         npcSprite->Angle += angleChange; // Ex. Change from angle 0 to angle -128.
-        puVar4 = &npcSprite->Angle;
         npcSprite->Angle = npcSprite->Angle & 0x1ff; // Limit to 511 or lower
         return;
       }
