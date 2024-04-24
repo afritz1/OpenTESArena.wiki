@@ -62,18 +62,17 @@ endif
 ### Fog
 
 ```C++
-short AngleMultipliers1[128]; // @466A6
-short AngleMultipliers2[513]; // @467A6
+short AngleMultipliers[641]; // @466A6
 
 // Called from the fog function, as well as many other functions in the game 
 void FUN_1000_937e(int angle, short &var1, short &var2) {
     int doubled_var1 = var1 * 2;
     int doubled_var2 = var2 * 2;
 
-    int imul_res1 = doubled_var1 * AngleMultipliers2[angle];
+    int imul_res1 = doubled_var1 * AngleMultipliers[angle + 128];
     int high_res1 = (unsigned int)imul_res1 >> 16;
 
-    int multiplier1 = AngleMultipliers1[angle];
+    int multiplier1 = AngleMultipliers[angle];
     int neg_multiplier1 = -multiplier1;
     if (neg_multiplier1 >= 0) {
         neg_multiplier1--;
@@ -84,10 +83,10 @@ void FUN_1000_937e(int angle, short &var1, short &var2) {
 
     var1 = high_res2 + high_res1;
 
-    int imul_res3 = doubled_var1 * AngleMultipliers1[angle];
+    int imul_res3 = doubled_var1 * AngleMultipliers[angle];
     int high_res3 = (unsigned int)imul_res3 >> 16;
 
-    int imul_res4 = doubled_var2 * AngleMultipliers2[angle];
+    int imul_res4 = doubled_var2 * AngleMultipliers[angle + 128];
     int high_res4 = (unsigned int)imul_res4 >> 16;
 
     var2 = high_res3 + high_res4;
