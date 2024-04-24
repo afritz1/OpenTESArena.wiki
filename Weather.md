@@ -127,7 +127,7 @@ short PlayerY;
 short WORD_4b80_191d = 4; // Initially 0, it will be 4 by the first call of this function, and +4 every time after (every game update).
 short PlayerAngle;
 
-// Called once every each game update
+// Called once every game world update
 int SampleFOGTXT()
 {
     // First the file FOG.TXT is loaded into memory if it hasn't been already. Omitted here.
