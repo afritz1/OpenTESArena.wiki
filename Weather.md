@@ -324,10 +324,10 @@ int SampleFOGTXT()
         intValue += intValue2;
             ntValue <<= 1;
         
-        intValue2 = FOGTXT[intValue]; // Get 2-byte value from data read from FOG.TXT
+        AX = FOGTXT[intValue]; // Get 2-byte value from data read from FOG.TXT
     }
     else { // untested
-        intValue2 = 0x0C00;        
+        AX = 0x0C00;        
     }
     
     //Store the value to the sample buffer and move the pointer to the buffer forward 2 bytes to prepare for the next iteration
