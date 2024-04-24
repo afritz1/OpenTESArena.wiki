@@ -58,3 +58,303 @@ endif
 `flash_colors` is a 3-byte array `@43602`
 
 `lightnings` is an image array of `lglit01.cfa`, `lglit02.cfa`, etc.
+
+### Fog
+
+```C++
+short AngleMultipliers1[128]; // @466A6
+short AngleMultipliers2[513]; // @467A6
+
+// Called from the fog function, as well as many other functions in the game 
+void FUN_1000_937e(int angle, short &var1, short &var2) {
+    int index = angle * 2;
+    int doubled_var1 = var1 * 2;
+    int doubled_var2 = var2 * 2;
+
+    int imul_res1 = doubled_var1 * AngleMultipliers2[index];
+    int high_res1 = (unsigned int)imul_res1 >> 16;
+
+    int multiplier1 = AngleMultipliers1[index];
+    int neg_multiplier1 = -multiplier1;
+    if (neg_multiplier1 >= 0) {
+        neg_multiplier1--;
+    }
+    
+    int imul_res2 = doubled_var2 * neg_multiplier1;
+    int high_res2 = (unsigned int)imul_res2 >> 16;
+
+    var1 = high_res2 + high_res1;
+
+    int imul_res3 = doubled_var1 * AngleMultipliers1[index];
+    int high_res3 = (unsigned int)imul_res3 >> 16;
+
+    int imul_res4 = doubled_var2 * AngleMultipliers2[index];
+    int high_res4 = (unsigned int)imul_res4 >> 16;
+
+    var2 = high_res3 + high_res4;
+
+    return;
+}
+
+short WORD_ARRAY_4b80_81d8[24]; // @439D8. Both read from and written to.
+
+int DWORD_4b80_819a = 0;
+int DWORD_4b80_819e = 0;
+int DWORD_4b80_81a2 = 0;
+int DWORD_4b80_81a6 = 0x6906904; // Constant value. @439A6.
+int DWORD_4b80_81aa;
+
+short WORD_4b80_81ae = 0;
+short WORD_4b80_81b0 = 0;
+short WORD_4b80_81b2 = 0;
+short WORD_4b80_81b4 = 0;
+short WORD_4b80_81b6 = 0;
+short WORD_4b80_81b8 = 0;
+short WORD_4b80_81c6 = 0;
+short WORD_4b80_81c8 = 0;
+short WORD_4b80_81ca = 0;
+short WORD_4b80_81d4 = 0xFC00; // Constant value. @439D4.
+short WORD_4b80_8208 = 0;
+
+short WORD_4b80_a784 = 0x92; // Variable value, but might always be 0x92 when this function is called.
+int DWORD_VALUE1;
+int DWORD_VALUE2;
+int DWORD_VALUE3;
+int DWORD_VALUE4;
+int DWORD_VALUE5;
+
+short PlayerX;
+short WORD_4b80_191b = 4; // Initially 0, it will be 4 by the first call of this function, and +4 every time after (every game update).
+short PlayerY;
+short WORD_4b80_191d = 4; // Initially 0, it will be 4 by the first call of this function, and +4 every time after (every game update).
+short PlayerAngle;
+
+// Called once every each game update
+int SampleFOGTXT()
+{
+    // First the file FOG.TXT is loaded into memory if it hasn't been already. Omitted here.
+
+    short AX;
+    short BX;
+    short CX;
+    short DI;
+    short DX;
+    short BP;
+    
+    int intValue; // Used here for 32-bit operations
+    int intValue2; // Used here for 32-bit operations
+    int intValue3; // Used here for 32-bit operations
+    long long longValue; // Used here for 64-bit operations
+    int index;
+    
+    int loopCount = 4;
+    index = 0;
+    
+    do {
+    AX = WORD_ARRAY_4b80_81d8[index];
+    CX = WORD_ARRAY_4b80_81d8[index+2];
+    DI = 511;
+    DI -= PlayerAngle;
+    
+    FUN_1000_937e(DI, AX, CX);
+    
+    BX = WORD_ARRAY_4b80_81d8[index+1];
+    WORD_ARRAY_4b80_81d8[index+3] = AX;
+
+    WORD_ARRAY_4b80_81d8[index+4] = BX;
+    WORD_ARRAY_4b80_81d8[index+5] = CX;
+    index += 6;
+    loopCount--;
+    } while (loopCount != 0);
+    
+    DWORD_4b80_819a = 0xD0300000; // Original game does a few calculations here to get the value, but it will always be this result
+    DWORD_4b80_81aa = 0xDD5D5D5E; // Original game does a few calculations here to get the value, but it will always be this result
+    WORD_4b80_8208 = 0;
+
+    do {
+    BP = WORD_4b80_a784;
+    BP >>= 3;
+    
+    AX = WORD_ARRAY_4b80_81d8[15];
+    AX -= WORD_ARRAY_4b80_81d8[3];
+    
+    intValue = AX * WORD_4b80_8208;
+    AX = intValue;
+    DX = intValue >> 16;
+    
+    intValue = AX / BP;
+    DX = intValue >> 16;
+    
+    AX += WORD_ARRAY_4b80_81d8[3];
+    WORD_4b80_81b0 = AX;
+    
+    AX = WORD_ARRAY_4b80_81d8[16];
+    AX -= WORD_ARRAY_4b80_81d8[4];
+    
+    intValue = AX * WORD_4b80_8208;
+    AX = intValue;
+    DX = intValue >> 16;
+    
+    intValue = AX / BP;
+    DX = intValue >> 16;
+    
+    AX += WORD_ARRAY_4b80_81d8[4];
+    WORD_4b80_81b4 = AX;
+    
+    AX = WORD_ARRAY_4b80_81d8[17];
+    AX -= WORD_ARRAY_4b80_81d8[5];
+    
+    intValue = AX * WORD_4b80_8208;
+    AX = intValue;
+    DX = intValue >> 16;
+    
+    AX += WORD_ARRAY_4b80_81d8[5];
+    WORD_4b80_81b8 = AX;
+    
+    WORD_4b80_81ae = 0;
+    WORD_4b80_81b2 = 0;
+    WORD_4b80_81b6 = 0;
+    
+    AX = WORD_ARRAY_4b80_81d8[21];
+    AX -= WORD_ARRAY_4b80_81d8[9];
+    
+    intValue = AX * WORD_4b80_8208;
+    AX = intValue;
+    DX = intValue >> 16;
+    
+    AX += WORD_ARRAY_4b80_81d8[9];
+    WORD_4b80_81c6 = AX;
+    
+    AX = WORD_ARRAY_4b80_81d8[22];
+    AX -= WORD_ARRAY_4b80_81d8[10];
+    
+    intValue = AX * WORD_4b80_8208;
+    AX = intValue;
+    DX = intValue >> 16;
+    
+    AX += WORD_ARRAY_4b80_81d8[10];
+    WORD_4b80_81c8 = AX;
+    
+    AX = WORD_ARRAY_4b80_81d8[23];
+    AX -= WORD_ARRAY_4b80_81d8[11];
+    
+    intValue = AX * WORD_4b80_8208;
+    AX = intValue;
+    DX = intValue >> 16;
+    
+    AX += WORD_ARRAY_4b80_81d8[11];
+    WORD_4b80_81ca = AX;
+    
+    BP = 39;
+    
+    AX = WORD_4b80_81c6;
+    AX -= WORD_4b80_81b0;
+    longValue = AX << 0x10;
+    longValue /= BP;
+    DWORD_VALUE3 = longValue;
+    
+    AX = WORD_4b80_81c8;
+    AX -= WORD_4b80_81b4;
+    longValue = AX << 0x10;
+    longValue /= BP;
+    DWORD_VALUE4 = longValue;
+    
+    AX = WORD_4b80_81ca;
+    AX -= WORD_4b80_81b8;
+    longValue = AX << 0x10;
+    longValue /= BP;
+    DWORD_VALUE5 = longValue;
+    
+    intValue = WORD_4b80_81b4 * WORD_4b80_81d4;
+    AX = intValue;
+    DX = intValue >> 16;
+    
+    intValue2 = (unsigned short)DX << 16 | (unsigned short)AX;
+    
+    DWORD_4b80_819e = intValue2;
+    
+    AX = WORD_4b80_81c8;
+    intValue = AX * WORD_4b80_81d4;
+    AX = intValue;
+    DX = intValue >> 16;
+    
+    intValue2 -= (unsigned short)DX << 16 | (unsigned short)AX;
+    
+    longValue = intValue2 * DWORD_4b80_81a6;
+    intValue = longValue;
+    intValue2 = longValue >> 32;
+    
+    DWORD_VALUE1 = intValue;
+    DWORD_VALUE2 = intValue2;
+    DWORD_4b80_81a2 = 0;
+    
+    loopCount = 40;
+    
+    do {
+    longValue = DWORD_4b80_819a;
+    intValue = DWORD_4b80_819e;
+    if (intValue != 0){
+        longValue /= intValue;
+        intValue = longValue;
+        if (intValue < 0){ // untested
+            intValue *= DWORD_4b80_81aa;
+            intValue2 = ((unsigned int)intValue2 >> 31) | ((unsigned int)intValue << 1);
+        }
+        
+        intValue3 = intValue; // Store for using below
+        
+        longValue = intValue * ((unsigned short)WORD_4b80_81ae | ((unsigned short)WORD_4b80_81b0 << 16));
+        intValue = longValue;
+        intValue2 = longValue >> 32;
+        intValue = ((unsigned int)intValue >> 24) | ((unsigned int)intValue2 << 8);
+        intValue += PlayerX + WORD_4b80_191b;
+        intValue = (unsigned int)intValue >> 6;
+        
+        longValue = intValue3 * ((unsigned short)WORD_4b80_81b6 | ((unsigned short)WORD_4b80_81b8 << 16));
+        intValue2 = longValue;
+        intValue3 = longValue >> 32;
+        intValue2 = ((unsigned int)intValue2 >> 24) | ((unsigned int)intValue3 << 8);
+        
+        intValue2 += PlayerY + WORD_4b80_191d;
+        intValue2 = (unsigned int)intValue2 >> 6;
+        
+        intValue &= 0x7f;
+        intValue <<= 7;
+        
+        intValue2 &= 0x7f;
+        
+        intValue += intValue2;
+            ntValue <<= 1;
+        
+        intValue2 = FOGTXT[intValue]; // Get 2-byte value from data read from FOG.TXT
+    }
+    else { // untested
+        intValue2 = 0x0C00;        
+    }
+    
+    //Store the value to the sample buffer and move the pointer to the buffer forward 2 bytes to prepare for the next iteration
+
+    //Get CF for ADC instruction
+    longValue = (unsigned int)DWORD_4b80_81a2 + (unsigned int)DWORD_VALUE1;
+
+    DWORD_4b80_81a2 += DWORD_VALUE1;
+    DWORD_4b80_819e += DWORD_VALUE2;
+    if (longValue > 0xFFFFFFFF) // ADC instruction, so add carry flag
+        DWORD_4b80_819e++;
+
+    WORD_4b80_81ae += (DWORD_VALUE3 & 0x0000FFFF);
+    WORD_4b80_81b0 += (DWORD_VALUE3 & 0xFFFF0000) >> 16;
+    WORD_4b80_81b2 += (DWORD_VALUE4 & 0x0000FFFF);
+    WORD_4b80_81b4 += (DWORD_VALUE4 & 0xFFFF0000) >> 16;
+    WORD_4b80_81b6 += (DWORD_VALUE5 & 0x0000FFFF);
+    WORD_4b80_81b8 += (DWORD_VALUE5 & 0xFFFF0000) >> 16;
+        
+    loopCount--;
+    } while (loopCount != 0);
+    
+    WORD_4b80_8208++;
+  } while (WORD_4b80_8208 != 25);
+
+    return;
+}
+```
