@@ -153,6 +153,7 @@ NPC attributes are stored in the internal format, where 255 corresponds to a dis
 0x20 - resistant to acid
 0x40 - resistant to poison
 0x80 - levitating
+0x0100 - Probably the Light effect
 0x0200 - silenced
 0x0400 - able to absorb spells
 0x0800 - able to reflect spells
