@@ -152,7 +152,7 @@ int SampleFOGTXT()
     AX = WORD_ARRAY_4b80_81d8[index];
     CX = WORD_ARRAY_4b80_81d8[index+2];
     DI = 511;
-    DI -= PlayerAngle;
+    DI -= PlayerAngle; // PlayerAngle is never larger than 511
     
     FUN_1000_937e(DI, AX, CX);
     
