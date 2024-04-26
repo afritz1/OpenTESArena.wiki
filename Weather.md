@@ -218,7 +218,6 @@ int SampleFOGTXT()
     
     intValue = AX * WORD_4b80_8208;
     AX = intValue;
-    DX = intValue >> 16;
     
     AX += WORD_ARRAY_4b80_81d8[9];
     WORD_4b80_81c6 = AX;
@@ -228,7 +227,6 @@ int SampleFOGTXT()
     
     intValue = AX * WORD_4b80_8208;
     AX = intValue;
-    DX = intValue >> 16;
     
     AX += WORD_ARRAY_4b80_81d8[10];
     WORD_4b80_81c8 = AX;
@@ -238,7 +236,6 @@ int SampleFOGTXT()
     
     intValue = AX * WORD_4b80_8208;
     AX = intValue;
-    DX = intValue >> 16;
     
     AX += WORD_ARRAY_4b80_81d8[11];
     WORD_4b80_81ca = AX;
@@ -264,21 +261,15 @@ int SampleFOGTXT()
     DWORD_VALUE5 = longValue;
     
     intValue = WORD_4b80_81b4 * WORD_4b80_81d4;
-    AX = intValue;
-    DX = intValue >> 16;
-    
-    intValue2 = (unsigned short)DX << 16 | (unsigned short)AX;
     
     DWORD_4b80_819e = intValue2;
     
     AX = WORD_4b80_81c8;
     intValue = AX * WORD_4b80_81d4;
-    AX = intValue;
-    DX = intValue >> 16;
-    
-    intValue2 -= (unsigned short)DX << 16 | (unsigned short)AX;
-    
+    intValue2 -= intValue;
+
     longValue = intValue2 * DWORD_4b80_81a6;
+    
     intValue = longValue;
     intValue2 = longValue >> 32;
     
@@ -301,14 +292,14 @@ int SampleFOGTXT()
         
         intValue3 = intValue; // Store for using below
         
-        longValue = intValue * ((unsigned short)WORD_4b80_81ae | ((unsigned short)WORD_4b80_81b0 << 16));
+        longValue = intValue * (long long)intValue * (long long)((unsigned short)WORD_4b80_81ae | ((unsigned short)WORD_4b80_81b0 << 16));
         intValue = longValue;
         intValue2 = longValue >> 32;
         intValue = ((unsigned int)intValue >> 24) | ((unsigned int)intValue2 << 8);
         intValue += PlayerX + WORD_4b80_191b;
         intValue = (unsigned int)intValue >> 6;
         
-        longValue = intValue3 * ((unsigned short)WORD_4b80_81b6 | ((unsigned short)WORD_4b80_81b8 << 16));
+        longValue = (long long)intValue3 * (long long)((unsigned short)WORD_4b80_81b6 | ((unsigned short)WORD_4b80_81b8 << 16));
         intValue2 = longValue;
         intValue3 = longValue >> 32;
         intValue2 = ((unsigned int)intValue2 >> 24) | ((unsigned int)intValue3 << 8);
@@ -322,7 +313,7 @@ int SampleFOGTXT()
         intValue2 &= 0x7f;
         
         intValue += intValue2;
-            ntValue <<= 1;
+        intValue <<= 1;
         
         AX = FOGTXT[intValue]; // Get 2-byte value from data read from FOG.TXT
     }
@@ -333,12 +324,17 @@ int SampleFOGTXT()
     //Store the value to the sample buffer and move the pointer to the buffer forward 2 bytes to prepare for the next iteration
 
     //Get CF for ADC instruction
-    longValue = (unsigned int)DWORD_4b80_81a2 + (unsigned int)DWORD_VALUE1;
+    bool carry = false;
+    unsigned int temp = (unsigned int)DWORD_4b80_81a2 + (unsigned int)DWORD_VALUE1;
+    if (temp < DWORD_4b80_81a2) {
+        carry = true; // overflow occurred
+    }
+    DWORD_4b80_81a2 = temp;   // Store the result back
 
-    DWORD_4b80_81a2 += DWORD_VALUE1;
     DWORD_4b80_819e += DWORD_VALUE2;
-    if (longValue > 0xFFFFFFFF) // ADC instruction, so add carry flag
-        DWORD_4b80_819e++;
+    if (carry) {
+         DWORD_4b80_819e++;  // ADC instruction, so add carry flag
+    }
 
     WORD_4b80_81ae += (DWORD_VALUE3 & 0x0000FFFF);
     WORD_4b80_81b0 += (DWORD_VALUE3 & 0xFFFF0000) >> 16;
