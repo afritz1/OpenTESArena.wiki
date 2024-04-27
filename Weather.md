@@ -417,37 +417,36 @@ void ApplySampledFogData()
     FOGTXTSample[27] = 0;
     
     do {
-    for (int i = 0; i < 40; i++ ){
-        FOGTXTSample[0 + i] = (FOGTXTSample[85 + i] - FOGTXTSample[45 + i]) >> 3;
-    }
+        for (int i = 0; i < 40; i++ ){
+            FOGTXTSample[0 + i] = (FOGTXTSample[85 + i] - FOGTXTSample[45 + i]) >> 3;
+        }
     
-    DS = FOGTXTSample[42];
-    ES = FOGTXTSample[43]; // 0x533C in testing, used for location of ESArray
-    CX = 8;
+        DS = FOGTXTSample[42];
+        ES = FOGTXTSample[43]; // 0x533C in testing, used for location of ESArray
+        CX = 8;
 
-    if (FOGTXTSample[40] == 1){
-        CX -= 6;
-    }
+        if (FOGTXTSample[40] == 1){
+            CX -= 6;
+        }
     
-    do {
+        do {
+            SI = FOGTXTSample[41] - 80;
+            DI = 0;
+            DX = FOGTXTSample[SI / 2];
+            BP = (FOGTXTSample[(SI + 2) / 2] - DX) >> 3;
+            FOGTXTSample[SI / 2] = DX + FOGTXTSample[0];
     
-    SI = FOGTXTSample[41] - 80;
-    DI = 0;
-    DX = FOGTXTSample[SI / 2];
-    BP = (FOGTXTSample[(SI + 2) / 2] - DX) >> 3;
-    FOGTXTSample[SI / 2] = DX + FOGTXTSample[0];
+            for (int i = 0; i < 39; i++){
+                IterateOverData;
+            }
     
-    for (int i = 0; i < 39; i++){
-            IterateOverData;
-    }
+            ApplyNewData;
+            SI++;
+            CX--;
+        } while (CX != 0);
     
-    ApplyNewData;
-    SI++;
-    CX--;
-    } while (CX != 0);
-    
-    FOGTXTSample[42] = DI;
-    FOGTXTSample[40]--;
+        FOGTXTSample[42] = DI;
+        FOGTXTSample[40]--;
     } while (FOGTXTSample[40] != 0);
 
     return ;
