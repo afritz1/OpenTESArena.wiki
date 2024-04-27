@@ -356,7 +356,7 @@ int SampleFOGTXT()
 Immediately after the FOG.TXT sampling function, the following function is called which uses the gathered data. The data from FOG.LGT is also used here without alterations, so it needs to have been loaded into memory first.
 
 ```
-short WORD_4b80_81ae = 0x533C; // This is variable. In testing was 0x533C, which matched the location (533C:0000) given here as ESArray.
+short WORD_4b80_81ae = 0x533C; // This is variable. In testing it was 0x533C, which matches the location (533C:0000) put in ES and represented here as  "ESArray".
 short WORD_4b80_a784 = 0x92; // Variable, but might always be 0x92 when fog functions called
 short FOGTXTSample[]; // The data that was gotten in SampleFOGTXT().
 char FOGLGT[1663]; // Actual size unknown, but this would cover all of FOG.LGT
