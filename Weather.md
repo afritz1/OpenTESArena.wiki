@@ -358,7 +358,7 @@ Immediately after the FOG.TXT sampling function, the following function is calle
 ```
 short WORD_4b80_81ae = 0x533C; // This is variable. In testing was 0x533C, which matched the location (533C:0000) given here as ESArray.
 short WORD_4b80_a784 = 0x92; // Variable, but might always be 0x92 when fog functions called
-short FOGTXTSample[]; // The data fetched in SampleFOGTXT().
+short FOGTXTSample[]; // The data that was gotten in SampleFOGTXT().
 char FOGLGT[1663]; // Actual size unknown, but this would cover all of FOG.LGT
 char ESArray[320]; // Unknown, but presumably for the 320 columns of pixels on the screen
 
