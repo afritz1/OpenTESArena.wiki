@@ -352,3 +352,104 @@ int SampleFOGTXT()
     return;
 }
 ```
+
+Immediately after the FOG.TXT sampling function, the following function is called which uses the gathered data. The data from FOG.LGT is also used here without alterations, so it needs to have been loaded into memory first.
+
+```
+short WORD_4b80_81ae = 0x533C; // This is variable. In testing was 0x533C, which matched the location (533C:0000) given here as ESArray.
+short WORD_4b80_a784 = 0x92; // Variable, but might always be 0x92 when fog functions called
+short FOGTXTSample[130]; // actual size unknown
+char FOGLGT[1663]; // actual size unknown, but this covers all of FOG.LGT
+char ESArray[320]; // Unknown, but presumably for the 320 columns of pixels on the screen
+
+#define ApplyNewData \
+    do { \
+        BX += DX; \
+        CX = (CX & 0xFF) | ((BX & 0xFF) << 8); \
+        BX = (BX & 0xFF00) | ESArray[DI]; \
+        AX = FOGLGT[BX]; \
+        BX = (CX & 0xFF00) >> 8; \
+        DX += BP; \
+        BX += DX; \
+        CX = (CX & 0xFF) | ((BX & 0xFF) << 8); \
+        BX = (BX & 0xFF00) | ESArray[DI + 1]; \
+        AX = (AX & 0xFF) | (FOGLGT[BX] << 8); \
+        ESArray[DI] = AX & 0xFF00; \
+        ESArray[DI+1] = AX & 0xFF; \
+        DI += 2; \
+        BX = (CX & 0xFF00) >> 8;\
+        DX += BP; \
+    } while(0)
+
+#define IterateOverData \
+    do { \
+        ApplyNewData; \
+        ApplyNewData; \
+        ApplyNewData; \
+        ApplyNewData; \
+        SI++; \
+        DX = FOGTXTSample[SI]; \
+        BP = FOGTXTSample[SI+1]; \
+        BP -= DX; \
+        BP >>= 3; \
+        FOGTXTSample[SI] = DX + FOGTXTSample[SI - 45]; \
+    } while(0)
+
+void ApplySampledFogData()
+{
+    short AX;
+    short BX;
+    short CX;
+    short DI;
+    short DX;
+    short BP;
+    short SI;
+    short DS;
+    short ES;
+    
+    for (int i = 0; i < 40; i++ ){
+        FOGTXTSample[405 + i] = 0;
+    }
+
+    FOGTXTSample[28] = WORD_4b80_81ae;
+    FOGTXTSample[25] = (WORD_4b80_a784 + 7) >> 3;
+    FOGTXTSample[26] = 170;
+    FOGTXTSample[27] = 0;
+    
+    do {
+    for (int i = 0; i < 40; i++ ){
+        FOGTXTSample[0 + i] = (FOGTXTSample[85 + i] - FOGTXTSample[45 + i]) >> 3;
+    }
+    
+    DS = FOGTXTSample[42];
+    ES = FOGTXTSample[43]; // 0x533C in testing, used for location of ESArray
+    CX = 8;
+
+    if (FOGTXTSample[40] == 1){
+        CX -= 6;
+    }
+    
+    do {
+    
+    SI = FOGTXTSample[41] - 80;
+    DI = 0;
+    DX = FOGTXTSample[SI / 2];
+    BP = (FOGTXTSample[(SI + 2) / 2] - DX) >> 3;
+    FOGTXTSample[SI / 2] = DX + FOGTXTSample[0];
+    
+    for (int i = 0; i < 39; i++){
+            IterateOverData;
+    }
+    
+    ApplyNewData;
+    SI++;
+    CX--;
+    } while (CX != 0);
+    
+    FOGTXTSample[42] = DI;
+    FOGTXTSample[40]--;
+    } while (FOGTXTSample[40] != 0);
+
+    return ;
+}
+```
