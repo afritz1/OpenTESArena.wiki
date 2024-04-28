@@ -128,7 +128,7 @@ short WORD_4b80_191d = 4; // Initially 0, it will be 4 by the first call of this
 short PlayerAngle;
 
 // Called once every game world update
-int SampleFOGTXT()
+void SampleFOGTXT()
 {
     // First the file FOG.TXT is loaded into memory if it hasn't been already. Omitted here.
 
