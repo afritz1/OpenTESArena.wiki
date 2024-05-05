@@ -389,7 +389,7 @@ char ESArray[320]; // Unknown, but presumably for the 320 columns of pixels on t
         ApplyNewData; \
         SI++; \
         DX = FOGTXTSample[SI]; \
-        BP = FOGTXTSample[SI+1]; \
+        BP = FOGTXTSample[SI + 1]; \
         BP -= DX; \
         BP >>= 3; \
         FOGTXTSample[SI] = DX + FOGTXTSample[SI - 45]; \
