@@ -47,34 +47,26 @@ return (rnd(256)<max(chance1,chance2))
 ## Critical strike
 
 ```C
-int GetCriticalStrikeMultipler(NPCDATA* attacker)
-{
+int GetCriticalStrikeMultipler(NPCDATA* attacker) {
   int level = attacker->level;
   int class = attacker->class;
-  if ((class & 0x40) != 0) // Has critical strikes
-  {
+  if ((class & 0x40) != 0) { // Has critical strikes
     int percentChancePerLevel = 1;
-    if ((class & 0x1f) == 10) // Thief
-    {
+    if ((class & 0x1f) == 10) { // Thief
       percentChancePerLevel = 2;
     }
-    else if (class == 0x4d) // Archer
-    { 
-      if (!IsEquippedWeaponARangedWeaponOrDagger(attacker))
-      {
-        return 1; // No critical strike
+    else if (class == 0x4d) { // Archer
+      if (!IsEquippedWeaponARangedWeaponOrDagger(attacker)) {
+        return 1; // 1x damage (no critical strike)
       }
       percentChancePerLevel = 3;
       goto rollforCriticalStrike;
     }
-    else if (class == 0xcb) // Assassin
-    {
+    else if (class == 0xcb) { // Assassin
       percentChancePerLevel = 3;
     }
-    if (!IsEquippedWeaponARangedWeaponOrDagger(attacker))
-    {
-      if (class == 0x4c) // Monk
-      {
+    if (!IsEquippedWeaponARangedWeaponOrDagger(attacker)) {
+      if (class == 0x4c) { // Monk
         percentChancePerLevel = 3;
         level = level >> 1;
       }
@@ -82,10 +74,8 @@ rollforCriticalStrike:
       int percentChance = percentChancePerLevel * level;
       int random = rand() % 100;
       int damageMultiplier = 1;
-      if (random < percentChance)
-      {
-        if (attacker == Player)
-        {
+      if (random < percentChance) {
+        if (attacker == Player) {
           ShowCriticalStrikeMessage();
         }
         damageMultiplier = 3;
@@ -93,7 +83,7 @@ rollforCriticalStrike:
       return damageMultiplier;
     }
   }
-  return 1; // No critical strike
+  return 1; // 1x damage (no critical strike)
 }
 ```
 `IsEquippedWeaponARangedWeaponOrDagger()` returns true if a weapon is equipped and its `SlotID` matches any of the entries in the 3-byte array `@3CF50`.
