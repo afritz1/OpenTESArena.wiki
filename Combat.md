@@ -125,8 +125,7 @@ bool IsUndead(int creatureID) {
   int i = 7;
   int index = 0;
   do {
-    if ((UndeadCreatureIDs[index] == creatureID)
-    {
+    if ((UndeadCreatureIDs[index] == creatureID) {
       return true;
     }
     index++;
