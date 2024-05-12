@@ -134,7 +134,7 @@ bool IsUndead(int creatureID) {
   return false;
 }
 ```
-`UndeadCreatureIDs` are the seven from the list `@438F4`.
+`UndeadCreatureIDs` are the seven from the list `@47624`.
 
 5. If the target is undead and the weapon is silver, the damage is doubled.
 
