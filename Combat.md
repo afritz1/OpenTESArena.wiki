@@ -108,23 +108,20 @@ If no weapon is equipped, damage depends on if and what kind of gauntlets are eq
 4. For rangers, their `npc.level+1` is added to the damage if the target is not undead. (This is broken in the original game(see below).)
 
 ```C
-int ApplyRangerBonus(NPCDATA* npcData, int damage)
-{
-  if (npcData->Class == 0xe) // is a Ranger
-  {
+int ApplyRangerBonus(NPCDATA* npcData, int damage) {
+  int damageWithRangerBonus = damage;
+  if (npcData->Class == 0xe) { // is a Ranger
     // IsUndead() is passed the current damage total although it expects the enemy type ID.
     // It may also be a bug that the bonus is given for non-creature enemies.
-    if ((TargetNpcData->StatusFlags & 0x1000) && IsUndead(damage)) // The 0x1000 flag means a creature (non-class) enemy. 
-    {
+    if ((TargetNpcData->StatusFlags & 0x1000) && IsUndead(damage)) { // The 0x1000 flag means a creature (non-class) enemy.
       return damage; // No bonus.
     }
-    damage = damage + (npcData->Level + 1);
+    damageWithRangerBonus += (npcData->Level) + 1;
   }
-  return damage;
+  return damageWithRangerBonus;
 }
 
-bool IsUndead(int creatureID)
-{
+bool IsUndead(int creatureID) {
   int i = 7;
   int index = 0;
   do {
@@ -138,7 +135,7 @@ bool IsUndead(int creatureID)
   return false;
 }
 ```
-`UndeadCreatureIDs` are the seven from the list `@47624`.
+`UndeadCreatureIDs` are the seven from the list `@438F4`.
 
 5. If the target is undead and the weapon is silver, the damage is doubled.
 
