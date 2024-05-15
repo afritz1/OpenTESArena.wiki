@@ -52,7 +52,7 @@ unsigned short PickPixel() {
 }
 
 void PixelationEffect(short HorizontalPixels, short VerticalPixels, short startRow, short startColumn) {
-  short loopCount;
+  unsigned short loopCount;
   unsigned short nextPixel;
   unsigned short pixel;
   unsigned short row;
