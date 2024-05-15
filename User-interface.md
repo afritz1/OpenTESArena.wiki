@@ -67,7 +67,7 @@ if ((GameOptions & 2) == 0) { // If pixelation is enabled
       column = pixel % HorizontalPixels;
       row = pixel / HorizontalPixels;
       nextPixel += (row * 320) + column;
-      VGAMemory[nextPixel] = NewImageBuffer[nextPixel];
+      CurrentScreen[nextPixel] = NewScreen[nextPixel];
       if ((loopCount & 0x3ff) == 0) { // Every 1024 iterations
         SyncWithVerticalRetrace();
       }
