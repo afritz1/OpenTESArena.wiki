@@ -37,3 +37,50 @@ For Argonians, the `xLIZn.IMG` is drawn over the helmet instead. `x` is ether `M
 The **portraits** are located at the points stored in a `WORD` array `@46F30` in X, Y format.
 
 The **keys** are drawn vertically from (8,16) with 10 px increment.
+
+## Pixelation effect
+
+A pixelation effect can be used as a transition between two screens.
+
+```C++
+unsigned short PixelationValue = @43F84; // Default value is 0x1235
+
+unsigned short PickPixel() {
+    unsigned short result = (unsigned short)(PixelationValue * 1509) + 41;
+    PixelationValue = result;
+    return result;
+}
+
+void PixelationEffect(short HorizontalPixels, short VerticalPixels, short startRow, short startColumn) {
+  short loopCount;
+  unsigned short nextPixel;
+  unsigned short pixel;
+  unsigned short row;
+  unsigned short column;
+
+if ((GameOptions & 2) == 0) { // If pixelation is enabled
+    unsigned short totalPixels = HorizontalPixels * VerticalPixels;
+    loopCount = 64000; // One iteration for every pixel of the 320x200 display
+    nextPixel = (320 * startRow) + startColumn;
+    do {
+      pixel = PickPixel() % totalPixels;
+      column = pixel % HorizontalPixels;
+      row = pixel / HorizontalPixels;
+      nextPixel += (row * 320) + column;
+      VGAMemory[nextPixel] = NewImageBuffer[nextPixel];
+      if ((loopCount & 0x3ff) == 0) { // Every 1024 iterations
+        SyncWithVerticalRetrace();
+      }
+      loopCount --;
+    } while (loopCount != 0);
+  }
+  return;
+}
+```
+
+The game uses an array `@49A3A` of pixel offsets for the start of each row, but as the values are equivalent to `row * 320`, that is what is used in the above pseudocode for simplicity.
+
+This function is always called with the arguments `(320, 200, 0, 0)` in the original game, except for one call (unknown if it is used) of `(320, 80, 119, 0)`. For the `(320, 200, 0, 0)` calls the calculations involving `row` and `column` are redundant and one could just use `nextPixel += pixel`.
+
+By default pixelation is enabled. It can be toggled on or off in-game with the F4 key. In addition for displaying message boxes it is used for drawing images in the introduction, where it is always enabled because starting a new game resets the toggle.
+
