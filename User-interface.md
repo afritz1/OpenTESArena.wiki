@@ -82,5 +82,5 @@ The game uses an array `@49A3A` of pixel offsets for the start of each row, but 
 
 This function is always called with the arguments `(320, 200, 0, 0)` in the original game, except for one call (unknown if it is used) of `(320, 80, 119, 0)`. For these calls that use `320` for `HorizontalPixels` the calculations involving `row` and `column` are redundant and one could just use `nextPixel += pixel`.
 
-By default pixelation is enabled. It can be toggled on or off in-game with the F4 key. In addition for displaying message boxes it is used for drawing images in the introduction, where it is always enabled because starting a new game resets the toggle.
+By default pixelation is enabled. It can be toggled on or off in-game with the F4 key. In addition to being used for displaying message boxes it is also used for drawing images in the introduction, where it is always enabled because starting a new game resets the toggle.
 
