@@ -9,9 +9,6 @@ The Arena manual is also an excellent resource for understanding the game's rule
 
 Features may come and go from here, or be moved around, depending on how the project is progressing. This list is not exhaustive.
 
-### 0.15.0: Vanilla+ renderer
-- Classic 8-bit software renderer with modern enhancements (true 3D, custom scene graph, any screen resolutions, multi-threaded)
-
 ### 0.16.0: Minimum-playable starting dungeon, collision detection, and core stats
 - Attributes, level + experience, stat calculation, weight, stamina, speed, restrictions
 - Collision detection (+ climbing, jumping, swimming)
@@ -85,3 +82,6 @@ Features may come and go from here, or be moved around, depending on how the pro
 - Weather effects (rain, snow, thunderstorms), no screen-space fog
 - Input system redesign (input listener registration, input action definitions, easier to add key rebinding later on) ([#219](https://github.com/afritz1/OpenTESArena/pull/219))
 - UI system redesign (add UI texture handle allocation, UI building blocks like image texture functions, vector space geometry, anchoring, draw calls) ([#209](https://github.com/afritz1/OpenTESArena/pull/209), [#216](https://github.com/afritz1/OpenTESArena/pull/216), [#220](https://github.com/afritz1/OpenTESArena/pull/220))
+
+### 0.15.0: Vanilla+ renderer - Aug. 5, 2024
+- Classic 8-bit software renderer with modern enhancements (true 3D, custom scene graph, any screen resolutions, multi-threaded)
