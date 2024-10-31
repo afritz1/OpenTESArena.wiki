@@ -1,9 +1,25 @@
-## What is OpenTESArena?
-OpenTESArena is an open-source engine re-implementation for "The Elder Scrolls: Arena" by Bethesda Softworks, being developed from scratch in modern C++. It requires a copy of the original game data from either the floppy disk version (available on the official website [here](https://elderscrolls.bethesda.net/en/arena)) or the CD version in order to play.
+## Project Background
+OpenTESArena is an open-source engine re-implementation for "The Elder Scrolls: Arena" by Bethesda Softworks, being developed from scratch in modern C++. It requires a copy of the original game data available on [Steam](https://store.steampowered.com/app/1812290/The_Elder_Scrolls_Arena/), [GOG](https://www.gog.com/en/game/the_elder_scrolls_arena), or the [Bethesda website](https://elderscrolls.bethesda.net/en/arena) in order to play.
 
-Early on, documentation about Arena's technical details was either hard to find or non-existent, but thanks to the efforts of several contributors, this wiki now contains a large collection of information regarding all aspects of the game, and continues to be revised from time to time.
+When this started in 2016, technical documentation about Arena was very hard to find, but thanks to the efforts of several contributors, this wiki now contains a valuable library of information regarding all aspects of the game, and continues to be revised from time to time.
 
-The Arena manual is also an excellent resource for understanding the game's rules and design. However, not all of the stated values are accurately reproduced in-game. Therefore, the behavior of the original executable is preferred for tie-breaking and new quality-of-life changes are based off of it as well.
+Arena's manual is an excellent resource for understanding the game's rules and design. However, not all stated values are accurately reproduced in-game, and as such, the behavior of the executable is preferred for decision-making, and new quality-of-life changes are based off that as well.
+
+This project was and largely still is motivated by a desire to learn engine programming, avoid ancient APIs like OpenGL, and have a sandbox for unusual features like software rendering and ray tracing. The end goal is a complete experience for Arena that runs well on modern PCs.
+
+## Progress
+Last updated Oct 31 2024
+- File formats: 95%
+- World generation: 100%
+- Collision detection: 10%
+- Combat: 5%
+- Items: 0%
+- Spells: 0%
+- NPC interaction: 5%
+- Quests: 0%
+- Cinematics: 5%
+- Weather effects: 90%
+- Save/load: 0%
 
 ## Roadmap
 
@@ -51,7 +67,7 @@ Features may come and go from here, or be moved around, depending on how the pro
 - AZERTY + QWERTZ keyboard support (see strings in original executable)
 - Gamepad support
 - Key rebinding
-- Launcher application/better means of setting ArenaPath in options
+- Launcher application/better means of setting ArenaPaths in options
 - Localization
 - Save game versioning support
 - Screen-space fog shader
