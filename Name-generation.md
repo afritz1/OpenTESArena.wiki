@@ -1,5 +1,7 @@
 ## Names
 
+There are 58 lists of name chunks found in NAMECHNK.DAT.
+
 Before generating a name, the Arena PRNG should be initialized with the corresponding seed. The generation process is depending on the race and sex.
 
 Names are composed from left to right by calculating `rnd() mod chunk[i].StringCount`; if a percentage is provided, you need to calculate `rnd() mod 100`.
