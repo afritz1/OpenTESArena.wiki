@@ -1,5 +1,5 @@
 ## Project Background
-OpenTESArena is an open-source engine re-implementation for "The Elder Scrolls: Arena" by Bethesda Softworks, being developed from scratch in modern C++. It requires a copy of the original game data available on [Steam](https://store.steampowered.com/app/1812290/The_Elder_Scrolls_Arena/), [GOG](https://www.gog.com/en/game/the_elder_scrolls_arena), or the [Bethesda website](https://elderscrolls.bethesda.net/en/arena) in order to play.
+OpenTESArena is an open-source engine re-implementation for "The Elder Scrolls: Arena" by Bethesda Softworks, being developed from scratch in modern C++. It requires a copy of the original game data available for free on [Steam](https://store.steampowered.com/app/1812290/The_Elder_Scrolls_Arena/), [GOG](https://www.gog.com/en/game/the_elder_scrolls_arena), or the [Bethesda website](https://elderscrolls.bethesda.net/en/arena) in order to play.
 
 When work started in 2016, technical documentation about Arena was very hard to find, but thanks to the efforts of several contributors, this wiki now contains a valuable library of information regarding all aspects of the game, and continues to be revised from time to time.
 
@@ -23,44 +23,58 @@ Last updated Oct 31 2024
 
 ## Roadmap
 
-Features may come and go from here, or be moved around, depending on how the project is progressing. This list is not exhaustive.
+Features may come and go from here or be moved around depending on how the project is progressing. This list is not exhaustive.
 
-### 0.16.0: Minimum-playable starting dungeon, collision detection, and core stats
-- Attributes, level + experience, stat calculation, weight, stamina, speed, restrictions
-- Collision detection (+ climbing, jumping, swimming)
-- Entity interaction support (usable containers, placeholder conversation UI)
-- Movement sounds (walking, swimming)
-- Key locks implementation (pick up key and open associated door)
-- Initial inventory implementation (pick up/equip/drop placeholder items, generate placeholder items in loot/corpses, quest items do nothing)
-- Initial combat implementation (player health bar from class, enemies run towards player and attack, death animations, sounds)
-- NPC conversation support (citizen name, personality, ask directions, placeholder rumors/work)
-- NPC name generation
+### 0.16.0: Minimum-playable starting dungeon
+- Initial combat functionality (basic stats, death animations, no AI)
+- Initial inventory functionality (pick up/drop items, simple items in loot)
+- Collision detection, jumping, swimming, climbing
+- Door keys implementation (pick up key and open associated locked door)
+- Stamina exhaustion
+- Class attributes displayed in character sheet
+- Movement sounds
+- Citizen name generation
 
-### 0.17.0: Item generation and game saving
-- Automap notes and fog of war
-- Character class generation questions
-- Initial camping implementation (pass time, heal, no enemy spawning)
-- Items generated from original data (no magical effects)
-- Enemy loot tables (based on level)
-- Ground loot tables
-- Loading/saving (+ classic save support)
-- NPC merchant item tables (tavern, blacksmith, wizard)
-- NPC services (tavern room, temple healing, equipment repair)
+### 0.17.0: Combat calculation, loot tables, and NPC conversations
+- Combat stat calculation (dice rolls, armor, modifiers)
+- Enemies approach player and attack
+- Experience from killing enemies
+- Level up and assign bonus points
+- Equip weapons and armor on character
+- Item condition
+- Inventory over-encumbrance
+- Player movement speed determined by attribute
+- Loot tables with original items (no magic items yet)
+- NPC merchant services and item tables (no spell making yet)
+- Citizen conversation support (personality, ask directions, rumors, memory of player)
+- Camping
+- Lockpicking containers and building entrances
+- More renderer optimization (mesh combining, draw call batching)
 
-### 0.18.0: Crime, random enemy generation, and vehicles
-- City guards spawn after committing a crime
-- Lockpicking (locked containers and buildings)
-- Random enemy spawning (based on level)
-- Pickpocketing
-- Vehicle support (rowboats)
+### 0.18.0: Crime, random enemy generation, and game saving
+- Guards spawn after committing a crime
+- Random enemy spawning
 - No wandering NPCs at night
+- Pickpocketing
+- Store entrance messages
+- Character class generation questions
+- Vehicle support (rowboats)
+- Loading/saving (including classic save support)
+- Automap notes and fog of war
 
-### 0.19.0: Quests and spells
+### 0.19.0: Spells and enchantments
+- Spells
+- Item enchantments
 - Character class traits/specials
+- Diseases
+- Intoxication
+
+### 0.20.0: Quests and NPC service discounts
+- Quests
+- Artifacts
 - Holidays
 - Logbook
-- Quests
-- Spells/enchantments
+- Citizens can tell player about work
 
 ### TBD/Wishlist
 - Automap zoom-in/out
