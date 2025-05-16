@@ -32,7 +32,13 @@ Features may come and go from here or be moved around depending on how the proje
 - Door keys implementation (pick up key and open associated locked door)
 - Movement sounds
 
-### 0.17.0: Combat calculation, loot tables, and NPC conversations
+### 0.17.0: Rendering and geometry optimization
+- Draw call batching / mesh combining
+- Geometry occlusion system (evolution of visibility quadtree)
+- Puddle reflection shader rework
+- Ground collider combining for smoother player movement
+
+### 0.18.0: Combat calculation, loot tables, and NPC conversations
 - Combat stats, dice rolls, armor, modifiers
 - Enemy AI, approach player and attack
 - Experience from killing enemies
@@ -46,9 +52,8 @@ Features may come and go from here or be moved around depending on how the proje
 - Citizen conversation support (personality, ask directions, rumors, memory of player)
 - Camping
 - Lockpicking containers and building entrances
-- More renderer optimization (mesh combining, draw call batching)
 
-### 0.18.0: Crime, random enemy generation, and game saving
+### 0.19.0: Crime, random enemy generation, and game saving
 - Guards spawn after committing a crime
 - Random enemy spawning
 - No wandering NPCs at night
@@ -59,14 +64,14 @@ Features may come and go from here or be moved around depending on how the proje
 - Loading/saving (including classic save support)
 - Automap notes and fog of war
 
-### 0.19.0: Spells and enchantments
+### 0.20.0: Spells and enchantments
 - Spells
 - Item enchantments
 - Character class traits/specials
 - Diseases
 - Intoxication
 
-### 0.20.0: Quests and NPC service discounts
+### 0.21.0: Quests and NPC service discounts
 - Quests
 - Artifacts
 - Holidays
