@@ -26,23 +26,20 @@ Last updated Oct 31 2024
 Features may come and go from here or be moved around depending on how the project is progressing. This list is not exhaustive.
 
 ### 0.16.0: Minimum-playable starting dungeon
-- Initial combat functionality (basic stats, death animations, no AI)
-- Initial inventory functionality (pick up/drop items, simple items in loot)
+- Baseline combat functionality (basic stats, enemy death animations, no AI)
 - Collision detection, jumping, swimming, climbing
+- Baseline inventory functionality (open loot containers, pick up items)
 - Door keys implementation (pick up key and open associated locked door)
-- Stamina exhaustion
-- Class attributes displayed in character sheet
 - Movement sounds
-- Citizen name generation
 
 ### 0.17.0: Combat calculation, loot tables, and NPC conversations
-- Combat stat calculation (dice rolls, armor, modifiers)
-- Enemies approach player and attack
+- Combat stats, dice rolls, armor, modifiers
+- Enemy AI, approach player and attack
 - Experience from killing enemies
 - Level up and assign bonus points
 - Equip weapons and armor on character
 - Item condition
-- Inventory over-encumbrance
+- Inventory over-encumbrance and item dropping
 - Player movement speed determined by attribute
 - Loot tables with original items (no magic items yet)
 - NPC merchant services and item tables (no spell making yet)
