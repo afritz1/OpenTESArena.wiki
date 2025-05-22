@@ -8,29 +8,22 @@ Arena's manual is an excellent resource for understanding the game's rules and d
 This project is motivated by a desire to do good engine programming, avoid ancient APIs like OpenGL, and pursue unusual features like software rendering and ray tracing. The end goal is a complete experience for Arena that runs well on modern PCs.
 
 ## Progress
-Last updated Oct 31 2024
+Last updated May 21 2025
 - File formats: 95%
 - World generation: 100%
-- Collision detection: 10%
-- Combat: 5%
-- Items: 0%
+- Collision detection: 80%
+- Combat: 25%
+- Items: 20%
 - Spells: 0%
-- NPC interaction: 5%
+- NPC interaction: 15%
 - Quests: 0%
-- Cinematics: 5%
+- Cinematics: 10%
 - Weather effects: 90%
 - Save/load: 0%
 
 ## Roadmap
 
 Features may come and go from here or be moved around depending on how the project is progressing. This list is not exhaustive.
-
-### 0.16.0: Minimum-playable starting dungeon
-- Baseline combat functionality (basic stats, enemy death animations, no AI)
-- Collision detection, jumping, swimming, climbing
-- Baseline inventory functionality (open loot containers, pick up items)
-- Door keys implementation (pick up key and open associated locked door)
-- Movement sounds
 
 ### 0.17.0: Rendering and geometry optimization
 - Draw call batching / mesh combining
@@ -117,3 +110,11 @@ Features may come and go from here or be moved around depending on how the proje
 
 ### 0.15.0: Vanilla+ renderer - Aug. 5, 2024
 - Classic 8-bit software renderer with modern enhancements (true 3D, custom scene graph, any screen resolutions, multi-threaded)
+
+### 0.16.0: Minimum-playable starting dungeon - May 21, 2025
+- Baseline combat functionality (basic stats, enemy death animations, no AI)
+- Collision detection, jumping, swimming, climbing
+- Baseline inventory functionality (open loot containers, pick up items)
+- Door keys implementation (pick up key and open associated locked door)
+- Movement sounds
+- Citizen name generation
