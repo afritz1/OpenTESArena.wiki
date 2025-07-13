@@ -27,7 +27,7 @@ Features may come and go from here or be moved around depending on how the proje
 
 ### 0.17.0: Rendering and geometry optimization
 - Draw call batching / mesh combining
-- Geometry occlusion system (evolution of visibility quadtree)
+- Lighting rework (tiled forward renderer)
 - Puddle reflection shader rework
 - Ground collider combining for smoother player movement
 
@@ -78,6 +78,7 @@ Features may come and go from here or be moved around depending on how the proje
 - Key rebinding
 - Launcher application/better means of setting ArenaPaths in options
 - Localization
+- Occlusion culling to reduce draw calls (evolution of visibility quadtree)
 - Save game versioning support
 - Screen-space fog shader
 - Replace UI panels with more data-driven "UI collections"
