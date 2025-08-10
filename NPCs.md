@@ -421,8 +421,8 @@ void AI_AdjustPositionForMovement(NPC* npc) {
         }
     }
 
-    npc->X = AX;
-    npc->Z = BX;
+    npc->x = AX;
+    npc->z = BX;
 }
 
 // Distance function: quarter of larger delta plus smaller delta
@@ -441,8 +441,8 @@ bool AI_LOSCheck(NPC* npc)
     npc->flags &= 0xf7ff; // clear obstructed flag
     uint16 startX = PlayerX >> 7;
     uint16 startZ = PlayerZ >> 7;
-    uint16 endX = npc->X >> 7;
-    uint16 endZ = npc->Z >> 7;
+    uint16 endX = npc->x >> 7;
+    uint16 endZ = npc->z >> 7;
     bool haveLOS = LOS_Check(startX, startZ, endX, endZ); // TODO
     if(!haveLOS) {
         npc->flags |= 0x800; // set obstructed flag
