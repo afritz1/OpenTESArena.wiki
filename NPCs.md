@@ -395,13 +395,13 @@ void AI_AdjustPositionForMovement(NPC* npc) {
         // Default "blocked" coords
         tmpPos1.x = tmpPos2.x = tmpPos3.x = tmpPos4.x = 0x6000;
 
-        // Get position for right turn (+0x64)
+        // Try turning right (+0x64)
         if(!AI_CalcStepCandidate(npc, facing + 0x64))
         {
             tmpPos1.x = AX; tmpPos1.z = BX;
         }
 
-        // Get position for left turn (−0x64)
+        // Try turning left (−0x64)
         if(!AI_CalcStepCandidate(npc, facing - 0x64))
         {
             tmpPos2.x = AX; tmpPos2.z = BX;
