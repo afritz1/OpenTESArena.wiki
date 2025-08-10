@@ -398,18 +398,18 @@ void AI_AdjustPositionForMovement(NPC* npc) {
         // Get position for right turn (+0x64)
         if(!AI_CalcStepCandidate(npc, facing + 0x64))
         {
-            tmpPos1.x = AX; tmpPos1.y = BX;
+            tmpPos1.x = AX; tmpPos1.z = BX;
         }
 
         // Get position for left turn (−0x64)
         if(!AI_CalcStepCandidate(npc, facing - 0x64))
         {
-            tmpPos2.x = AX; tmpPos2.y = BX;
+            tmpPos2.x = AX; tmpPos2.z = BX;
         }
 
         // Pick position closer to player
-        int distLeft = Distance_Manhattanish(tmpPos2.x, tmpPos2.y, PlayerX, PlayerY);
-        int distRight = Distance_Manhattanish(tmpPos1.x, tmpPos1.y, PlayerX, PlayerY);
+        int distLeft = Distance_Manhattanish(tmpPos2.x, tmpPos2.z, PlayerX, PlayerZ);
+        int distRight = Distance_Manhattanish(tmpPos1.x, tmpPos1.z, PlayerX, PlayerZ);
 
         if(distRight < distLeft)
         {
