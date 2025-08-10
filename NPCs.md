@@ -139,7 +139,7 @@ Eh Stone Golem
 13h Final boss (unused?)
 ```
 
-TODO: spells for enemy humanoids, regeneration/ability details
+TODO: regeneration/ability details
 
 Monster experience is calculated as `baseExperience + maxHP * experienceMultiplier`.
 
@@ -229,7 +229,7 @@ void AI_Update(ActorAIState* ai) {
                     return;
                 }
             }
-            else { // not a monster
+            else { // humanoid
                 if(ai->Flags & 0x0010) // already doing melee attack
                     return;
             }
