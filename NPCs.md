@@ -39,7 +39,7 @@ The monster races are 1-based. The lists below are indexed by `race - 1`. There 
 * Blood: byte array `@4762F` (index into animation list `@42EFC`)
 * Disease chance: signed byte array `@42212`. Negative values have special meaning.
 
-## Spell assignment
+### Spell assignment
 
 For the final boss, `npcData->KnownSpellCount` is set to 6, and a byte-array `@421F9` is used for assigning to `npcData->KnownSpellIDs`. These IDs (0-based) match the order of the spells as seen in the "SPELLS" files, such as `SPELLS.LST`.
 
@@ -53,34 +53,34 @@ Ch       Ice Bolt
 3Fh      Spell Drain
 ```
 
-For other enemy-types, the following is done. "creatureID" is a 0-based byte for the enemy index. "npcData" is a pointer to an NPCDATA structure.
+For other enemy-types, the following is done. "monsterID" is a 0-based byte for the enemy index. "npcData" is a pointer to an NPCDATA structure.
 
 ```C
-  if (creatureID != 0x23) { // If not the final boss
+  if (monsterID != 0x23) { // If not the final boss
     if (npcData->Race == 0x16 || npcData->Race == 0x0E || npcData->Race == 0x17) // If Vampire, Troll or Lich
     {
       AddRegeneration(); // TODO: Parameters passed to this function differ for these three enemy types
     }
     npcData->KnownSpellCount = 0;
-    if (creatureID == 4) { // Snow Wolf
+    if (monsterID == 4) { // Snow Wolf
       npcData->KnownSpellCount = 1;
       npcData->KnownSpellIDs[0] = 0xc; // Ice Bolt
       *(unsigned char *)(npcData + 8) = 0xff; // Unknown (number of spell casts? 0xFF for infinite?)
       *(unsigned char *)(npcData + 5) = 6; // Unknown (caster level?)
     }
-    if (creatureID == 0xB) { // Ghost
+    if (monsterID == 0xB) { // Ghost
       npcData->KnownSpellCount = 1;
       npcData->KnownSpellIDs[0] = 0x3f; // Spell Drain
       *(unsigned char *)(npcData + 8) = 0xff; // Unknown
       *(unsigned char *)(npcData + 5) = 5; // Unknown
     }
-    if (creatureID == 0xA) { // Hell Hound
+    if (monsterID == 0xA) { // Hell Hound
       npcData->KnownSpellCount = 1;
       npcData->KnownSpellIDs[0] = 0x10; // Fireball
       *(unsigned char *)(npcData + 8) = 0xff; // Unknown
       *(unsigned char *)(npcData + 5) = 6; // Unknown
     }
-    if (creatureID >= 0xE) { // Wraith or higher
+    if (monsterID >= 0xE) { // Wraith or higher
       npcData->KnownSpellCount = CreatureKnownSpellCounts[creatureID]; // Byte-array @421E6
       npcData->KnownSpellIDs[0] = CreatureKnownSpellIDs[creatureID]; // Byte-array @421F0
      *(unsigned char *)(npcData + 8) = CreatureSpellUnknowns[creatureID]; // Byte-array @42209
@@ -90,7 +90,7 @@ For other enemy-types, the following is done. "creatureID" is a 0-based byte for
 ```
 
 ```
-CreatureKnownSpellCounts
+MonsterKnownSpellCounts
 1h Wraith
 1h Homonculus
 0h Ice Golem
@@ -102,7 +102,7 @@ CreatureKnownSpellCounts
 1h Lich
 6h Final boss (unused?)
 
-CreatureKnownSpellIDs
+MonsterKnownSpellIDs
 10h Wraith: Fireball
 1Ch Homonculus: Lightning
 FFh Ice Golem: None
@@ -114,7 +114,7 @@ FFh Iron Golem: None
 1Ch Lich: Lightning
 (From the next byte is the 6-element array for the final boss's spell IDs)
 
-CreatureSpellUnknowns (numbers of spell casts?)
+MonsterSpellUnknowns (numbers of spell casts?)
 3h Wraith
 5h Homonculus
 0h Ice Golem
@@ -126,7 +126,7 @@ CreatureSpellUnknowns (numbers of spell casts?)
 5h Lich
 5h Final boss (unused?)
 
-CreatureSpellUnknowns2 (caster levels?)
+MonsterSpellUnknowns2 (caster levels?)
 Bh Wraith
 Ch Homonculus
 0h Ice Golem
@@ -141,7 +141,7 @@ Eh Stone Golem
 
 TODO: spells for enemy humanoids, regeneration/ability details
 
-Creature experience is calculated as `baseExperience + maxHP * experienceMultiplier`.
+Monster experience is calculated as `baseExperience + maxHP * experienceMultiplier`.
 
 * Animation: `@4222B`. Monsters have a special 3-frame death animation at the index 5 (`...6`).
 
@@ -149,6 +149,153 @@ Creature experience is calculated as `baseExperience + maxHP * experienceMultipl
 00..05  walk
 06..07  look around (a special sequence of 6, 0, 7, 0)
 08..11  attack (damage is done  in the frame 10)
+```
+
+### AI
+Every game tick the following occurs (incomplete).
+```
+void EnemyAI_Tick(ActorAIState* ai) {
+    // Citizen
+    if(ai->Flags & 4) {
+        if(ai->ByteAt0xC == unknown) {
+            ai->animationFrame = 0xFF; // despawn?
+        }
+        else {
+            AI_Citizen_Move(ai);
+        }
+        return;
+    }
+
+    // Enemy
+    if(ai->ByteAt0xC == 0xC5 || ai->ByteAt0xC == unknown) { // disabled?
+        return;
+    }
+
+    Actor* actor = GetActor(ai->actorIndex);
+
+    if(actor->statusFlags & 0x0040) { // paralyzed
+        ai->Frame = 0; // standing
+        return;
+    }
+
+    // Calculate move modifier based on current Speed stat
+    ai->moveModifier = ((actor->currentSpeed * 20) >> 8) + 20;
+
+    // Do melee hit and early exit if monster and already attacking
+    if(actor->statusFlags & 0x1000 && ai->Frame >= 8) {
+        if(ai->Frame == 10) { // second-to-last frame of attack
+            AttackingActor = actor;
+            DefendingActor = PlayerActor;
+            AI_PerformMeleeAttack(); // calculate melee hit or miss.
+        }
+        return;
+    }
+
+    // Set random direction
+    uint16 randVal = (GetRandomNumber() >> 13) + ai->Angle;
+    randVal &= 0x1FF; // limit to 512 values
+    ai->Angle = randVal;
+
+    // Check for invisibility and no-target effects
+    bool playerHidden = AI_IsPlayerInvisible() || (ActiveEffects & 0x0002);
+
+    if(!playerHidden) {
+        AI_ComputeDirectionToPlayer(ai->actorX, ai->actorZ, PlayerX, PlayerZ); // TODO
+    }
+    else {
+        ai->Frame = 0; // standing
+    }
+
+    if(actor->statusFlags & 0x1000) { // is a monster
+        ai->Flags &= ~0x0010; // clear melee flag
+    }
+
+    // Melee attack
+    if(!playerHidden) {
+        int dx = abs(ai->actorX - PlayerX);
+        int dz = abs(ai->actorZ - PlayerZ);
+        if(dz > dx) swap(dx, dz);
+        dx >>= 2;
+        dx += dz;
+
+        if(dx <= 170 && ((PlayerY >= 0) || (Unknown < 1)) { // in melee range and player Y is high enough, or unknown condition
+            if(actor->statusFlags & 0x1000) { // is a monster
+                ai->Flags |= 0x0010; // set melee flag
+                ai->Flags &= ~0x0001; // clear spellcasting flag
+                if(ai->Frame > 5) { // if looking around finish that first?
+                    return;
+                }
+            }
+            else { // not a monster
+                if(ai->Flags & 0x0010) // already doing melee attack
+                    return;
+            }
+
+            ai->Frame = 0; // standing
+            if((GetRandomNumber() & 7) != 0) { // randomly delay
+                return;
+            }
+
+            if(!(actor->statusFlags & 0x1000)) { // not a monster
+                ai->Frame = 5; // start of humanoid melee attack
+                ai->Flags |= 0x0010; // set melee flag
+            }
+            else {
+                ai->Frame = 8; // start of monster melee attack
+            }
+            return;
+        }
+    }
+
+    // Move
+    AI_MoveTowardsPlayer(ai); // TODO
+
+    // Spellcasting
+    ai->Flags &= ~0x0001; // clear spellcasting flag
+    if(!AI_IsPlayerInvisible()) // check for invisibility
+    {
+        if(!(actor->activeEffects & 0x0200)) { // not silenced
+            if(!(actor->statusFlags & 0x1000)) { // not a monster
+                if((actor->classFlags & 0x20) && !AI_CheckForObstructions(ai)) { // spellcaster and no obstructions to the player (TODO)
+                    Spell* spell = AI_SelectSpell(actor); // randomly select a castable spell. TODO
+                    if(!spell) return; // abort if there were no castable spells
+                    ai->Flags |= 0x0001; // set spellcasting flag
+                    if(GetRandomNumber() % 0x16 == 0) {
+                        actor->spellPoints -= spell->spellCost;
+                        AI_PerformSpellCast(actor); // TODO
+                    }
+                }
+            }
+            else { // a monster
+                // spellcaster, no obstructions to the player and is either not a medusa or the player is not paralyzed
+                if(actor->knownSpellCount > 0 && !AI_CheckForObstructions(ai) && (actor->monsterID != 0x15 || !(PlayerStatusFlags & 0x40))) {
+                    uint8 spellID = actor->knownSpellIDs[GetRandomNumberFromRange(0, actor->knownSpellCount)]; // select random spell
+                    if(GetRandomNumber() % 0x16 == 0) {
+                        AI_PerformSpellCast(actor); // TODO
+                    }
+                }
+            }
+        }
+    }
+
+    return;
+}
+
+bool AI_IsPlayerInvisible(ActorAIState* ai)
+{
+    if(((ActivePlayerEffects & 1) != 0) && (InvisibilityOffTimer == 0))  // if player has the "invisibility" effect and is not temporarily visible
+    {
+        Actor* actor = GetActor(ai->actorIndex);
+        if(((actor->statusFlags & 0x1000) == 0) ||  // not a monster
+            ((((actor->monsterID != 20 && (actor->monsterID != 12)) && (actor->monsterID != 15)) &&
+                (((actor->monsterID != 23 && (actor->monsterID != 22)) && (actor->monsterID != 42))))))    // not a fire daemon, ghost, wraith, lich, vampire, or last boss
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
 ```
 
 ## Humanoids
