@@ -154,11 +154,11 @@ Monster experience is calculated as `baseExperience + maxHP * experienceMultipli
 ### AI
 Every game tick the following occurs (incomplete).
 ```
-void AI_Update(ActorAIState* ai) {
+void AI_Update(AI* ai) {
     // Citizen
-    if(ai->Flags & 4) {
-        if(ai->ByteAt0xC == unknown) {
-            ai->animationFrame = 0xFF; // despawn?
+    if(ai->flags & 4) {
+        if(ai->byteAt0xC == unknown) {
+            ai->frame = 0xFF; // despawn?
         }
         else {
             AI_Citizen_Move(ai);
@@ -167,32 +167,32 @@ void AI_Update(ActorAIState* ai) {
     }
 
     // Enemy
-    if(ai->ByteAt0xC == 0xC5 || ai->ByteAt0xC == unknown) { // disabled?
+    if(ai->byteAt0xC == 0xC5 || ai->byteAt0xC == unknown) { // disabled?
         return;
     }
 
-    Actor* actor = GetActor(ai->actorIndex);
+    NPCData* npcData = GetNPCData(ai->npcDataIndex);
 
-    if(actor->statusFlags & 0x0040) { // paralyzed
-        ai->Frame = 0; // standing
+    if(npcData->statusFlags & 0x0040) { // paralyzed
+        ai->frame = 0; // standing
         return;
     }
 
     // Calculate move modifier based on current Speed stat
-    ai->moveModifier = ((actor->currentSpeed * 20) >> 8) + 20;
+    ai->moveModifier = ((npcData->currentSpeed * 20) >> 8) + 20;
 
     // Do melee hit and early exit if monster and already attacking
-    if(actor->statusFlags & 0x1000 && ai->Frame >= 8) {
-        if(ai->Frame == 10) { // second-to-last frame of attack
-            AttackingActor = actor;
-            DefendingActor = PlayerActor;
+    if(npcData->statusFlags & 0x1000 && ai->frame >= 8) {
+        if(ai->frame == 10) { // second-to-last frame of attack
+            Attacker = npcData;
+            Defender = PlayerData;
             AI_PerformMeleeAttack(); // calculate melee hit or miss.
         }
         return;
     }
 
     // Get random direction, to be overridden if the player is not hidden
-    uint16 facingDir = (GetRandomNumber() >> 13) + ai->Angle;
+    uint16 facingDir = (GetRandomNumber() >> 13) + ai->angle;
     facingDir &= 0x1FF; // limit to 512 values
 
     // Check for invisibility and no-target effects
@@ -200,82 +200,83 @@ void AI_Update(ActorAIState* ai) {
 
     if(!playerHidden) {
         // Get direction to player
-        facingDir = AI_ComputeDirectionToPlayer(ai->actorX, ai->actorZ, PlayerX, PlayerZ);
+        facingDir = AI_ComputeDirectionToPlayer(ai->x, ai->z, PlayerX, PlayerZ);
     }
     else {
-        ai->Frame = 0; // standing
+        ai->frame = 0; // standing
     }
 
     // Set direction
-    ai->Angle = facingDir;
+    ai->angle = facingDir;
 
-    if(actor->statusFlags & 0x1000) { // monster
-        ai->Flags &= ~0x0010; // clear melee flag
+    if(npcData->statusFlags & 0x1000) { // monster
+        ai->flags &= ~0x0010; // clear melee flag
     }
 
     // Melee attack
     if(!playerHidden) {
-        int dx = abs(ai->actorX - PlayerX);
-        int dz = abs(ai->actorZ - PlayerZ);
+        int dx = abs(ai->x - PlayerX);
+        int dz = abs(ai->z - PlayerZ);
         if(dz > dx) swap(dx, dz);
         dx >>= 2;
         dx += dz;
 
         if(dx <= 170 && ((PlayerY >= 0) || (Unknown < 1)) { // in melee range and player Y is high enough, or unknown condition
             if(actor->statusFlags & 0x1000) { // monster
-                ai->Flags |= 0x0010; // set melee flag
-                ai->Flags &= ~0x0001; // clear spellcasting flag
-                if(ai->Frame > 5) { // if looking around finish that first?
+                ai->flags |= 0x0010; // set melee flag
+                ai->flags &= ~0x0001; // clear spellcasting flag
+                if(ai->frame > 5) { // if looking around finish that first?
                     return;
                 }
             }
             else { // humanoid
-                if(ai->Flags & 0x0010) // already doing melee attack
+                if(ai->flags & 0x0010) // already doing melee attack
                     return;
             }
 
-            ai->Frame = 0; // standing
+            ai->frame = 0; // standing
             if((GetRandomNumber() & 7) != 0) { // randomly delay
                 return;
             }
 
-            if(!(actor->statusFlags & 0x1000)) { // humanoid
-                ai->Frame = 5; // start of humanoid melee attack
-                ai->Flags |= 0x0010; // set melee flag
+            if(!(npcData->statusFlags & 0x1000)) { // humanoid
+                ai->frame = 5; // start of humanoid melee attack
+                ai->flags |= 0x0010; // set melee flag
             }
             else {
-                ai->Frame = 8; // start of monster melee attack
+                ai->frame = 8; // start of monster melee attack
             }
             return;
         }
     }
 
     // Move
-    AI_MoveTowardsPlayer(ai); // TODO
+    if (!playerHidden)
+        AI_MoveTowardsPlayer(ai);
 
     // Spellcasting
-    ai->Flags &= ~0x0001; // clear spellcasting flag
+    ai->flags &= ~0x0001; // clear spellcasting flag
     if(!AI_IsPlayerInvisible()) // check for invisibility
     {
-        if(!(actor->activeEffects & 0x0200)) { // not silenced
-            if(!(actor->statusFlags & 0x1000)) { // humanoid
-                if((actor->classFlags & 0x20) && AI_LOSCheck(actor)) { // spellcaster and LOS with the player
+        if(!(npcData->activeEffects & 0x0200)) { // not silenced
+            if(!(npcData->statusFlags & 0x1000)) { // humanoid
+                if((npcData->classFlags & 0x20) && AI_LOSCheck(ai)) { // spellcaster and LOS with the player
                     uint8_t spell_id;
-                    Spell* spell = AI_SelectSpell(actor, &spell_id); // randomly select a castable spell
+                    Spell* spell = AI_SelectSpell(npcData, &spell_id); // randomly select a castable spell
                     if(!spell) return; // abort if there were no castable spells
-                    ai->Flags |= 0x0001; // set spellcasting flag
+                    ai->flags |= 0x0001; // set spellcasting flag
                     if(GetRandomNumber() % 0x16 == 0) {
-                        actor->spellPoints -= spell->spellCost;
-                        AI_PerformSpellCast(actor, spellID); // TODO
+                        npcData->spellPoints -= spell->spellCost;
+                        AI_PerformSpellCast(); // TODO
                     }
                 }
             }
             else { // monster
                 // spellcaster, no obstructions to the player and is either not a medusa or the player is not paralyzed
-                if(actor->knownSpellCount > 0 && AI_LOSCheck(actor) && (actor->monsterID != 0x15 || !(PlayerStatusFlags & 0x40))) {
-                    uint8 spellID = actor->knownSpellIDs[GetRandomNumberFromRange(0, actor->knownSpellCount)]; // select random spell
+                if(npcData->knownSpellCount > 0 && AI_LOSCheck(ai) && (npcData->monsterID != 0x15 || !(PlayerStatusFlags & 0x40))) {
+                    uint8 spellID = npcData->knownSpellIDs[GetRandomNumberFromRange(0, npcData->knownSpellCount)]; // select random spell
                     if(GetRandomNumber() % 0x16 == 0) {
-                        AI_PerformSpellCast(actor); // TODO
+                        AI_PerformSpellCast(); // TODO
                     }
                 }
             }
@@ -285,14 +286,14 @@ void AI_Update(ActorAIState* ai) {
     return;
 }
 
-bool AI_IsPlayerInvisible(ActorAIState* ai)
+bool AI_IsPlayerInvisible(AI* ai)
 {
     if(((ActivePlayerEffects & 1) != 0) && (InvisibilityOffTimer == 0))  // if player has the "invisibility" effect and is not temporarily visible
     {
-        Actor* actor = GetActor(ai->actorIndex);
-        if(((actor->statusFlags & 0x1000) == 0) ||  // not a monster
-            ((((actor->monsterID != 20 && (actor->monsterID != 12)) && (actor->monsterID != 15)) &&
-                (((actor->monsterID != 23 && (actor->monsterID != 22)) && (actor->monsterID != 42))))))    // not a fire daemon, ghost, wraith, lich, vampire, or last boss
+        NPCData* npcData = GetNPCData(ai->npcDataIndex);
+        if(((npcData->statusFlags & 0x1000) == 0) ||  // not a monster
+            ((((npcData->monsterID != 20 && (npcData->monsterID != 12)) && (npcData->monsterID != 15)) &&
+                (((npcData->monsterID != 23 && (npcData->monsterID != 22)) && (npcData->monsterID != 42))))))    // not a fire daemon, ghost, wraith, lich, vampire, or last boss
         {
             return false;
         }
@@ -345,13 +346,13 @@ int AI_ComputeDelta(int fromX, int fromZ, int toX, int toZ, uint16* bpFlags) {
 }
 
 // Returns a random spell for a humanoid if conditions are met
-Spell* AI_SelectSpell(Actor* actor, uint8_t* out_id) {
-    if(!(actor->classFlags & 0x20)) // not a spellcaster
+Spell* AI_SelectSpell(NPCData* npcData, uint8_t* out_id) {
+    if(!(npcData->class & 0x20)) // not a spellcaster
         return NULL;
 
     // Required spell point threshold based on level
-    int requiredSpellPoints = 200 / (actor->level + 1);
-    if(actor->spellPoints < requiredSpellPoints)
+    int requiredSpellPoints = 200 / (npcData->level + 1);
+    if(npcData->spellPoints < requiredSpellPoints)
         return NULL;
 
     while(1) {
@@ -359,24 +360,40 @@ Spell* AI_SelectSpell(Actor* actor, uint8_t* out_id) {
         uint8 spellID = HumanoidEnemySpellList[idx]; // @418B9
         struct Spell* spell = GetSpellRecord(spellID);
 
-        int costThreshold = spell->spellCost / (actor->level + 1);
-        if(actor->spellPoints >= costThreshold) {
+        int costThreshold = spell->spellCost / (npcData->level + 1);
+        if(npcData->spellPoints >= costThreshold) {
             *out_id = idx;
             return spell; // found a castable spell
         }
     }
 }
 
-bool AI_LOSCheck(Actor* actor)
+void AI_MoveTowardsPlayer(AI* ai)
 {
-    actor->flags &= 0xf7ff; // clear obstructed flag
+    uVar3 = 0;
+    if(ai->flags & 0x0001)) { // spellcasting
+        ai->frame = 0; // standing
+        return;
+    }
+    // Get direction to player
+    AI_ComputeDirectionToPlayer(ai->x, ai->z, PlayerX, PlayerZ);
+    AI_AdjustPositionForMovement(); // TODO
+    if(AI_CanOccupyTile()) { // TODO
+        // advance ai x coord
+        // advance ai z coord
+    }
+}
+
+bool AI_LOSCheck(AI* ai)
+{
+    ai->flags &= 0xf7ff; // clear obstructed flag
     uint16 startX = PlayerX >> 7;
     uint16 startZ = PlayerZ >> 7;
-    uint16 endX = actor->X >> 7;
-    uint16 endZ = actor->Z >> 7;
+    uint16 endX = ai->X >> 7;
+    uint16 endZ = ai->Z >> 7;
     bool haveLOS = LOS_Check(startX, startZ, endX, endZ); // TODO
     if(!haveLOS) {
-        actor->flags |= 0x800; // set obstructed flag
+        ai->flags |= 0x800; // set obstructed flag
     }
     return haveLOS;
 }
