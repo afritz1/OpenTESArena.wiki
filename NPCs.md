@@ -252,7 +252,12 @@ void AI_Update(AI* ai) {
 
     // Move
     if (!playerHidden)
-        AI_MoveTowardsPlayer(ai);
+    {
+        if(ai->flags & 0x0001)) { // spellcasting
+           ai->frame = 0; // standing
+        else
+           AI_MoveTowardsPlayer(ai);
+    }
 
     // Spellcasting
     ai->flags &= ~0x0001; // clear spellcasting flag
@@ -370,11 +375,6 @@ Spell* AI_SelectSpell(NPCData* npcData, uint8_t* out_id) {
 
 void AI_MoveTowardsPlayer(AI* ai)
 {
-    uVar3 = 0;
-    if(ai->flags & 0x0001)) { // spellcasting
-        ai->frame = 0; // standing
-        return;
-    }
     // Get direction to player
     AI_ComputeDirectionToPlayer(ai->x, ai->z, PlayerX, PlayerZ);
     AI_AdjustPositionForMovement(); // TODO
