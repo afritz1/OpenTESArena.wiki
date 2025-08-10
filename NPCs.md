@@ -191,20 +191,23 @@ void AI_Update(ActorAIState* ai) {
         return;
     }
 
-    // Set random direction
-    uint16 randVal = (GetRandomNumber() >> 13) + ai->Angle;
-    randVal &= 0x1FF; // limit to 512 values
-    ai->Angle = randVal;
+    // Get random direction, to be overridden if the player is not hidden
+    uint16 facingDir = (GetRandomNumber() >> 13) + ai->Angle;
+    facingDir &= 0x1FF; // limit to 512 values
 
     // Check for invisibility and no-target effects
     bool playerHidden = AI_IsPlayerInvisible() || (ActiveEffects & 0x0002);
 
     if(!playerHidden) {
-        AI_ComputeDirectionToPlayer(ai->actorX, ai->actorZ, PlayerX, PlayerZ); // TODO
+        // Get direction to player
+        facingDir = AI_ComputeDirectionToPlayer(ai->actorX, ai->actorZ, PlayerX, PlayerZ);
     }
     else {
         ai->Frame = 0; // standing
     }
+
+    // Set direction
+    ai->Angle = facingDir;
 
     if(actor->statusFlags & 0x1000) { // is a monster
         ai->Flags &= ~0x0010; // clear melee flag
@@ -294,6 +297,49 @@ bool AI_IsPlayerInvisible(ActorAIState* ai)
         }
     }
     return true;
+}
+
+int AI_ComputeDirectionToPlayer(int fromX, int fromZ, int toX, int toZ) {
+    uint16 bpFlags;
+    int dir = AI_ComputeDelta(fromX, fromZ, toX, toZ, &bpFlags);
+
+    if (bpFlags & 0x2) { // flip vertically
+        dir = -dir + 0xFF;
+    }
+    if (bpFlags & 0x1) { // flip horizontally
+        dir = -dir + 0x1FF;
+    }
+    return dir;
+}
+
+// Returns scaled slope between two points (0x40 = 45 degrees).
+// Sets BP bit 0 = X sign flag, bit 1 = Z sign flag.
+int AI_ComputeDelta(int fromX, int fromZ, int toX, int toZ, uint16 *bpFlags) {
+    *bpFlags = 0;
+
+    int dx = toX - fromX;
+    if (dx < 0) {
+        *bpFlags |= 0x1;
+        dx = -dx;
+    }
+
+    int dz = toZ - fromZ;
+    if (dz < 0) {
+        *bpFlags |= 0x2;
+        dz = -dz;
+    }
+
+    if (dx <= dz) {
+        // slope = dx / dz * 0x40
+        int a = dx, b = dz;
+        if (b == 0) b = 1;
+        return (a * 0x40) / b;
+    } else {
+        // slope = dz / dx * 0x40, negated and offset
+        int a = dz, b = dx;
+        if (b == 0) b = 1;
+        return ((- (a * 0x40) / b) + 0x7F);
+    }
 }
 
 ```
