@@ -391,7 +391,7 @@ void AI_AdjustPositionForMovement(NPC* npc) {
     if(!AI_CalcStepCandidate(npc, facing)) // TODO. False on fail
         return;
 
-    if(AI_IsStepReachable(npc, AX, BX)) { // TODO
+    if(AI_IsStepReachable(npc, AX, BX)) {
         // Default "blocked" coords
         tmpPos1.x = tmpPos2.x = tmpPos3.x = tmpPos4.x = 0x6000;
 
@@ -423,6 +423,21 @@ void AI_AdjustPositionForMovement(NPC* npc) {
 
     npc->x = AX;
     npc->z = BX;
+}
+
+// Checks if target position is within movement capability
+bool AI_IsStepReachable(NPC *npc, int tx, int tz) {
+    int dx = abs(tx - npc->x);
+    int dz = abs(tz - npc->z);
+
+    // Make sure dx >= dz
+    if (dx < dz) swap(dx, dz);
+
+    dx >>= 2;
+    dx += dz;
+
+    int maxDist = npc->moveModifier >> 2;
+    return (dx <= maxDist);
 }
 
 // Distance function: quarter of larger delta plus smaller delta
