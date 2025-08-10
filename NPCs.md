@@ -425,6 +425,17 @@ void AI_AdjustPositionForMovement(NPC* npc) {
     npc->Z = BX;
 }
 
+// Distance function: quarter of larger delta plus smaller delta
+int Distance_Manhattanish(int x1, int z1, int x2, int z2) {
+    int dx = abs(x1 - x2);
+    int dz = abs(z1 - z2);
+
+    if(dx < dz) swap(dx, dz);
+
+    dx >>= 2;
+    return dx + dz;
+}
+
 bool AI_LOSCheck(NPC* npc)
 {
     npc->flags &= 0xf7ff; // clear obstructed flag
