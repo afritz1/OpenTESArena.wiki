@@ -154,7 +154,7 @@ Monster experience is calculated as `baseExperience + maxHP * experienceMultipli
 ### AI
 Every game tick the following occurs (incomplete).
 ```
-void EnemyAI_Tick(ActorAIState* ai) {
+void AI_Update(ActorAIState* ai) {
     // Citizen
     if(ai->Flags & 4) {
         if(ai->ByteAt0xC == unknown) {
