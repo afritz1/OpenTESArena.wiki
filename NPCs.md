@@ -209,7 +209,7 @@ void AI_Update(ActorAIState* ai) {
     // Set direction
     ai->Angle = facingDir;
 
-    if(actor->statusFlags & 0x1000) { // is a monster
+    if(actor->statusFlags & 0x1000) { // monster
         ai->Flags &= ~0x0010; // clear melee flag
     }
 
@@ -222,7 +222,7 @@ void AI_Update(ActorAIState* ai) {
         dx += dz;
 
         if(dx <= 170 && ((PlayerY >= 0) || (Unknown < 1)) { // in melee range and player Y is high enough, or unknown condition
-            if(actor->statusFlags & 0x1000) { // is a monster
+            if(actor->statusFlags & 0x1000) { // monster
                 ai->Flags |= 0x0010; // set melee flag
                 ai->Flags &= ~0x0001; // clear spellcasting flag
                 if(ai->Frame > 5) { // if looking around finish that first?
@@ -239,7 +239,7 @@ void AI_Update(ActorAIState* ai) {
                 return;
             }
 
-            if(!(actor->statusFlags & 0x1000)) { // not a monster
+            if(!(actor->statusFlags & 0x1000)) { // humanoid
                 ai->Frame = 5; // start of humanoid melee attack
                 ai->Flags |= 0x0010; // set melee flag
             }
@@ -258,18 +258,19 @@ void AI_Update(ActorAIState* ai) {
     if(!AI_IsPlayerInvisible()) // check for invisibility
     {
         if(!(actor->activeEffects & 0x0200)) { // not silenced
-            if(!(actor->statusFlags & 0x1000)) { // not a monster
+            if(!(actor->statusFlags & 0x1000)) { // humanoid
                 if((actor->classFlags & 0x20) && !AI_CheckForObstructions(ai)) { // spellcaster and no obstructions to the player (TODO)
-                    Spell* spell = AI_SelectSpell(actor); // randomly select a castable spell. TODO
+                    uint8_t spell_id;
+                    Spell* spell = AI_SelectSpell(actor, &spell_id); // randomly select a castable spell
                     if(!spell) return; // abort if there were no castable spells
                     ai->Flags |= 0x0001; // set spellcasting flag
                     if(GetRandomNumber() % 0x16 == 0) {
                         actor->spellPoints -= spell->spellCost;
-                        AI_PerformSpellCast(actor); // TODO
+                        AI_PerformSpellCast(actor, spellID); // TODO
                     }
                 }
             }
-            else { // a monster
+            else { // monster
                 // spellcaster, no obstructions to the player and is either not a medusa or the player is not paralyzed
                 if(actor->knownSpellCount > 0 && !AI_CheckForObstructions(ai) && (actor->monsterID != 0x15 || !(PlayerStatusFlags & 0x40))) {
                     uint8 spellID = actor->knownSpellIDs[GetRandomNumberFromRange(0, actor->knownSpellCount)]; // select random spell
@@ -303,10 +304,10 @@ int AI_ComputeDirectionToPlayer(int fromX, int fromZ, int toX, int toZ) {
     uint16 bpFlags;
     int dir = AI_ComputeDelta(fromX, fromZ, toX, toZ, &bpFlags);
 
-    if (bpFlags & 0x2) { // flip vertically
+    if(bpFlags & 0x2) { // flip vertically
         dir = -dir + 0xFF;
     }
-    if (bpFlags & 0x1) { // flip horizontally
+    if(bpFlags & 0x1) { // flip horizontally
         dir = -dir + 0x1FF;
     }
     return dir;
@@ -314,31 +315,55 @@ int AI_ComputeDirectionToPlayer(int fromX, int fromZ, int toX, int toZ) {
 
 // Returns scaled slope between two points (0x40 = 45 degrees).
 // Sets BP bit 0 = X sign flag, bit 1 = Z sign flag.
-int AI_ComputeDelta(int fromX, int fromZ, int toX, int toZ, uint16 *bpFlags) {
+int AI_ComputeDelta(int fromX, int fromZ, int toX, int toZ, uint16* bpFlags) {
     *bpFlags = 0;
 
     int dx = toX - fromX;
-    if (dx < 0) {
+    if(dx < 0) {
         *bpFlags |= 0x1;
         dx = -dx;
     }
 
     int dz = toZ - fromZ;
-    if (dz < 0) {
+    if(dz < 0) {
         *bpFlags |= 0x2;
         dz = -dz;
     }
 
-    if (dx <= dz) {
+    if(dx <= dz) {
         // slope = dx / dz * 0x40
         int a = dx, b = dz;
-        if (b == 0) b = 1;
+        if(b == 0) b = 1;
         return (a * 0x40) / b;
-    } else {
+    }
+    else {
         // slope = dz / dx * 0x40, negated and offset
         int a = dz, b = dx;
-        if (b == 0) b = 1;
-        return ((- (a * 0x40) / b) + 0x7F);
+        if(b == 0) b = 1;
+        return ((-(a * 0x40) / b) + 0x7F);
+    }
+}
+
+// Returns a random spell for a humanoid if conditions are met
+Spell* AI_SelectSpell(Actor* actor, uint8_t* out_id) {
+    if(!(actor->classFlags & 0x20)) // not a spellcaster
+        return NULL;
+
+    // Required spell point threshold based on level
+    int requiredSpellPoints = 200 / (actor->level + 1);
+    if(actor->spellPoints < requiredSpellPoints)
+        return NULL;
+
+    while(1) {
+        int idx = GetRandomNumberInRange(0, 16);
+        uint8 spellID = HumanoidEnemySpellList[idx]; // @418B9
+        struct Spell* spell = GetSpellRecord(spellID);
+
+        int costThreshold = spell->spellCost / (actor->level + 1);
+        if(actor->spellPoints >= costThreshold) {
+            *out_id = idx;
+            return spell; // found a castable spell
+        }
     }
 }
 
