@@ -259,7 +259,7 @@ void AI_Update(ActorAIState* ai) {
     {
         if(!(actor->activeEffects & 0x0200)) { // not silenced
             if(!(actor->statusFlags & 0x1000)) { // humanoid
-                if((actor->classFlags & 0x20) && AI_LOSCheck(actor)) { // spellcaster and no obstructions to the player
+                if((actor->classFlags & 0x20) && AI_LOSCheck(actor)) { // spellcaster and LOS with the player
                     uint8_t spell_id;
                     Spell* spell = AI_SelectSpell(actor, &spell_id); // randomly select a castable spell
                     if(!spell) return; // abort if there were no castable spells
@@ -369,16 +369,16 @@ Spell* AI_SelectSpell(Actor* actor, uint8_t* out_id) {
 
 bool AI_LOSCheck(Actor* actor)
 {
-  actor->flags &= 0xf7ff; // obstructed flag defaults to off
-  uint16 startX = PlayerX >> 7;
-  uint16 startZ = PlayerZ >> 7;
-  uint16 endX = actor->X >> 7;
-  uint16 endZ = actor->Z >> 7;
-  bool haveLOS = LOS_Check(startX, startZ, endX, endZ); // TODO
-  if (!haveLOS) {
-    actor->flags |= 0x800; // set obstructed flag
-  }
-  return haveLOS;
+    actor->flags &= 0xf7ff; // obstructed flag defaults to off
+    uint16 startX = PlayerX >> 7;
+    uint16 startZ = PlayerZ >> 7;
+    uint16 endX = actor->X >> 7;
+    uint16 endZ = actor->Z >> 7;
+    bool haveLOS = LOS_Check(startX, startZ, endX, endZ); // TODO
+    if(!haveLOS) {
+        actor->flags |= 0x800; // set obstructed flag
+    }
+    return haveLOS;
 }
 
 ```
