@@ -369,7 +369,7 @@ Spell* AI_SelectSpell(Actor* actor, uint8_t* out_id) {
 
 bool AI_LOSCheck(Actor* actor)
 {
-    actor->flags &= 0xf7ff; // obstructed flag defaults to off
+    actor->flags &= 0xf7ff; // clear obstructed flag
     uint16 startX = PlayerX >> 7;
     uint16 startZ = PlayerZ >> 7;
     uint16 endX = actor->X >> 7;
