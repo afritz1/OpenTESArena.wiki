@@ -373,22 +373,23 @@ Spell* AI_SelectSpell(NPCData* npcData, uint8_t* out_id) {
     }
 }
 
-void AI_MoveTowardsPlayer(NPC* npc) // incomplete
+void AI_MoveTowardsPlayer(NPC* npc) // WIP
 {
     // Get direction to player
     AI_ComputeDirectionToTarget(npc->x, npc->z, PlayerX, PlayerZ);
-    AI_AdjustPositionForMovement(); // TODO
+    AI_AdjustPositionForMovement();
     if(AI_CanOccupyTile()) { // TODO
         npc->x = AX;
         npc->z = BX;
     }
 }
 
+// WIP
 void AI_AdjustPositionForMovement(NPC* npc) {
     int facing = npc->facingDir;
 
     // Try moving in current facing direction
-    if(!AI_CalcStepCandidate(npc, facing)) // TODO. False on fail
+    if(!AI_CalcStepCandidate(npc, facing))
         return;
 
     if(AI_IsStepReachable(npc, AX, BX)) {
@@ -425,13 +426,40 @@ void AI_AdjustPositionForMovement(NPC* npc) {
     npc->z = BX;
 }
 
+// Returns true if blocked. WIP
+bool AI_CalcStepCandidate(NPC* npc, int angle) {
+    angle &= 0x1FF;
+    angle *= 2;
+
+    int speed = npc->moveModifier * 2;
+
+    // Look up cosine/sine from precomputed tables
+    AX = speed;
+    IMUL AX, CosineTable[angle];  // @466A6
+    CX = DX;
+    IMUL speed, SineTable[angle];  // @467A6
+
+    int targetX = npc->x + AX;
+    int targetZ = npc->z + BX;
+
+    byte oldE213 = DAT_4b80_e213;
+    DAT_4b80_e213 = 1;
+
+    // Some sort of reservation/collision pre-check
+    if(!AI_CanOccupyTile(targetX, targetZ))
+        return true;
+
+    DAT_4b80_e213 = oldE213;
+    return false; // OK
+}
+
 // Checks if target position is within movement capability
-bool AI_IsStepReachable(NPC *npc, int tx, int tz) {
+bool AI_IsStepReachable(NPC* npc, int tx, int tz) {
     int dx = abs(tx - npc->x);
     int dz = abs(tz - npc->z);
 
     // Make sure dx >= dz
-    if (dx < dz) swap(dx, dz);
+    if(dx < dz) swap(dx, dz);
 
     dx >>= 2;
     dx += dz;
