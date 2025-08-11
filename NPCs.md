@@ -659,39 +659,33 @@ F0 FF // X3
 00 00 // Z3
 ```
 
-The logic for animation is as follows:
+Citizen animation is as follows:
 
 ```C
-// (the "stop if close to player" code sets CitizenIdling flag to 1 and npcSprite->Frame to 6 (the start of the idle frames) if it was at a lower value // (one of the walking frames))
+        // If idle flag set -> idle handling:
+        if (npc->flags & 0x0001) {
+            // If frame > 6, we are in the idling frames
+            if (npc->frame > 6) {
+                // RNG gating: call RNG, accept 1-in-8 chance to advance frame
+                if ((GetRandomNumber() & 0x7) != 0)
+                    return;
+                npc->frame++;
+                return;
+            }
 
-    if ((npcSprite->Flags & CitizenIdling) == 0) { // if not idling
-      npcSprite->Frame += 1; // animate walking animation by advancing 1 frame
-      if (npcSprite->Frame > 5) {
-        npcSprite->Frame = 0; // cycle back to first frame
+            // else test UpdateCount low bits: only advance on one in eight ticks
+            if ((UpdateCount & 0x7) != 0)
+                return;
+            npc->frame++;
+            if (npc->frame > 8)
+                npc->frame = 6; // clamp back into S-idle range
+            return;
+        }
+
+        // normal walking citizens:
+        npc->frame++;
+        if (npc->frame >= 6)
+            npc->frame = 0;
         return;
-      }
-    }
-    else { // Is idling
-      if (npcSprite->Frame < 7) { // is frame 6
-        unsigned short random = GetRandomNumber();
-        if ((random & 7) == 0) {
-          npcSprite->Frame += 1; // advance idle animation
-          return;
-        }
-      }
-      else { // frame is 7 or above
-        if ((UpdateCount & 7) == 0) { // UpdateCount is a counter incremented by 1 every main game loop
-           npcSprite->Frame += 1;
-           if (npcSprite->Frame > 8) { // if past the final frame
-               npcSprite->Frame = 6; // reset to start of idle animation
-           }
-        }
-      }
-    }
-
-// The UpdateCount value is a 16-bit value that is incremented by 1 in the main game update loop.
-// It gets reset to 0 when transitioning to a new area. The above function is for each citizen every game loop, so
-// UpdateCount will be 1 higher than the last time the function was called for each citizen.
-
 ```
 
