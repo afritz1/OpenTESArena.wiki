@@ -154,11 +154,11 @@ Monster experience is calculated as `baseExperience + maxHP * experienceMultipli
 ### AI
 Every game tick the following occurs (incomplete).
 ```
-void AI_Update(NPC* npc) {
+void AI_Update(NPCSprite* npc) {
     // Citizen
     if(npc->flags & 4) {
-        if(npc->byteAt0xC == unknown) {
-            npc->frame = 0xFF; // despawn?
+        if(npc->flat == (DAT_4b80_c7a8 + DAT_4b80_c200)) { // unknown
+            npc->frame = 0xFF;
         }
         else {
             AI_Citizen_Move(npc);
@@ -167,19 +167,19 @@ void AI_Update(NPC* npc) {
     }
 
     // Enemy
-    if(npc->byteAt0xC == 0xC5 || npc->byteAt0xC == unknown) { // disabled?
+    if(npc->flat == 197 || npc->flat == (DAT_4b80_c7a8 + DAT_4b80_c200)) { // unknown
         return;
     }
 
-    NPCData* npcData = GetNPCData(npc->npcDataIndex);
+    NPCData* npcData = GetNPCData(npc->data);
 
     if(npcData->statusFlags & 0x0040) { // paralyzed
         npc->frame = 0; // standing
         return;
     }
 
-    // Calculate move modifier based on current Speed stat
-    npc->moveModifier = ((npcData->currentSpeed * 20) >> 8) + 20;
+    // Calculate speed based on current Speed stat
+    npc->speed = ((npcData->currentSpeed * 20) >> 8) + 20;
 
     // Do melee hit and early exit if monster and already attacking
     if(npcData->statusFlags & 0x1000 && npc->frame >= 8) {
@@ -265,7 +265,7 @@ void AI_Update(NPC* npc) {
     {
         if(!(npcData->activeEffects & 0x0200)) { // not silenced
             if(!(npcData->statusFlags & 0x1000)) { // humanoid
-                if((npcData->classFlags & 0x20) && AI_LOSCheck(npc)) { // spellcaster and LOS with the player
+                if((npcData->class & 0x20) && AI_LOSCheck(npc)) { // spellcaster and LOS with the player
                     uint8_t spell_id;
                     Spell* spell = AI_SelectSpell(npcData, &spell_id); // randomly select a castable spell
                     if(!spell) return; // abort if there were no castable spells
@@ -291,11 +291,11 @@ void AI_Update(NPC* npc) {
     return;
 }
 
-bool AI_IsPlayerInvisible(NPC* npc)
+bool AI_IsPlayerInvisible(NPCSprite* npc)
 {
     if(((ActivePlayerEffects & 1) != 0) && (InvisibilityOffTimer == 0))  // if player has the "invisibility" effect and is not temporarily visible
     {
-        NPCData* npcData = GetNPCData(ai->npcDataIndex);
+        NPCData* npcData = GetNPCData(ai->data);
         if(((npcData->statusFlags & 0x1000) == 0) ||  // not a monster
             ((((npcData->monsterID != 20 && (npcData->monsterID != 12)) && (npcData->monsterID != 15)) &&
                 (((npcData->monsterID != 23 && (npcData->monsterID != 22)) && (npcData->monsterID != 42))))))    // not a fire daemon, ghost, wraith, lich, vampire, or last boss
@@ -373,7 +373,7 @@ Spell* AI_SelectSpell(NPCData* npcData, uint8_t* out_id) {
     }
 }
 
-void AI_MoveTowardsPlayer(NPC* npc) // WIP
+void AI_MoveTowardsPlayer(NPCSprite* npc) // WIP
 {
     // Get direction to player
     AI_ComputeDirectionToTarget(npc->x, npc->z, PlayerX, PlayerZ);
@@ -385,8 +385,8 @@ void AI_MoveTowardsPlayer(NPC* npc) // WIP
 }
 
 // WIP
-void AI_AdjustPositionForMovement(NPC* npc) {
-    int facing = npc->facingDir;
+void AI_AdjustPositionForMovement(NPCSprite* npc) {
+    int facing = npc->angle;
 
     // Try moving in current facing direction
     if(!AI_CalcStepCandidate(npc, facing))
@@ -427,11 +427,11 @@ void AI_AdjustPositionForMovement(NPC* npc) {
 }
 
 // Returns true if blocked. WIP
-bool AI_CalcStepCandidate(NPC* npc, int angle) {
+bool AI_CalcStepCandidate(NPCSprite* npc, int angle) {
     angle &= 0x1FF;
     angle *= 2;
 
-    int speed = npc->moveModifier * 2;
+    int speed = npc->speed * 2;
 
     // Look up cosine/sine from precomputed tables
     AX = speed;
@@ -454,7 +454,7 @@ bool AI_CalcStepCandidate(NPC* npc, int angle) {
 }
 
 // Checks if target position is within movement capability
-bool AI_IsStepReachable(NPC* npc, int tx, int tz) {
+bool AI_IsStepReachable(NPCSprite* npc, int tx, int tz) {
     int dx = abs(tx - npc->x);
     int dz = abs(tz - npc->z);
 
@@ -464,7 +464,7 @@ bool AI_IsStepReachable(NPC* npc, int tx, int tz) {
     dx >>= 2;
     dx += dz;
 
-    int maxDist = npc->moveModifier >> 2;
+    int maxDist = npc->speed >> 2;
     return (dx <= maxDist);
 }
 
@@ -479,7 +479,7 @@ int Distance_Manhattanish(int x1, int z1, int x2, int z2) {
     return dx + dz;
 }
 
-bool AI_LOSCheck(NPC* npc)
+bool AI_LOSCheck(NPCSprite* npc)
 {
     npc->flags &= 0xf7ff; // clear obstructed flag
     uint16 startX = PlayerX >> 7;
