@@ -157,7 +157,7 @@ Every game tick the following occurs (incomplete).
 void AI_Update(NPCSprite* npc) {
     // Citizen
     if(npc->flags & 4) {
-        if(npc->flat == (DAT_4b80_c7a8 + DAT_4b80_c200)) { // unknown
+        if(npc->flat == (DAT_4b80_c7a8 + DAT_4b80_c200)) { // if flat is citizen corpse flat?
             npc->frame = 0xFF;
         }
         else {
@@ -167,7 +167,7 @@ void AI_Update(NPCSprite* npc) {
     }
 
     // Enemy
-    if(npc->flat == 197 || npc->flat == (DAT_4b80_c7a8 + DAT_4b80_c200)) { // unknown
+    if(npc->flat == 197 || npc->flat == (DAT_4b80_c7a8 + DAT_4b80_c200)) { // if flat is humanoid corpse flat or monster corpse flat?
         return;
     }
 
@@ -186,7 +186,7 @@ void AI_Update(NPCSprite* npc) {
         if(npc->frame == 10) { // second-to-last frame of attack
             Attacker = npcData;
             Defender = PlayerData;
-            AI_PerformMeleeAttack(); // calculate melee hit or miss.
+            AI_PerformMeleeAttack(); // calculate melee hit or miss
         }
         return;
     }
