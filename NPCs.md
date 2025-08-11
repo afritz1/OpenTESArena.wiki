@@ -662,30 +662,30 @@ F0 FF // X3
 Citizen animation is as follows:
 
 ```C
-        // If idle flag set -> idle handling:
-        if (npc->flags & 0x0001) {
-            // If frame > 6, we are in the idling frames
-            if (npc->frame > 6) {
-                // RNG gating: call RNG, accept 1-in-8 chance to advance frame
-                if ((GetRandomNumber() & 0x7) != 0)
-                    return;
-                npc->frame++;
-                return;
-            }
-
-            // else test UpdateCount low bits: only advance on one in eight ticks
-            if ((UpdateCount & 0x7) != 0)
-                return;
-            npc->frame++;
-            if (npc->frame > 8)
-                npc->frame = 6; // clamp back into S-idle range
+// If idle flag set -> idle handling:
+if(npc->flags & 0x0001) {
+    // If frame > 6, we are in the idling frames
+    if(npc->frame > 6) {
+        // RNG gating: call RNG, accept 1-in-8 chance to advance frame
+        if((GetRandomNumber() & 0x7) != 0)
             return;
-        }
-
-        // normal walking citizens:
         npc->frame++;
-        if (npc->frame >= 6)
-            npc->frame = 0;
         return;
+    }
+
+    // else test UpdateCount low bits: only advance on one in eight ticks
+    if((UpdateCount & 0x7) != 0)
+        return;
+    npc->frame++;
+    if(npc->frame > 8)
+        npc->frame = 6; // clamp back into idle range
+    return;
+}
+
+// walking
+npc->frame++;
+if(npc->frame >= 6)
+    npc->frame = 0;
+return;
 ```
 
