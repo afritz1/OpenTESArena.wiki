@@ -191,7 +191,7 @@ void AI_Update(NPCSprite* npc) {
         return;
     }
 
-    // Get random direction, to be overridden if the player is not hidden
+    // Randomly turn a little, to be overridden if the player is not hidden
     uint16 facingDir = (GetRandomNumber() >> 13) + npc->angle;
     facingDir &= 0x1FF; // limit to 512 values
 
