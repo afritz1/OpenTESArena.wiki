@@ -153,7 +153,7 @@ Monster experience is calculated as `baseExperience + maxHP * experienceMultipli
 
 ### AI
 Every game tick the following occurs (incomplete).
-```
+```C
 void AI_Update(NPCSprite* npc) {
     // Citizen
     if(npc->flags & 4) {
@@ -493,6 +493,16 @@ bool AI_LOSCheck(NPCSprite* npc)
     return haveLOS;
 }
 
+```
+
+### Sound
+Every game tick, for nearby enemies:
+```C
+if(MonsterSoundIndex > -1) {
+    if(GetRandomNumber() <= 2000) {
+        // Play monster sound
+    }
+}
 ```
 
 ## Humanoids
