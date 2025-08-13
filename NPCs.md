@@ -549,9 +549,9 @@ else { // humanoid
         }
 
         // reached the frame to trigger an attack resolution
-        AttackingActor = npc->npcDataPtr;       // store pointer/id to the attacking actor
-        DefendingActor = 0x0172;                // player actor index (hardcoded 0x172 in asm)
-        AI_PerformMeleeAttack();                // perform the attack calculation and apply damage
+        AttackingActor = npcData;
+        DefendingActor = PlayerData;
+        AI_PerformMeleeAttack(); // calculate melee hit or miss
 
         // After attack, set frame back to 8 (start of attack) and clear the melee flag
         npc->frame = 8;
