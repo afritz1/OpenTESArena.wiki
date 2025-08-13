@@ -157,7 +157,7 @@ Every game tick the following occurs (incomplete).
 void AI_Update(NPCSprite* npc) {
     // Citizen
     if(npc->flags & 4) {
-        if(npc->flat == (DAT_4b80_c7a8 + DAT_4b80_c200)) { // unknown
+        if(npc->flat == (DAT_4b80_c7a8 + DAT_4b80_c200)) { // corpse flat
             npc->frame = 0xFF;
         }
         else {
@@ -167,7 +167,7 @@ void AI_Update(NPCSprite* npc) {
     }
 
     // Enemy
-    if(npc->flat == 197 || npc->flat == (DAT_4b80_c7a8 + DAT_4b80_c200)) { // if flat is corpse flat, or unknown
+    if(npc->flat == 197 || npc->flat == (DAT_4b80_c7a8 + DAT_4b80_c200)) { // corpse flat
         return;
     }
 
@@ -295,7 +295,7 @@ bool AI_IsPlayerInvisible(NPCSprite* npc)
 {
     if(((ActivePlayerEffects & 1) != 0) && (InvisibilityOffTimer == 0))  // if player has the "invisibility" effect and is not temporarily visible
     {
-        NPCData* npcData = GetNPCData(ai->data);
+        NPCData* npcData = GetNPCData(npc->data);
         if(((npcData->statusFlags & 0x1000) == 0) ||  // not a monster
             ((((npcData->monsterID != 20 && (npcData->monsterID != 12)) && (npcData->monsterID != 15)) &&
                 (((npcData->monsterID != 23 && (npcData->monsterID != 22)) && (npcData->monsterID != 42))))))    // not a fire daemon, ghost, wraith, lich, vampire, or last boss
@@ -494,13 +494,70 @@ bool AI_LOSCheck(NPCSprite* npc)
 }
 
 ```
-
 ### Sound
 Every game tick, for nearby enemies:
 ```C
 if(MonsterSoundIndex > -1) {
     if(GetRandomNumber() <= 2000) {
         // Play monster sound
+    }
+}
+```
+
+```
+### Animation
+Every game tick:
+```C
+NPCData* npcData = GetNPCData(npc > data);
+
+if(npcData->statusFlags & 0x40) { // if paralyzed bit set
+    return;
+}
+
+if(npcData->statusFlags & 0x1000) { // if a monster
+    // TODO
+}
+else { // humanoid
+    if(npcDataFlags & 0x0100) { // if dead flag is set
+        npc->frame = -1;
+        npc->flat = (DAT_4b80_c7a8 + DAT_4b80_c200);
+        // Clear the melee bit
+        npc->flags &= ~0x0010;
+        return;
+    }
+
+    if(!(npc->flags & 0x0010)) { // if not in melee state
+        if(npc->frame == 8) { // if at start of melee frames
+            return;
+        }
+
+        if(npc->flags & 0x0001 || AI_IsPlayerInvisible()) { // if spellcasting flag is set or player is invisible
+            npc->frame = 0; // set to standing frame
+            return;
+        }
+        else {
+            // animate walking frames
+            npc->frame++;
+            if(npc->frame >= 6) {
+                npc->frame = 0;
+            }
+            return;
+        }
+    }
+    else { // in melee state
+        npc->frame++;
+        if(npc->frame < 9) { // still advancing through melee frames (8..9 are attack frames)
+            return;
+        }
+
+        // reached the frame to trigger an attack resolution
+        AttackingActor = npc->npcDataPtr;       // store pointer/id to the attacking actor
+        DefendingActor = 0x0172;                // player actor index (hardcoded 0x172 in asm)
+        AI_PerformMeleeAttack();                // perform the attack calculation and apply damage
+
+        // After attack, set frame back to 8 (start of attack) and clear the melee flag
+        npc->frame = 8;
+        npc->flags &= ~0x0010;
     }
 }
 ```
