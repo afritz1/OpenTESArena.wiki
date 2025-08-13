@@ -503,8 +503,6 @@ if(MonsterSoundIndex > -1) {
     }
 }
 ```
-
-```
 ### Animation
 Every game tick:
 ```C
