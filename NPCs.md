@@ -181,7 +181,7 @@ void AI_Update(NPCSprite* npc) {
     // Calculate speed based on current Speed stat
     npc->speed = ((npcData->currentSpeed * 20) >> 8) + 20;
 
-    // Do melee hit and early exit if monster and already attacking. Humanoid melee hits are handled in animation function (TODO).
+    // Do melee hit and early exit if monster and already attacking. Humanoid melee hits are handled in the animation function.
     if(npcData->statusFlags & 0x1000 && npc->frame >= 8) {
         if(npc->frame == 10) { // second-to-last frame of attack
             Attacker = npcData;
