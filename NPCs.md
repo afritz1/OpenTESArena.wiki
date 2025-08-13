@@ -525,7 +525,7 @@ else { // humanoid
     }
 
     if(!(npc->flags & 0x0010)) { // if not in melee state
-        if(npc->frame == 8) { // if at start of melee frames
+        if(npc->frame == 8) { // if at last melee frame
             return;
         }
 
@@ -544,16 +544,16 @@ else { // humanoid
     }
     else { // in melee state
         npc->frame++;
-        if(npc->frame < 9) { // still advancing through melee frames (8..9 are attack frames)
+        if(npc->frame < 9) { // still advancing through melee frames. 6 through 8 are melee frames.
             return;
         }
 
-        // reached the frame to trigger an attack resolution
+        // Reached the end of the attack animation
         AttackingActor = npcData;
         DefendingActor = PlayerData;
         AI_PerformMeleeAttack(); // calculate melee hit or miss
 
-        // After attack, set frame back to 8 (start of attack) and clear the melee flag
+        // After attack, reset to last attack frame and clear the melee flag
         npc->frame = 8;
         npc->flags &= ~0x0010;
     }
