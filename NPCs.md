@@ -543,7 +543,7 @@ if(npcData->statusFlags & 0x1000) { // is a monster
         if(npc->frame < 6) { // walking
             if((GetRandomNumber() & 0x1f) == 0) {
                 if(npcData->monsterID != 0x10) { // not a homonculus
-                    npc->flags |= 0x0040; // set looking-around flag
+                    npc->flags |= 0x0040; // set looking flag
                 }
             }
             if((UpdateCount & 0x1) != 0 && !(npc->flags & 0x0010)) { // not in melee
@@ -558,7 +558,7 @@ if(npcData->statusFlags & 0x1000) { // is a monster
                 }
             }
             else if(npc->frame < 8) { // unreachable since nothing sets animation frame to 6 or 7
-                if(npc->flags & 0xC0) { // looking left or right
+                if(npc->flags & 0xC0) { // looking left and right
                     int flagPart = npc->flags & 0xC0;
                     int newFrame;
                     if(flagPart == 0x40) newFrame = 6; // first looking frame
@@ -574,7 +574,7 @@ if(npcData->statusFlags & 0x1000) { // is a monster
 }
 else { // humanoid
     if(npcDataFlags & 0x0100) { // dead flag set
-        npc->frame = -1;
+        npc->frame = 0xFF;
         npc->flat = (DAT_4b80_c7a8 + DAT_4b80_c200);
         npc->flags &= ~0x0010; // clear melee flag
         return;
