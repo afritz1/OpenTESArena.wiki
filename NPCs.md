@@ -157,7 +157,7 @@ Every game tick the following occurs (incomplete).
 void AI_Update(NPCSprite* npc) {
     // Citizen
     if(npc->flags & 4) {
-        if(npc->flat == (DAT_4b80_c7a8 + DAT_4b80_c200)) { // corpse flat
+        if(npc->flat == (DAT_4b80_c7a8 + DAT_4b80_c200)) { // dying flat
             npc->frame = 0xFF;
         }
         else {
@@ -167,7 +167,7 @@ void AI_Update(NPCSprite* npc) {
     }
 
     // Enemy
-    if(npc->flat == 197 || npc->flat == (DAT_4b80_c7a8 + DAT_4b80_c200)) { // corpse flat
+    if(npc->flat == 197 || npc->flat == (DAT_4b80_c7a8 + DAT_4b80_c200)) { // dying flat
         return;
     }
 
@@ -506,31 +506,87 @@ if(MonsterSoundIndex > -1) {
 ### Animation
 Every game tick:
 ```C
-NPCData* npcData = GetNPCData(npc > data);
+if(npcData->statusFlags & 0x1000) { // is a monster
+    if(npc->flat == 0xC5) { // is in dying animation
+        if(npcData->CurrentHP < 1) {
+            npc->frame++;
+            if(npc->frame < 3) // haven't reached end of animation yet
+                return;
+            if(MonsterHasNoCorpse) {
+                npc->flags |= 0x4000; // hide sprite?
+                npc->frame = 0;
+                return;
+            }
+            else {
+                npc->frame = 2; // reset to final dying frame
+                if(npc->playedBodyFall == 0) {
+                    npc->playedBodyFall++;
+                    // Play "BODYFALL.VOC" at the NPC's coordinates
+                }
+            }
+        }
+        else { // resurrect
+            npc->frame--;
+            if(npc->frame < 0) { // animation finished reversing
+                npc->flat = 0xC0; // facing camera
+                npc->flags &= ~0x0100; // clear dead flag
+                npc->frame = 0; // standing
+                return;
+            }
+        }
+    }
 
-if(npcData->statusFlags & 0x40) { // if paralyzed bit set
-    return;
-}
-
-if(npcData->statusFlags & 0x1000) { // if a monster
-    // TODO
+    if(npc->flags & 0x0001) { // spellcasting
+        return;
+    }
+    else {
+        if(npc->frame < 6) { // walking
+            if((GetRandomNumber() & 0x1f) == 0) {
+                if(npcData->monsterID != 0x10) { // not a homonculus
+                    npc->flags |= 0x0040; // set looking-around flag
+                }
+            }
+            if((UpdateCount & 0x1) != 0 && !(npc->flags & 0x0010)) { // not in melee
+                if(AI_IsPlayerInvisible()) {
+                    npc->frame = 0;
+                }
+                else {
+                    npc->frame++;
+                    if(npc->frame >= 6) {
+                        npc->frame = 0;
+                    }
+                }
+            }
+            else if(npc->frame < 8) { // unreachable since nothing sets animation frame to 6 or 7
+                if(npc->flags & 0xC0) { // looking left or right
+                    int flagPart = npc->flags & 0xC0;
+                    int newFrame;
+                    if(flagPart == 0x40) newFrame = 6; // first looking frame
+                    else if(flagPart == 0x80) newFrame = 0; // looking straight
+                    else newFrame = 7; // both flags set. Second looking frame.
+                    npc->frame = newFrame;
+                    npc->flags += 0x40;  // Step 0x40->0x80->0xC0->0x100
+                    return;
+                }
+            }
+        }
+    }
 }
 else { // humanoid
-    if(npcDataFlags & 0x0100) { // if dead flag is set
+    if(npcDataFlags & 0x0100) { // dead flag set
         npc->frame = -1;
         npc->flat = (DAT_4b80_c7a8 + DAT_4b80_c200);
-        // Clear the melee bit
-        npc->flags &= ~0x0010;
+        npc->flags &= ~0x0010; // clear melee flag
         return;
     }
 
-    if(!(npc->flags & 0x0010)) { // if not in melee state
-        if(npc->frame == 8) { // if at last melee frame
+    if(!(npc->flags & 0x0010)) { // not in melee state
+        if(npc->frame == 8) { // at last melee frame
             return;
         }
 
-        if(npc->flags & 0x0001 || AI_IsPlayerInvisible()) { // if spellcasting flag is set or player is invisible
-            npc->frame = 0; // set to standing frame
+        if(npc->flags & 0x0001 || AI_IsPlayerInvisible()) { // spellcasting flag is set or player is invisible
+            npc->frame = 0; // standing
             return;
         }
         else {
@@ -544,7 +600,7 @@ else { // humanoid
     }
     else { // in melee state
         npc->frame++;
-        if(npc->frame < 9) { // still advancing through melee frames. 6 through 8 are melee frames.
+        if(npc->frame < 9) { // still advancing through melee frames (6 through 8)
             return;
         }
 
@@ -553,9 +609,8 @@ else { // humanoid
         DefendingActor = PlayerData;
         AI_PerformMeleeAttack(); // calculate melee hit or miss
 
-        // After attack, reset to last attack frame and clear the melee flag
-        npc->frame = 8;
-        npc->flags &= ~0x0010;
+        npc->frame = 8; // reset to last attack frame
+        npc->flags &= ~0x0010; // clear melee flag
     }
 }
 ```
