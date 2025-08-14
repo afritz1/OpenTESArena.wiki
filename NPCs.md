@@ -565,7 +565,7 @@ if(npcData->statusFlags & 0x1000) { // is a monster
                     else if(flagPart == 0x80) newFrame = 0; // looking straight
                     else newFrame = 7; // both flags set. Second looking frame.
                     npc->frame = newFrame;
-                    npc->flags += 0x40;  // Step 0x40->0x80->0xC0->0x100
+                    npc->flags += 0x40;  // advance flags to next part of sequence
                     return;
                 }
             }
