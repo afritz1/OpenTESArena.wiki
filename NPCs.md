@@ -429,28 +429,19 @@ void AI_AdjustPositionForMovement(NPCSprite* npc) {
 // Returns true if blocked. WIP
 bool AI_CalcStepCandidate(NPCSprite* npc, int angle) {
     angle &= 0x1FF;
-    angle *= 2;
-
     int speed = npc->speed * 2;
 
-    // Look up cosine/sine from precomputed tables
-    AX = speed;
-    IMUL AX, CosineTable[angle];  // @466A6
-    CX = DX;
-    IMUL speed, SineTable[angle];  // @467A6
+    // Look up cosine/sine from precomputed tables, multiply by speed and add to current position
+    int newX = npc->x + ((speed * CosineTable[angle]) >> 4); // @466A6
+    int newZ = npc->z + ((speed * SineTable[angle]) >> 4); // @467A6
 
-    int targetX = npc->x + AX;
-    int targetZ = npc->z + BX;
+    // Unknown function call
 
-    byte oldE213 = DAT_4b80_e213;
-    DAT_4b80_e213 = 1;
-
-    // Some sort of reservation/collision pre-check
-    if(!AI_CanOccupyTile(targetX, targetZ))
+    // Check if the new coordinates are already occupied
+    if(!AI_CanOccupyTile(newX, newZ))
         return true;
 
-    DAT_4b80_e213 = oldE213;
-    return false; // OK
+    return false;
 }
 
 // Checks if target position is within movement capability
