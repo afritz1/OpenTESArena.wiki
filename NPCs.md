@@ -432,8 +432,8 @@ bool AI_CalcStepCandidate(NPCSprite* npc, int angle) {
     int speed = npc->speed * 2;
 
     // Look up cosine/sine from precomputed tables, multiply by speed and add to current position
-    int newX = npc->x + ((speed * CosineTable[angle]) >> 4); // @466A6
-    int newZ = npc->z + ((speed * SineTable[angle]) >> 4); // @467A6
+    int newX = npc->x + ((speed * CosineTable[angle]) >> 16); // @466A6
+    int newZ = npc->z + ((speed * SineTable[angle]) >> 16); // @467A6
 
     // Unknown function call
 
