@@ -306,9 +306,9 @@ bool AI_IsPlayerInvisible(NPCSprite* npc)
     return true;
 }
 
-int AI_ComputeDirectionToTarget(int fromX, int fromZ, int toX, int toZ) {
+int ComputeDirectionToTarget(int fromX, int fromZ, int toX, int toZ) {
     uint16 bpFlags;
-    int dir = AI_ComputeDelta(fromX, fromZ, toX, toZ, &bpFlags);
+    int dir = ComputeDelta(fromX, fromZ, toX, toZ, &bpFlags);
 
     if(bpFlags & 0x2) { // flip vertically
         dir = -dir + 0xFF;
@@ -321,7 +321,7 @@ int AI_ComputeDirectionToTarget(int fromX, int fromZ, int toX, int toZ) {
 
 // Returns scaled slope between two points (0x40 = 45 degrees).
 // Sets BP bit 0 = X sign flag, bit 1 = Z sign flag.
-int AI_ComputeDelta(int fromX, int fromZ, int toX, int toZ, uint16* bpFlags) {
+int ComputeDelta(int fromX, int fromZ, int toX, int toZ, uint16* bpFlags) {
     *bpFlags = 0;
 
     int dx = toX - fromX;
@@ -376,7 +376,7 @@ Spell* AI_SelectSpell(NPCData* npcData, uint8_t* out_id) {
 void AI_MoveTowardsPlayer(NPCSprite* npc) // WIP
 {
     // Get direction to player
-    AI_ComputeDirectionToTarget(npc->x, npc->z, PlayerX, PlayerZ);
+    ComputeDirectionToTarget(npc->x, npc->z, PlayerX, PlayerZ);
     AI_AdjustPositionForMovement();
     if(AI_CanOccupyTile()) { // TODO
         npc->x = AX;
@@ -392,17 +392,17 @@ void AI_AdjustPositionForMovement(NPCSprite* npc) {
     if(!AI_CalcStepCandidate(npc, facing))
         return;
 
-    if(AI_IsStepReachable(npc, AX, BX)) {
+    if(AI_IsStepTooShort(npc, AX, BX)) {
         // Default "blocked" coords
         tmpPos1.x = tmpPos2.x = tmpPos3.x = tmpPos4.x = 0x6000;
 
-        // Try turning right (+0x64)
+        // Calculate right turn (+0x64)
         if(!AI_CalcStepCandidate(npc, facing + 0x64))
         {
             tmpPos1.x = AX; tmpPos1.z = BX;
         }
 
-        // Try turning left (−0x64)
+        // Calculate left turn (−0x64)
         if(!AI_CalcStepCandidate(npc, facing - 0x64))
         {
             tmpPos2.x = AX; tmpPos2.z = BX;
@@ -444,8 +444,8 @@ bool AI_CalcStepCandidate(NPCSprite* npc, int angle) {
     return false;
 }
 
-// Checks if target position is within movement capability
-bool AI_IsStepReachable(NPCSprite* npc, int tx, int tz) {
+// Checks if calculated step does not pass threshold
+bool AI_IsStepTooShort(NPCSprite* npc, int tx, int tz) {
     int dx = abs(tx - npc->x);
     int dz = abs(tz - npc->z);
 
@@ -455,8 +455,8 @@ bool AI_IsStepReachable(NPCSprite* npc, int tx, int tz) {
     dx >>= 2;
     dx += dz;
 
-    int maxDist = npc->speed >> 2;
-    return (dx <= maxDist);
+    int threshold = npc->speed >> 2;
+    return (dx <= threshold);
 }
 
 // Distance function: quarter of larger delta plus smaller delta
@@ -472,14 +472,14 @@ int Distance_Manhattanish(int x1, int z1, int x2, int z2) {
 
 bool AI_LOSCheck(NPCSprite* npc)
 {
-    npc->flags &= 0xf7ff; // clear obstructed flag
+    npc->flags &= 0xf7ff; // set obstructed flag
     uint16 startX = PlayerX >> 7;
     uint16 startZ = PlayerZ >> 7;
     uint16 endX = npc->x >> 7;
     uint16 endZ = npc->z >> 7;
     bool haveLOS = LOS_Check(startX, startZ, endX, endZ); // TODO
-    if(!haveLOS) {
-        npc->flags |= 0x800; // set obstructed flag
+    if(haveLOS) {
+        npc->flags |= 0x800; // clear obstructed flag
     }
     return haveLOS;
 }
