@@ -26,10 +26,10 @@ Last updated May 21 2025
 Features may come and go from here or be moved around depending on how the project is progressing. This list is not exhaustive.
 
 ### 0.17.0: Rendering and geometry optimization
-- Draw call batching / mesh combining
-- Lighting rework (tiled forward renderer)
-- Puddle reflection shader rework
-- Ground collider combining for smoother player movement
+- Vulkan renderer
+- Mesh combining
+- Tiled forward lighting to remove per-mesh light limits
+- Puddle reflection performance fix
 
 ### 0.18.0: Combat calculation, loot tables, and NPC conversations
 - Combat stats, dice rolls, armor, modifiers
@@ -43,15 +43,14 @@ Features may come and go from here or be moved around depending on how the proje
 - Loot tables with original items (no magic items yet)
 - NPC merchant services and item tables (no spell making yet)
 - Citizen conversation support (personality, ask directions, rumors, memory of player)
-- Camping
 - Lockpicking containers and building entrances
 
 ### 0.19.0: Crime, random enemy generation, and game saving
 - Guards spawn after committing a crime
 - Random enemy spawning
+- Camping
 - No wandering NPCs at night
 - Pickpocketing
-- Store entrance messages
 - Character class generation questions
 - Vehicle support (rowboats)
 - Loading/saving (including classic save support)
@@ -66,17 +65,18 @@ Features may come and go from here or be moved around depending on how the proje
 
 ### 0.21.0: Quests and NPC service discounts
 - Quests
+- Main quest cinematics
 - Artifacts
 - Holidays
+- Store entrance messages
 - Logbook
 - Citizens can tell player about work
 
 ### TBD/Wishlist
 - Automap zoom-in/out
-- AZERTY + QWERTZ keyboard support (see strings in original executable)
 - Gamepad support
 - Key rebinding
-- Launcher application/better means of setting ArenaPaths in options
+- Launcher application/better means of setting ArenaPaths in options (imgui?)
 - Localization
 - Occlusion culling to reduce draw calls (evolution of visibility quadtree)
 - Save game versioning support
