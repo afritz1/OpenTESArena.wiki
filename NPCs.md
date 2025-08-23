@@ -601,7 +601,7 @@ else { // humanoid
         AI_PerformMeleeAttack(); // calculate melee hit or miss
 
         npc->frame = 8; // reset to last attack frame
-        npc->flags &= ~0x0010; // clear melee flag
+        npc->flags &= ~0x0010; // clear unknown flag
     }
 }
 ```
