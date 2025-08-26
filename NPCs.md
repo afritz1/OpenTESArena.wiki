@@ -200,7 +200,7 @@ void AI_Update(NPCSprite* npc) {
 
     if(!playerHidden) {
         // Get direction to player
-        facingDir = AI_ComputeDirectionToTarget(npc->x, npc->z, PlayerX, PlayerZ);
+        facingDir = ComputeDirectionBetweenPoints(npc->x, npc->z, PlayerX, PlayerZ);
     }
     else {
         npc->frame = 0; // standing
@@ -306,7 +306,7 @@ bool AI_IsPlayerInvisible(NPCSprite* npc)
     return true;
 }
 
-int ComputeDirectionToTarget(int fromX, int fromZ, int toX, int toZ) {
+int ComputeDirectionBetweenPoints(int fromX, int fromZ, int toX, int toZ) {
     uint16 bpFlags;
     int dir = ComputeDelta(fromX, fromZ, toX, toZ, &bpFlags);
 
@@ -376,7 +376,7 @@ Spell* AI_SelectSpell(NPCData* npcData, uint8_t* out_id) {
 void AI_MoveTowardsPlayer(NPCSprite* npc) // WIP
 {
     // Get direction to player
-    ComputeDirectionToTarget(npc->x, npc->z, PlayerX, PlayerZ);
+    ComputeDirectionBetweenPoints(npc->x, npc->z, PlayerX, PlayerZ);
     AI_AdjustPositionForMovement();
     if(AI_CanOccupyTile()) { // TODO
         npc->x = AX;
@@ -472,14 +472,14 @@ int Distance_Manhattanish(int x1, int z1, int x2, int z2) {
 
 bool AI_LOSCheck(NPCSprite* npc)
 {
-    npc->flags &= 0xf7ff; // set obstructed flag
+    npc->flags &= 0xf7ff; // clear LOS flag
     uint16 startX = PlayerX >> 7;
     uint16 startZ = PlayerZ >> 7;
     uint16 endX = npc->x >> 7;
     uint16 endZ = npc->z >> 7;
     bool haveLOS = LOS_Check(startX, startZ, endX, endZ); // TODO
     if(haveLOS) {
-        npc->flags |= 0x800; // clear obstructed flag
+        npc->flags |= 0x800; // set LOS flag
     }
     return haveLOS;
 }
