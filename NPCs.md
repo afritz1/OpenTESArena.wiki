@@ -200,7 +200,7 @@ void AI_Update(NPCSprite* npc) {
 
     if(!playerHidden) {
         // Get direction to player
-        facingDir = ComputeDirectionBetweenPoints(npc->x, npc->z, PlayerX, PlayerZ);
+        facingDir = ComputeDirection(npc->x, npc->z, PlayerX, PlayerZ);
     }
     else {
         npc->frame = 0; // standing
@@ -306,7 +306,7 @@ bool AI_IsPlayerInvisible(NPCSprite* npc)
     return true;
 }
 
-int ComputeDirectionBetweenPoints(int fromX, int fromZ, int toX, int toZ) {
+int ComputeDirection(int fromX, int fromZ, int toX, int toZ) {
     uint16 bpFlags;
     int dir = ComputeDelta(fromX, fromZ, toX, toZ, &bpFlags);
 
@@ -376,7 +376,7 @@ Spell* AI_SelectSpell(NPCData* npcData, uint8_t* out_id) {
 void AI_MoveTowardsPlayer(NPCSprite* npc) // WIP
 {
     // Get direction to player
-    ComputeDirectionBetweenPoints(npc->x, npc->z, PlayerX, PlayerZ);
+    ComputeDirection(npc->x, npc->z, PlayerX, PlayerZ);
     AI_AdjustPositionForMovement();
     if(AI_CanOccupyTile()) { // TODO
         npc->x = AX;
