@@ -217,7 +217,7 @@ void AI_Update(NPCSprite* npc) {
     if(!playerHidden) {
         int dx = abs(npc->x - PlayerX);
         int dz = abs(npc->z - PlayerZ);
-        if(dz > dx) swap(dx, dz);
+        if(dz <= dx) swap(dx, dz);
         dx >>= 2;
         dx += dz;
 
