@@ -373,61 +373,52 @@ Spell* AI_SelectSpell(NPCData* npcData, uint8_t* out_id) {
     }
 }
 
-void AI_MoveTowardsPlayer(NPCSprite* npc) // WIP
+void AttemptMoveTowardsPlayer(NPCSprite* npc)
 {
-    // Get direction to player
-    ComputeDirection(npc->x, npc->z, PlayerX, PlayerZ);
-    AI_AdjustPositionForMovement();
-    if(AI_CanOccupyTile()) { // TODO
-        npc->x = AX;
-        npc->z = BX;
-    }
-}
-
-// WIP
-void AI_AdjustPositionForMovement(NPCSprite* npc) {
     int facing = npc->angle;
 
-    // Try moving in current facing direction
-    if(!AI_CalcStepCandidate(npc, facing))
+    // Try moving in current facing direction. IsStepBlocked will zero the X or Z step if it will avoid collision.
+    if(IsStepBlocked(npc, facing))
         return;
 
-    if(AI_IsStepTooShort(npc, AX, BX)) {
-        // Default "blocked" coords
+    if(IsStepTooShort(npc, step.x, step.z)) {
+        // Set default coordinates
         tmpPos1.x = tmpPos2.x = tmpPos3.x = tmpPos4.x = 0x6000;
 
         // Calculate right turn (+0x64)
-        if(!AI_CalcStepCandidate(npc, facing + 0x64))
+        if(!IsStepBlocked(npc, facing + 0x64))
         {
-            tmpPos1.x = AX; tmpPos1.z = BX;
+            // Set position 1 with the new X and Z calculated within IsStepBlocked
+            tmpPos1.x = newX; tmpPos1.z = newZ;
         }
 
         // Calculate left turn (−0x64)
-        if(!AI_CalcStepCandidate(npc, facing - 0x64))
+        if(!IsStepBlocked(npc, facing - 0x64))
         {
-            tmpPos2.x = AX; tmpPos2.z = BX;
+            // Set position 2 with the new X and Z calculated within IsStepBlocked
+            tmpPos2.x = newX; tmpPos2.z = newZ;
         }
 
         // Pick position closer to player
-        int distLeft = Distance_Manhattanish(tmpPos2.x, tmpPos2.z, PlayerX, PlayerZ);
         int distRight = Distance_Manhattanish(tmpPos1.x, tmpPos1.z, PlayerX, PlayerZ);
+        int distLeft = Distance_Manhattanish(tmpPos2.x, tmpPos2.z, PlayerX, PlayerZ);
 
         if(distRight < distLeft)
         {
-            AX = tmpPos1.x; BX = tmpPos1.z;
+            newX = tmpPos1.x; newZ = tmpPos1.z;
         }
         else
         {
-            AX = tmpPos2.x; BX = tmpPos2.z;
+            newX = tmpPos2.x; newZ = tmpPos2.z;
         }
     }
 
-    npc->x = AX;
-    npc->z = BX;
+    npc->x = newX;
+    npc->z = newZ;
 }
 
 // Returns true if blocked. WIP
-bool AI_CalcStepCandidate(NPCSprite* npc, int angle) {
+bool IsStepBlocked(NPCSprite* npc, int angle) {
     angle &= 0x1FF;
     int speed = npc->speed * 2;
 
@@ -435,28 +426,33 @@ bool AI_CalcStepCandidate(NPCSprite* npc, int angle) {
     int newX = npc->x + ((speed * CosineTable[angle]) >> 16); // @466A6
     int newZ = npc->z + ((speed * SineTable[angle]) >> 16); // @467A6
 
-    // Unknown function call
+    // Check for collision (and handle opening doors?).
+    // If the newX and new Z are OK, keep them as is.
+    // If not, try newX with currentZ.
+    // If collided, try currentX with newZ.
+    // If collided, movement is blocked.
 
-    // Check if the new coordinates are already occupied
-    if(!AI_CanOccupyTile(newX, newZ))
-        return true;
+    // Check if the new coordinates (one or both may have been set to current X or Z) are already occupied
+    if(!IsTileOccupied(newX, newZ))
+        return false; // OK to move
 
-    return false;
+    return true; // Way is blocked
 }
 
-// Checks if calculated step does not pass threshold
-bool AI_IsStepTooShort(NPCSprite* npc, int tx, int tz) {
-    int dx = abs(tx - npc->x);
-    int dz = abs(tz - npc->z);
+// Checks if calculated step is not long enough.
+// This can happen when the step in either the X or Z axis was canceled to avoid collision.
+bool IsStepTooShort(NPCSprite* npc, int xStep, int zStep) {
+    int dx = abs(xStep - npc->x);
+    int dz = abs(zStep - npc->z);
 
-    // Make sure dx >= dz
-    if(dx < dz) swap(dx, dz);
+    // Make sure dx <= dz
+    if(dx > dz) swap(dx, dz);
 
     dx >>= 2;
     dx += dz;
 
     int threshold = npc->speed >> 2;
-    return (dx <= threshold);
+    return (dx < threshold);
 }
 
 // Distance function: quarter of larger delta plus smaller delta
