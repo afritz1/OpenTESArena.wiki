@@ -186,7 +186,7 @@ void AI_Update(NPCSprite* npc) {
         if(npc->frame == 10) { // second-to-last frame of attack
             Attacker = npcData;
             Defender = PlayerData;
-            AI_PerformMeleeAttack(); // calculate melee hit or miss
+            PerformMeleeAttack(); // calculate melee hit or miss
         }
         return;
     }
@@ -196,7 +196,7 @@ void AI_Update(NPCSprite* npc) {
     facingDir &= 0x1FF; // limit to 512 values
 
     // Check for invisibility and no-target effects
-    bool playerHidden = AI_IsPlayerInvisible() || (ActiveEffects & 0x0002);
+    bool playerHidden = IsPlayerInvisible() || (ActiveEffects & 0x0002);
 
     if(!playerHidden) {
         // Get direction to player
@@ -256,18 +256,18 @@ void AI_Update(NPCSprite* npc) {
         if(npc->flags & 0x0001)) { // spellcasting
            npc->frame = 0; // standing
         else
-           AI_MoveTowardsPlayer(npc);
+           AttemptMoveTowardsPlayer(npc);
     }
 
     // Spellcasting
     npc->flags &= ~0x0001; // clear spellcasting flag
-    if(!AI_IsPlayerInvisible()) // check for invisibility
+    if(!IsPlayerInvisible()) // check for invisibility
     {
         if(!(npcData->activeEffects & 0x0200)) { // not silenced
             if(!(npcData->statusFlags & 0x1000)) { // humanoid
                 if((npcData->class & 0x20) && AI_LOSCheck(npc)) { // spellcaster and LOS with the player
                     uint8_t spell_id;
-                    Spell* spell = AI_SelectSpell(npcData, &spell_id); // randomly select a castable spell
+                    Spell* spell = SelectSpell(npcData, &spell_id); // randomly select a castable spell
                     if(!spell) return; // abort if there were no castable spells
                     npc->flags |= 0x0001; // set spellcasting flag
                     if(GetRandomNumber() % 0x16 == 0) {
@@ -278,10 +278,10 @@ void AI_Update(NPCSprite* npc) {
             }
             else { // monster
                 // spellcaster, no obstructions to the player and is either not a medusa or the player is not paralyzed
-                if(npcData->knownSpellCount > 0 && AI_LOSCheck(npc) && (npcData->monsterID != 0x15 || !(PlayerStatusFlags & 0x40))) {
+                if(npcData->knownSpellCount > 0 && LOSCheck(npc) && (npcData->monsterID != 0x15 || !(PlayerStatusFlags & 0x40))) {
                     uint8 spellID = npcData->knownSpellIDs[GetRandomNumberFromRange(0, npcData->knownSpellCount)]; // select random spell
                     if(GetRandomNumber() % 0x16 == 0) {
-                        AI_PerformSpellCast(); // TODO
+                        PerformSpellCast(); // TODO
                     }
                 }
             }
@@ -291,7 +291,7 @@ void AI_Update(NPCSprite* npc) {
     return;
 }
 
-bool AI_IsPlayerInvisible(NPCSprite* npc)
+bool IsPlayerInvisible(NPCSprite* npc)
 {
     if(((ActivePlayerEffects & 1) != 0) && (InvisibilityOffTimer == 0))  // if player has the "invisibility" effect and is not temporarily visible
     {
@@ -351,7 +351,7 @@ int ComputeDelta(int fromX, int fromZ, int toX, int toZ, uint16* bpFlags) {
 }
 
 // Returns a random spell for a humanoid if conditions are met
-Spell* AI_SelectSpell(NPCData* npcData, uint8_t* out_id) {
+Spell* SelectSpell(NPCData* npcData, uint8_t* out_id) {
     if(!(npcData->class & 0x20)) // not a spellcaster
         return NULL;
 
@@ -466,7 +466,7 @@ int Distance_Manhattanish(int x1, int z1, int x2, int z2) {
     return dx + dz;
 }
 
-bool AI_LOSCheck(NPCSprite* npc)
+bool LOSCheck(NPCSprite* npc)
 {
     npc->flags &= 0xf7ff; // clear LOS flag
     uint16 startX = PlayerX >> 7;
