@@ -62,7 +62,7 @@ endif
 ### Fog
 
 ```C++
-short AngleMultipliers[641]; // @4A3D6
+short AngleMultipliers[641]; // @466A6
 
 // Called from the fog function, as well as many other functions in the game 
 void FUN_1000_937e(int angle, short &var1, short &var2) {
@@ -92,12 +92,12 @@ void FUN_1000_937e(int angle, short &var1, short &var2) {
     var2 = high_res3 + high_res4;
 }
 
-short WORD_ARRAY_4b80_81d8[24]; // @47708. Both read from and written to.
+short WORD_ARRAY_4b80_81d8[24]; // @439D8. Both read from and written to.
 
 int DWORD_4b80_819a = 0;
 int DWORD_4b80_819e = 0;
 int DWORD_4b80_81a2 = 0;
-int DWORD_4b80_81a6 = 0x6906904; // Constant value. @476D6.
+int DWORD_4b80_81a6 = 0x6906904; // Constant value. @439A6.
 int DWORD_4b80_81aa;
 
 short WORD_4b80_81ae = 0;
@@ -109,7 +109,7 @@ short WORD_4b80_81b8 = 0;
 short WORD_4b80_81c6 = 0;
 short WORD_4b80_81c8 = 0;
 short WORD_4b80_81ca = 0;
-short WORD_4b80_81d4 = 0xFC00; // Constant value. @47704.
+short WORD_4b80_81d4 = 0xFC00; // Constant value. @439D4.
 short WORD_4b80_8208 = 0;
 
 short WORD_4b80_a784 = 0x92; // Variable value, but might always be 0x92 when this function is called.
