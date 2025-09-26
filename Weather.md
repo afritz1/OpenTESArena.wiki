@@ -62,7 +62,7 @@ endif
 ### Fog
 
 ```C++
-short AngleMultipliers[641]; // @466A6
+short CosineTable[641]; // @466A6
 
 // Called from the fog function, as well as many other functions in the game 
 void FUN_1000_937e(int angle, short &var1, short &var2) {
@@ -303,6 +303,7 @@ void SampleFOGTXT()
             }
     
             // Write the value to the sample buffer and move the buffer pointer forward 2 bytes for the next iteration
+            // The buffer pointer (register DI) is initially 90 (0x5A), then 92 after the first write, and so on.
 
             // Next is, in assembly:
             // ADD dword[81a2], DWORD_VALUE1
