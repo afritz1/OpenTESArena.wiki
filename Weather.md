@@ -361,7 +361,7 @@ short ESArray[23360]; // For 320 columns x 146 rows of screen pixels
         DX += BP; \
         BX += DX; \
         CX = (CX & 0xFF) | ((BX & 0xFF) << 8); \
-        BX = (BX & 0xFF00) | (ESArray[DI / 2] & 0xFF00); \
+        BX = (BX & 0xFF00) | (ESArray[DI / 2] & 0xFF00) >> 8; \
         AX = (AX & 0xFF) | (FOGLGT[BX] << 8); \
         ESArray[DI / 2] = AX; \
         DI += 2; \
