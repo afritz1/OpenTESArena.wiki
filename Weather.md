@@ -304,12 +304,12 @@ void SampleFOGTXT()
     
             // Write the value to the sample buffer and move the buffer pointer forward 2 bytes for the next iteration
 
-           // Next is, in assembly:
-           // ADD dword[81a2], DWORD_VALUE1
-           // ADC dword[819e], DWORD_VALUE2
-           // ADD dword[81ae], DWORD_VALUE3
-           // ADD dword[81b2], DWORD_VALUE4
-           // ADD dword[81b6], DWORD_VALUE5
+            // Next is, in assembly:
+            // ADD dword[81a2], DWORD_VALUE1
+            // ADC dword[819e], DWORD_VALUE2
+            // ADD dword[81ae], DWORD_VALUE3
+            // ADD dword[81b2], DWORD_VALUE4
+            // ADD dword[81b6], DWORD_VALUE5
 
             // The ADC instruction adds any carry from the preceding ADD instruction, so we need to get the carry
             bool carry = false;
