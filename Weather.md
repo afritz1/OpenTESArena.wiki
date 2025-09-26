@@ -349,22 +349,21 @@ short WORD_4b80_81ae = 0x533C; // This is variable, but in testing it was 0x533C
 short WORD_4b80_a784 = 0x92; // Variable, but might always be 0x92 when fog functions called
 short FOGTXTSample[]; // The data that was gotten in SampleFOGTXT().
 char FOGLGT[1663]; // Actual size unknown, but this would cover all of FOG.LGT
-char ESArray[320]; // Unknown, but presumably for the 320 columns of pixels on the screen
+short ESArray[23360]; // For 320 columns x 146 rows of screen pixels
 
 #define ApplyNewData() \
     do { \
         BX += DX; \
         CX = (CX & 0xFF) | ((BX & 0xFF) << 8); \
-        BX = (BX & 0xFF00) | ESArray[DI]; \
-        AX = FOGLGT[BX]; \
+        BX = (BX & 0xFF00) | (ESArray[DI / 2] & 0xFF); \
+        AX = (AX & 0xFF00) | FOGLGT[BX]; \
         BX = (CX & 0xFF00) >> 8; \
         DX += BP; \
         BX += DX; \
         CX = (CX & 0xFF) | ((BX & 0xFF) << 8); \
-        BX = (BX & 0xFF00) | ESArray[DI + 1]; \
+        BX = (BX & 0xFF00) | (ESArray[DI / 2] & 0xFF00); \
         AX = (AX & 0xFF) | (FOGLGT[BX] << 8); \
-        ESArray[DI] = AX & 0xFF00; \
-        ESArray[DI+1] = AX & 0xFF; \
+        ESArray[DI / 2] = AX; \
         DI += 2; \
         BX = (CX & 0xFF00) >> 8;\
         DX += BP; \
@@ -377,11 +376,12 @@ char ESArray[320]; // Unknown, but presumably for the 320 columns of pixels on t
         ApplyNewData(); \
         ApplyNewData(); \
         SI++; \
-        DX = FOGTXTSample[SI]; \
-        BP = FOGTXTSample[SI + 1]; \
+        SI++; \
+        DX = FOGTXTSample[SI / 2]; \
+        BP = FOGTXTSample[(SI + 2) / 2]; \
         BP -= DX; \
         BP >>= 3; \
-        FOGTXTSample[SI] = DX + FOGTXTSample[SI - 45]; \
+        FOGTXTSample[SI / 2] = DX + FOGTXTSample[(SI - 90) / 2]; \
     } while(0)
 
 void ApplySampledFogData()
