@@ -69,10 +69,10 @@ void FUN_1000_937e(int angle, short &var1, short &var2) {
     short doubled_var1 = var1 * 2;
     short doubled_var2 = var2 * 2;
 
-    int imul_res1 = doubled_var1 * AngleMultipliers[angle + 128];
+    int imul_res1 = doubled_var1 * CosineTable[angle + 128];
     short high_res1 = imul_res1 >> 16;
 
-    short multiplier1 = AngleMultipliers[angle];
+    short multiplier1 = CosineTable[angle];
     short neg_multiplier1 = -multiplier1;
     if (neg_multiplier1 >= 0) {
         neg_multiplier1--;
@@ -83,10 +83,10 @@ void FUN_1000_937e(int angle, short &var1, short &var2) {
 
     var1 = high_res2 + high_res1;
 
-    int imul_res3 = doubled_var1 * AngleMultipliers[angle];
+    int imul_res3 = doubled_var1 * CosineTable[angle];
     short high_res3 = imul_res3 >> 16;
 
-    int imul_res4 = doubled_var2 * AngleMultipliers[angle + 128];
+    int imul_res4 = doubled_var2 * CosineTable[angle + 128];
     short high_res4 = imul_res4 >> 16;
 
     var2 = high_res3 + high_res4;
@@ -120,9 +120,9 @@ int DWORD_VALUE4;
 int DWORD_VALUE5;
 
 short PlayerX;
-short WORD_4b80_191b = 4; // Initially 0, it will be 4 by the first call of this function, and +4 every time after (every game update).
+short WORD_4b80_191b = 4; // Initially 0, it will be 4 by the first call of this function, and +4 every time after (every game update when there is fog).
 short PlayerY;
-short WORD_4b80_191d = 4; // Initially 0, it will be 4 by the first call of this function, and +4 every time after (every game update).
+short WORD_4b80_191d = 4; // Initially 0, it will be 4 by the first call of this function, and +4 every time after (every game update when there is fog).
 short PlayerAngle;
 
 // Called once every game world update
@@ -137,10 +137,12 @@ void SampleFOGTXT()
     short DX;
     short BP;
     
-    int intValue; // Used here for 32-bit operations
-    int intValue2; // Used here for 32-bit operations
-    int intValue3; // Used here for 32-bit operations
-    long long longValue; // Used here for 64-bit operations
+    int EAX;
+    int EBX;
+    int ECX;
+    int EDX;
+    int EBP;
+    long long EAXEDX;
     int index;
     
     int loopCount = 4;
@@ -168,42 +170,27 @@ void SampleFOGTXT()
     WORD_4b80_8208 = 0;
 
     do {
-        BP = WORD_4b80_a784;
+        BP = WORD_4b80_a784; // Seems to always be 0092 when this function is called
         BP >>= 3;
     
-        AX = WORD_ARRAY_4b80_81d8[15];
+        short AX = WORD_ARRAY_4b80_81d8[15];
         AX -= WORD_ARRAY_4b80_81d8[3];
-    
-        intValue = AX * WORD_4b80_8208;
-        AX = intValue;
-        DX = intValue >> 16;
-    
-        intValue = AX / BP;
-        DX = intValue >> 16;
-    
+        AX *= WORD_4b80_8208;
+        AX /= BP; 
         AX += WORD_ARRAY_4b80_81d8[3];
         WORD_4b80_81b0 = AX;
     
         AX = WORD_ARRAY_4b80_81d8[16];
         AX -= WORD_ARRAY_4b80_81d8[4];
-    
-        intValue = AX * WORD_4b80_8208;
-        AX = intValue;
-        DX = intValue >> 16;
-    
-        intValue = AX / BP;
-        DX = intValue >> 16;
-    
+        AX *= WORD_4b80_8208;  
+        AX /= BP;
         AX += WORD_ARRAY_4b80_81d8[4];
         WORD_4b80_81b4 = AX;
     
         AX = WORD_ARRAY_4b80_81d8[17];
         AX -= WORD_ARRAY_4b80_81d8[5];
-    
-        intValue = AX * WORD_4b80_8208;
-        AX = intValue;
-        DX = intValue >> 16;
-    
+        AX *= WORD_4b80_8208;
+        AX /= BP;
         AX += WORD_ARRAY_4b80_81d8[5];
         WORD_4b80_81b8 = AX;
     
@@ -213,28 +200,22 @@ void SampleFOGTXT()
     
         AX = WORD_ARRAY_4b80_81d8[21];
         AX -= WORD_ARRAY_4b80_81d8[9];
-    
-        intValue = AX * WORD_4b80_8208;
-        AX = intValue;
-    
+        AX *= WORD_4b80_8208;
+        AX /= BP;
         AX += WORD_ARRAY_4b80_81d8[9];
         WORD_4b80_81c6 = AX;
     
         AX = WORD_ARRAY_4b80_81d8[22];
         AX -= WORD_ARRAY_4b80_81d8[10];
-    
-        intValue = AX * WORD_4b80_8208;
-        AX = intValue;
-    
+        AX *= WORD_4b80_8208;
+        AX /= BP;
         AX += WORD_ARRAY_4b80_81d8[10];
         WORD_4b80_81c8 = AX;
     
         AX = WORD_ARRAY_4b80_81d8[23];
         AX -= WORD_ARRAY_4b80_81d8[11];
-    
-        intValue = AX * WORD_4b80_8208;
-        AX = intValue;
-    
+        AX *= WORD_4b80_8208;
+        AX /= BP;
         AX += WORD_ARRAY_4b80_81d8[11];
         WORD_4b80_81ca = AX;
     
@@ -242,96 +223,105 @@ void SampleFOGTXT()
     
         AX = WORD_4b80_81c6;
         AX -= WORD_4b80_81b0;
-        longValue = AX << 0x10;
-        longValue /= BP;
-        DWORD_VALUE3 = longValue;
+        EAX = AX << 16;
+        EAX /= BP;
+        DWORD_VALUE3 = EAX;
     
         AX = WORD_4b80_81c8;
         AX -= WORD_4b80_81b4;
-        longValue = AX << 0x10;
-        longValue /= BP;
-        DWORD_VALUE4 = longValue;
+        EAX = AX << 16;
+        EAX /= BP;
+        DWORD_VALUE4 = EAX;
     
         AX = WORD_4b80_81ca;
         AX -= WORD_4b80_81b8;
-        longValue = AX << 0x10;
-        longValue /= BP;
-        DWORD_VALUE5 = longValue;
+        EAX = AX << 16;
+        EAX /= BP;
+        DWORD_VALUE5 = EAX;
     
-        intValue = WORD_4b80_81b4 * WORD_4b80_81d4;
+        ECX = WORD_4b80_81b4 * WORD_4b80_81d4;
+        DWORD_4b80_819e = ECX;
     
-        DWORD_4b80_819e = intValue2;
-    
-        AX = WORD_4b80_81c8;
-        intValue = AX * WORD_4b80_81d4;
-        intValue2 -= intValue;
+        EAX = WORD_4b80_81c8 * WORD_4b80_81d4;
+        EAX -= ECX;
 
-        longValue = intValue2 * DWORD_4b80_81a6;
+        long long EAXEDX = EAX * DWORD_4b80_81a6;
     
-        intValue = longValue;
-        intValue2 = longValue >> 32;
+        EAX = (int)EAXEDX;
+        EDX = EAXEDX >> 32;
     
-        DWORD_VALUE1 = intValue;
-        DWORD_VALUE2 = intValue2;
+        DWORD_VALUE1 = EAX;
+        DWORD_VALUE2 = EDX;
         DWORD_4b80_81a2 = 0;
     
         loopCount = 40;
     
         do {
-            longValue = DWORD_4b80_819a;
-            intValue = DWORD_4b80_819e;
-            if (intValue != 0) {
-                longValue /= intValue;
-                intValue = longValue;
-                if (intValue < 0) { // untested
-                    intValue *= DWORD_4b80_81aa;
-                    intValue2 = ((unsigned int)intValue2 >> 31) | ((unsigned int)intValue << 1);
+            EAX = DWORD_4b80_819a;
+            EBP = DWORD_4b80_819e;
+            if (EBP != 0) {
+                EAX /= EBP;
+                if (EAX < 0) {
+                    EAXEDX = (long long)EAX * (long long)DWORD_4b80_81aa;
+                    EAX = EAXEDX;
+                    EDX = EAXEDX >> 32;
+                    EAX = ((unsigned int)EAX >> 31) | (EDX << 1);
                 }
         
-                intValue3 = intValue; // Store for using below
+                EBX = EAX;
+                EBP = (WORD_4b80_81ae | (WORD_4b80_81b0 << 16));
+                EAXEDX = (long long)EAX * (long long)EBP;
+                EAX = EAXEDX;
+                EDX = EAXEDX >> 32;
+                EAX = ((unsigned int)EAX >> 24) | (EDX << 8);
+                EAX += PlayerX + WORD_4b80_191b;
+                EAX = EAX >> 6;
+                swap(EAX, EBX);
+
+                EBP = (WORD_4b80_81b6 | (WORD_4b80_81b8 << 16));
+                EAXEDX = (long long)EAX * (long long)EBP;
+                EAX = EAXEDX;
+                EDX = EAXEDX >> 32;
+                EAX = ((unsigned int)EAX >> 24) | (EDX << 8);  
+                EAX += PlayerZ + WORD_4b80_191b;
+                EAX = EAX >> 6;
         
-                longValue = intValue * (long long)intValue * (long long)((unsigned short)WORD_4b80_81ae | ((unsigned short)WORD_4b80_81b0 << 16));
-                intValue = longValue;
-                intValue2 = longValue >> 32;
-                intValue = ((unsigned int)intValue >> 24) | ((unsigned int)intValue2 << 8);
-                intValue += PlayerX + WORD_4b80_191b;
-                intValue = (unsigned int)intValue >> 6;
+                BX = EBX;
+                BX &= 0x7F;
+                BX <<= 7;
         
-                longValue = (long long)intValue3 * (long long)((unsigned short)WORD_4b80_81b6 | ((unsigned short)WORD_4b80_81b8 << 16));
-                intValue2 = longValue;
-                intValue3 = longValue >> 32;
-                intValue2 = ((unsigned int)intValue2 >> 24) | ((unsigned int)intValue3 << 8);
+                AX = EAX;
+                AX &= 0x7F;
         
-                intValue2 += PlayerY + WORD_4b80_191d;
-                intValue2 = (unsigned int)intValue2 >> 6;
+                BX += AX;
+                BX <<= 1;
         
-                intValue &= 0x7f;
-                intValue <<= 7;
-        
-                intValue2 &= 0x7f;
-        
-                intValue += intValue2;
-                intValue <<= 1;
-        
-                AX = FOGTXT[intValue]; // Get 2-byte value from data read from FOG.TXT
+                AX = FOGTXT[BX];
             }
-            else { // untested
-                AX = 0x0C00;        
+            else {
+                AX = (AX & 0x00FF) | 0x0C00;        
             }
     
-            // Store the value to the sample buffer and move the pointer to the buffer forward 2 bytes to prepare for the next iteration
+            // Write the value to the sample buffer and move the buffer pointer forward 2 bytes for the next iteration
 
-            // Get CF for ADC instruction
+           // Next is, in assembly:
+           // ADD dword[81a2], DWORD_VALUE1
+           // ADC dword[819e], DWORD_VALUE2
+           // ADD dword[81ae], DWORD_VALUE3
+           // ADD dword[81b2], DWORD_VALUE4
+           // ADD dword[81b6], DWORD_VALUE5
+
+            // The ADC instruction adds any carry from the preceding ADD instruction, so we need to get the carry
             bool carry = false;
-            unsigned int temp = (unsigned int)DWORD_4b80_81a2 + (unsigned int)DWORD_VALUE1;
-            if (temp < DWORD_4b80_81a2) {
+            uint32_t before = DWORD_4b80_81a2;
+            DWORD_4b80_81a2 += DWORD_VALUE1;
+            if (DWORD_4b80_81a2 < before) {
                 carry = true; // overflow occurred
             }
-            DWORD_4b80_81a2 = temp;   // Store the result back
 
             DWORD_4b80_819e += DWORD_VALUE2;
             if (carry) {
-                 DWORD_4b80_819e++;  // ADC instruction, so add carry flag
+                 DWORD_4b80_819e++; 
             }
 
             WORD_4b80_81ae += (DWORD_VALUE3 & 0x0000FFFF);
