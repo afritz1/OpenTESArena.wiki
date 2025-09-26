@@ -147,6 +147,7 @@ void SampleFOGTXT()
     
     int loopCount = 4;
     index = 0;
+    int FOGTXTSampleIndex = 45;
     
     do {
         AX = WORD_ARRAY_4b80_81d8[index];
@@ -302,8 +303,9 @@ void SampleFOGTXT()
                 AX = (AX & 0x00FF) | 0x0C00;        
             }
     
-            // Write the value to the sample buffer and move the buffer pointer forward 2 bytes for the next iteration
-            // The buffer pointer (register DI) is initially 90 (0x5A), then 92 after the first write, and so on.
+            // Write the value to the sample buffer FOGTXTSample, a short value array, at FOGTXTSampleIndex.
+            FOGTXTSample[FOGTXTSampleIndex] = AX; // Write the calculated value
+            FOGTXTSampleIndex++;
 
             // Next is, in assembly:
             // ADD dword[81a2], DWORD_VALUE1
@@ -398,17 +400,17 @@ void ApplySampledFogData()
         FOGTXTSample[405 + i] = 0;
     }
 
-    FOGTXTSample[28] = WORD_4b80_81ae;
-    FOGTXTSample[25] = (WORD_4b80_a784 + 7) >> 3;
-    FOGTXTSample[26] = 170;
-    FOGTXTSample[27] = 0;
+    FOGTXTSample[43] = WORD_4b80_81ae;
+    FOGTXTSample[40] = (WORD_4b80_a784 + 7) >> 3;
+    FOGTXTSample[41] = 170;
+    FOGTXTSample[42] = 0;
     
     do {
         for (int i = 0; i < 40; i++) {
             FOGTXTSample[0 + i] = (FOGTXTSample[85 + i] - FOGTXTSample[45 + i]) >> 3;
         }
     
-        DS = FOGTXTSample[42];
+        DI = FOGTXTSample[42];
         ES = FOGTXTSample[43]; // 0x533C in testing, used for location of ESArray
         CX = 8;
 
@@ -418,7 +420,7 @@ void ApplySampledFogData()
     
         do {
             SI = FOGTXTSample[41] - 80;
-            DI = 0;
+            BX = 0;
             DX = FOGTXTSample[SI / 2];
             BP = (FOGTXTSample[(SI + 2) / 2] - DX) >> 3;
             FOGTXTSample[SI / 2] = DX + FOGTXTSample[0];
