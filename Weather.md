@@ -134,10 +134,26 @@ void SampleFOGTXT()
     index = 0;
     int FOGTXTSampleIndex = 45;
 
+    do {
+        AX = WORD_ARRAY_4b80_81d8[index];
+        CX = WORD_ARRAY_4b80_81d8[index+2];
+        DI = 511;
+        DI -= PlayerAngle; // PlayerAngle is never greater than 511
+
+        FUN_1000_937e(DI, AX, CX);
+
+        BX = WORD_ARRAY_4b80_81d8[index+1];
+        WORD_ARRAY_4b80_81d8[index+3] = AX;
+
+        WORD_ARRAY_4b80_81d8[index+4] = BX;
+        WORD_ARRAY_4b80_81d8[index+5] = CX;
+        index += 6;
+        loopCount--;
+    } while (loopCount != 0);
+
     DWORD_4b80_819a = 0xD0300000; // Original game does a few calculations here to get the value, but it will always be this result
     DWORD_4b80_81aa = 0xDD5D5D5E; // Original game does a few calculations here to get the value, but it will always be this result
     WORD_4b80_8208 = 0;
-    //EDX = 0xE1A00000;
 
     do {
         BP = WORD_4b80_a784; // Seems to always be 0092 when this function is called
@@ -331,7 +347,7 @@ void SampleFOGTXT()
 
                 BX += AX;
 
-                AX = data[BX];
+                AX = FOGTXT[BX];
             }
             else {
                 AX = (EAX & 0x00FF) | 0x0C00;
@@ -428,16 +444,6 @@ short ESArray[23360]; // For 320 columns x 146 rows of screen pixels
 
 void ApplySampledFogData()
 {
-    short AX;
-    short BX;
-    short CX;
-    short DI;
-    short DX;
-    short BP;
-    short SI;
-    short DS;
-    short ES;
-    
     for (int i = 0; i < 40; i++) {
         FOGTXTSample[405 + i] = 0;
     }
@@ -446,12 +452,12 @@ void ApplySampledFogData()
     FOGTXTSample[40] = (WORD_4b80_a784 + 7) >> 3;
     FOGTXTSample[41] = 170;
     FOGTXTSample[42] = 0;
-    
+
     do {
         for (int i = 0; i < 40; i++) {
             FOGTXTSample[0 + i] = (FOGTXTSample[85 + i] - FOGTXTSample[45 + i]) >> 3;
         }
-    
+
         DI = FOGTXTSample[42];
         ES = FOGTXTSample[43]; // 0x533C in testing, used for location of ESArray
         CX = 8;
@@ -459,23 +465,149 @@ void ApplySampledFogData()
         if (FOGTXTSample[40] == 1) {
             CX -= 6;
         }
-    
+
         do {
             SI = FOGTXTSample[41] - 80;
             BX = 0;
             DX = FOGTXTSample[SI / 2];
             BP = (FOGTXTSample[(SI + 2) / 2] - DX) >> 3;
             FOGTXTSample[SI / 2] = DX + FOGTXTSample[0];
-    
+
             for (int i = 0; i < 39; i++) {
-                IterateOverData;
+                BX += DX;
+                CX = (CX & 0xFF) | ((BX & 0xFF) << 8);
+                BX = (BX & 0xFF00) | (ESArray[DI / 2] & 0xFF);
+                AX = (AX & 0xFF00) | FOGLGT[BX];
+                BX = (CX & 0xFF00) >> 8;
+                DX += BP;
+                BX += DX;
+                CX = (CX & 0xFF) | ((BX & 0xFF) << 8);
+                BX = (BX & 0xFF00) | (ESArray[DI / 2] & 0xFF00) >> 8;
+                AX = (AX & 0xFF) | (FOGLGT[BX] << 8);
+                ESArray[DI / 2] = AX;
+                DI += 2;
+                BX = (CX & 0xFF00) >> 8;
+                DX += BP;
+
+                BX += DX;
+                CX = (CX & 0xFF) | ((BX & 0xFF) << 8);
+                BX = (BX & 0xFF00) | (ESArray[DI / 2] & 0xFF);
+                AX = (AX & 0xFF00) | FOGLGT[BX];
+                BX = (CX & 0xFF00) >> 8;
+                DX += BP;
+                BX += DX;
+                CX = (CX & 0xFF) | ((BX & 0xFF) << 8);
+                BX = (BX & 0xFF00) | (ESArray[DI / 2] & 0xFF00) >> 8;
+                AX = (AX & 0xFF) | (FOGLGT[BX] << 8);
+                ESArray[DI / 2] = AX;
+                DI += 2;
+                BX = (CX & 0xFF00) >> 8;
+                DX += BP;
+
+                BX += DX;
+                CX = (CX & 0xFF) | ((BX & 0xFF) << 8);
+                BX = (BX & 0xFF00) | (ESArray[DI / 2] & 0xFF);
+                AX = (AX & 0xFF00) | FOGLGT[BX];
+                BX = (CX & 0xFF00) >> 8;
+                DX += BP;
+                BX += DX;
+                CX = (CX & 0xFF) | ((BX & 0xFF) << 8);
+                BX = (BX & 0xFF00) | (ESArray[DI / 2] & 0xFF00) >> 8;
+                AX = (AX & 0xFF) | (FOGLGT[BX] << 8);
+                ESArray[DI / 2] = AX;
+                DI += 2;
+                BX = (CX & 0xFF00) >> 8;
+                DX += BP;
+
+                BX += DX;
+                CX = (CX & 0xFF) | ((BX & 0xFF) << 8);
+                BX = (BX & 0xFF00) | (ESArray[DI / 2] & 0xFF);
+                AX = (AX & 0xFF00) | FOGLGT[BX];
+                BX = (CX & 0xFF00) >> 8;
+                DX += BP;
+                BX += DX;
+                CX = (CX & 0xFF) | ((BX & 0xFF) << 8);
+                BX = (BX & 0xFF00) | (ESArray[DI / 2] & 0xFF00) >> 8;
+                AX = (AX & 0xFF) | (FOGLGT[BX] << 8);
+                ESArray[DI / 2] = AX;
+                DI += 2;
+                BX = (CX & 0xFF00) >> 8;
+                DX += BP;
+
+                SI++;
+                SI++;
+                DX = FOGTXTSample[SI / 2];
+                BP = FOGTXTSample[(SI + 2) / 2];
+                BP -= DX;
+                BP >>= 3;
+                FOGTXTSample[SI / 2] = DX + FOGTXTSample[(SI - 90) / 2];
             }
-    
-            ApplyNewData;
+
+            BX += DX;
+            CX = (CX & 0xFF) | ((BX & 0xFF) << 8);
+            BX = (BX & 0xFF00) | (ESArray[DI / 2] & 0xFF);
+            AX = (AX & 0xFF00) | FOGLGT[BX];
+            BX = (CX & 0xFF00) >> 8;
+            DX += BP;
+            BX += DX;
+            CX = (CX & 0xFF) | ((BX & 0xFF) << 8);
+            BX = (BX & 0xFF00) | (ESArray[DI / 2] & 0xFF00) >> 8;
+            AX = (AX & 0xFF) | (FOGLGT[BX] << 8);
+            ESArray[DI / 2] = AX;
+            DI += 2;
+            BX = (CX & 0xFF00) >> 8;
+            DX += BP;
+
+            BX += DX;
+            CX = (CX & 0xFF) | ((BX & 0xFF) << 8);
+            BX = (BX & 0xFF00) | (ESArray[DI / 2] & 0xFF);
+            AX = (AX & 0xFF00) | FOGLGT[BX];
+            BX = (CX & 0xFF00) >> 8;
+            DX += BP;
+            BX += DX;
+            CX = (CX & 0xFF) | ((BX & 0xFF) << 8);
+            BX = (BX & 0xFF00) | (ESArray[DI / 2] & 0xFF00) >> 8;
+            AX = (AX & 0xFF) | (FOGLGT[BX] << 8);
+            ESArray[DI / 2] = AX;
+            DI += 2;
+            BX = (CX & 0xFF00) >> 8;
+            DX += BP;
+
+            BX += DX;
+            CX = (CX & 0xFF) | ((BX & 0xFF) << 8);
+            BX = (BX & 0xFF00) | (ESArray[DI / 2] & 0xFF);
+            AX = (AX & 0xFF00) | FOGLGT[BX];
+            BX = (CX & 0xFF00) >> 8;
+            DX += BP;
+            BX += DX;
+            CX = (CX & 0xFF) | ((BX & 0xFF) << 8);
+            BX = (BX & 0xFF00) | (ESArray[DI / 2] & 0xFF00) >> 8;
+            AX = (AX & 0xFF) | (FOGLGT[BX] << 8);
+            ESArray[DI / 2] = AX;
+            DI += 2;
+            BX = (CX & 0xFF00) >> 8;
+            DX += BP;
+
+            BX += DX;
+            CX = (CX & 0xFF) | ((BX & 0xFF) << 8);
+            BX = (BX & 0xFF00) | (ESArray[DI / 2] & 0xFF);
+            AX = (AX & 0xFF00) | FOGLGT[BX];
+            BX = (CX & 0xFF00) >> 8;
+            DX += BP;
+            BX += DX;
+            CX = (CX & 0xFF) | ((BX & 0xFF) << 8);
+            BX = (BX & 0xFF00) | (ESArray[DI / 2] & 0xFF00) >> 8;
+            AX = (AX & 0xFF) | (FOGLGT[BX] << 8);
+            ESArray[DI / 2] = AX;
+            DI += 2;
+            BX = (CX & 0xFF00) >> 8;
+            DX += BP;
+
+            SI++;
             SI++;
             CX--;
-        } while (CX != 0);
-    
+        } while ((CX & 0xFF) != 0);
+
         FOGTXTSample[42] = DI;
         FOGTXTSample[40]--;
     } while (FOGTXTSample[40] != 0);
