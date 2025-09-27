@@ -299,7 +299,7 @@ void SampleFOGTXT()
                 AX = FOGTXT[BX];
             }
             else {
-                AX = (AX & 0x00FF) | 0x0C00;        
+                AX = (EAX & 0x00FF) | 0x0C00;        
             }
     
             // Write the value to the sample buffer FOGTXTSample, a short value array, at FOGTXTSampleIndex.
@@ -358,7 +358,7 @@ short FOGTXTSample[]; // The data that was gotten in SampleFOGTXT().
 char FOGLGT[1663]; // Actual size unknown, but this would cover all of FOG.LGT
 short ESArray[23360]; // For 320 columns x 146 rows of screen pixels
 
-#define ApplyNewData() \
+#define ApplyNewData \
     do { \
         BX += DX; \
         CX = (CX & 0xFF) | ((BX & 0xFF) << 8); \
@@ -376,12 +376,12 @@ short ESArray[23360]; // For 320 columns x 146 rows of screen pixels
         DX += BP; \
     } while(0)
 
-#define IterateOverData() \
+#define IterateOverData \
     do { \
-        ApplyNewData(); \
-        ApplyNewData(); \
-        ApplyNewData(); \
-        ApplyNewData(); \
+        ApplyNewData; \
+        ApplyNewData; \
+        ApplyNewData; \
+        ApplyNewData; \
         SI++; \
         SI++; \
         DX = FOGTXTSample[SI / 2]; \
@@ -433,10 +433,10 @@ void ApplySampledFogData()
             FOGTXTSample[SI / 2] = DX + FOGTXTSample[0];
     
             for (int i = 0; i < 39; i++) {
-                IterateOverData();
+                IterateOverData;
             }
     
-            ApplyNewData();
+            ApplyNewData;
             SI++;
             CX--;
         } while (CX != 0);
