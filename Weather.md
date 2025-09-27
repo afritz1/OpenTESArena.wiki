@@ -121,7 +121,7 @@ int DWORD_VALUE5;
 
 short PlayerX;
 short WORD_4b80_191b = 4; // Initially 0, it will be 4 by the first call of this function, and +4 every time after (every game update when there is fog).
-short PlayerY;
+short PlayerZ;
 short WORD_4b80_191d = 4; // Initially 0, it will be 4 by the first call of this function, and +4 every time after (every game update when there is fog).
 short PlayerAngle;
 
@@ -270,16 +270,16 @@ void SampleFOGTXT()
                 }
         
                 EBX = EAX;
-                EBP = (WORD_4b80_81ae | (WORD_4b80_81b0 << 16));
+                EBP = ((WORD_4b80_81ae & 0xFFFF) | ((WORD_4b80_81b0 & 0xFFFF) << 16));
                 EAXEDX = (long long)EAX * (long long)EBP;
                 EAX = EAXEDX;
                 EDX = EAXEDX >> 32;
                 EAX = ((unsigned int)EAX >> 24) | (EDX << 8);
                 EAX += PlayerX + WORD_4b80_191b;
                 EAX = EAX >> 6;
-                swap(EAX, EBX);
+                std::swap(EAX, EBX);
 
-                EBP = (WORD_4b80_81b6 | (WORD_4b80_81b8 << 16));
+                EBP = ((WORD_4b80_81b6 & 0xFFFF) | ((WORD_4b80_81b8 & 0xFFFF) << 16));
                 EAXEDX = (long long)EAX * (long long)EBP;
                 EAX = EAXEDX;
                 EDX = EAXEDX >> 32;
@@ -327,12 +327,20 @@ void SampleFOGTXT()
                  DWORD_4b80_819e++; 
             }
 
-            WORD_4b80_81ae += (DWORD_VALUE3 & 0x0000FFFF);
-            WORD_4b80_81b0 += (DWORD_VALUE3 & 0xFFFF0000) >> 16;
-            WORD_4b80_81b2 += (DWORD_VALUE4 & 0x0000FFFF);
-            WORD_4b80_81b4 += (DWORD_VALUE4 & 0xFFFF0000) >> 16;
-            WORD_4b80_81b6 += (DWORD_VALUE5 & 0x0000FFFF);
-            WORD_4b80_81b8 += (DWORD_VALUE5 & 0xFFFF0000) >> 16;
+            int sum = (WORD_4b80_81ae & 0xFFFF | ((WORD_4b80_81b0 & 0xFFFF) << 16));
+            sum += DWORD_VALUE3;
+            WORD_4b80_81ae = sum;
+            WORD_4b80_81b0 = sum >> 16;
+
+            sum = (WORD_4b80_81b2 & 0xFFFF | ((WORD_4b80_81b4 & 0xFFFF) << 16));
+            sum += DWORD_VALUE4;
+            WORD_4b80_81b2 = sum;
+            WORD_4b80_81b4 = sum >> 16;
+
+            sum = (WORD_4b80_81b6 & 0xFFFF | ((WORD_4b80_81b8 & 0xFFFF) << 16));
+            sum += DWORD_VALUE5;
+            WORD_4b80_81b6 = sum;
+            WORD_4b80_81b8 = sum >> 16;
         
             loopCount--;
         } while (loopCount != 0);
