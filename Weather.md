@@ -295,7 +295,6 @@ void SampleFOGTXT()
                 AX &= 0x7F;
         
                 BX += AX;
-                BX <<= 1;
         
                 AX = FOGTXT[BX];
             }
