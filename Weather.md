@@ -352,7 +352,7 @@ void SampleFOGTXT()
 Immediately after the FOG.TXT sampling function, the following function is called which uses the gathered data. The data from FOG.LGT is also used here without alterations, so it needs to have been loaded into memory first.
 
 ```C++
-short WORD_4b80_81ae = 0x533C; // This is variable, but in testing it was 0x533C, which matched the location (533C:0000) put in ES and represented here as  "ESArray". It might always be that when this function is called.
+short WORD_4b80_a76a = 0x533C; // This is variable, but in testing it was 0x533C, which matched the location (533C:0000) put in ES and represented here as  "ESArray". It might always be that when this function is called.
 short WORD_4b80_a784 = 0x92; // Variable, but might always be 0x92 when fog functions called
 short FOGTXTSample[]; // The data that was gotten in SampleFOGTXT().
 char FOGLGT[1663]; // Actual size unknown, but this would cover all of FOG.LGT
@@ -407,7 +407,7 @@ void ApplySampledFogData()
         FOGTXTSample[405 + i] = 0;
     }
 
-    FOGTXTSample[43] = WORD_4b80_81ae;
+    FOGTXTSample[43] = WORD_4b80_a76a;
     FOGTXTSample[40] = (WORD_4b80_a784 + 7) >> 3;
     FOGTXTSample[41] = 170;
     FOGTXTSample[42] = 0;
