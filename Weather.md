@@ -129,146 +129,181 @@ short PlayerAngle;
 void SampleFOGTXT()
 {
     // First the file FOG.TXT is loaded into memory if it hasn't been already. Omitted here.
-
-    short AX;
-    short BX;
-    short CX;
-    short DI;
-    short DX;
-    short BP;
-    
-    int EAX;
-    int EBX;
-    int ECX;
-    int EDX;
-    int EBP;
-    long long EAXEDX;
     int index;
-    
     int loopCount = 4;
     index = 0;
     int FOGTXTSampleIndex = 45;
-    
-    do {
-        AX = WORD_ARRAY_4b80_81d8[index];
-        CX = WORD_ARRAY_4b80_81d8[index+2];
-        DI = 511;
-        DI -= PlayerAngle; // PlayerAngle is never greater than 511
-    
-        FUN_1000_937e(DI, AX, CX);
-    
-        BX = WORD_ARRAY_4b80_81d8[index+1];
-        WORD_ARRAY_4b80_81d8[index+3] = AX;
 
-        WORD_ARRAY_4b80_81d8[index+4] = BX;
-        WORD_ARRAY_4b80_81d8[index+5] = CX;
-        index += 6;
-        loopCount--;
-    } while (loopCount != 0);
-    
     DWORD_4b80_819a = 0xD0300000; // Original game does a few calculations here to get the value, but it will always be this result
     DWORD_4b80_81aa = 0xDD5D5D5E; // Original game does a few calculations here to get the value, but it will always be this result
     WORD_4b80_8208 = 0;
+    //EDX = 0xE1A00000;
 
     do {
         BP = WORD_4b80_a784; // Seems to always be 0092 when this function is called
         BP >>= 3;
-    
-        short AX = WORD_ARRAY_4b80_81d8[15];
+
+        AX = WORD_ARRAY_4b80_81d8[15];
         AX -= WORD_ARRAY_4b80_81d8[3];
-        AX *= WORD_4b80_8208;
-        AX /= BP; 
+
+        int product = AX * WORD_4b80_8208;
+        AX = (product & 0xFFFF);      // low 16 bits
+        DX = (product >> 16);          // high 16 bits
+
+        int dividend = ((int)DX << 16) | (unsigned short)AX;
+        short divisor = BP;
+
+        AX = (short)(dividend / divisor);
+        DX = (short)(dividend % divisor);
+
         AX += WORD_ARRAY_4b80_81d8[3];
         WORD_4b80_81b0 = AX;
-    
+
         AX = WORD_ARRAY_4b80_81d8[16];
         AX -= WORD_ARRAY_4b80_81d8[4];
-        AX *= WORD_4b80_8208;  
-        AX /= BP;
+
+        product = AX * WORD_4b80_8208;
+        AX = (product & 0xFFFF);      // low 16 bits
+        DX = (product >> 16);          // high 16 bits
+
+        dividend = ((int)DX << 16) | (unsigned short)AX;
+        divisor = BP;
+
+        AX = (short)(dividend / divisor);
+        DX = (short)(dividend % divisor);
+
         AX += WORD_ARRAY_4b80_81d8[4];
         WORD_4b80_81b4 = AX;
-    
+
         AX = WORD_ARRAY_4b80_81d8[17];
         AX -= WORD_ARRAY_4b80_81d8[5];
-        AX *= WORD_4b80_8208;
-        AX /= BP;
+
+        product = AX * WORD_4b80_8208;
+        AX = (product & 0xFFFF);      // low 16 bits
+        DX = (product >> 16);          // high 16 bits
+
+        dividend = ((int)DX << 16) | (unsigned short)AX;
+        divisor = BP;
+
         AX += WORD_ARRAY_4b80_81d8[5];
         WORD_4b80_81b8 = AX;
-    
+
         WORD_4b80_81ae = 0;
         WORD_4b80_81b2 = 0;
         WORD_4b80_81b6 = 0;
-    
+
         AX = WORD_ARRAY_4b80_81d8[21];
         AX -= WORD_ARRAY_4b80_81d8[9];
-        AX *= WORD_4b80_8208;
-        AX /= BP;
+
+        product = AX * WORD_4b80_8208;
+        AX = (product & 0xFFFF);      // low 16 bits
+        DX = (product >> 16);          // high 16 bits
+
+        dividend = ((int)DX << 16) | (unsigned short)AX;
+        divisor = BP;
+
         AX += WORD_ARRAY_4b80_81d8[9];
         WORD_4b80_81c6 = AX;
-    
+
         AX = WORD_ARRAY_4b80_81d8[22];
         AX -= WORD_ARRAY_4b80_81d8[10];
-        AX *= WORD_4b80_8208;
-        AX /= BP;
+
+        product = AX * WORD_4b80_8208;
+        AX = (product & 0xFFFF);      // low 16 bits
+        DX = (product >> 16);          // high 16 bits
+
+        dividend = ((int)DX << 16) | (unsigned short)AX;
+        divisor = BP;
+
         AX += WORD_ARRAY_4b80_81d8[10];
         WORD_4b80_81c8 = AX;
-    
+
         AX = WORD_ARRAY_4b80_81d8[23];
         AX -= WORD_ARRAY_4b80_81d8[11];
-        AX *= WORD_4b80_8208;
-        AX /= BP;
+
+        product = AX * WORD_4b80_8208;
+        AX = (product & 0xFFFF);      // low 16 bits
+        DX = (product >> 16);          // high 16 bits
+
+        dividend = ((int)DX << 16) | (unsigned short)AX;
+        divisor = BP;
+
         AX += WORD_ARRAY_4b80_81d8[11];
         WORD_4b80_81ca = AX;
-    
+
         BP = 39;
-    
+
         AX = WORD_4b80_81c6;
         AX -= WORD_4b80_81b0;
         EAX = AX << 16;
-        EAX /= BP;
+
+        int64_t dividend2 = (int64_t)(int32_t)EAX;
+        int32_t divisor2 = (int32_t)BP;
+
+        EAX = (int32_t)(dividend2 / divisor2);
+        EDX = (int32_t)(dividend2 % divisor2);
+
         DWORD_VALUE3 = EAX;
-    
+
         AX = WORD_4b80_81c8;
         AX -= WORD_4b80_81b4;
         EAX = AX << 16;
-        EAX /= BP;
+
+        dividend2 = (int64_t)(int32_t)EAX;
+        divisor2 = (int32_t)BP;
+
+        EAX = (int32_t)(dividend2 / divisor2);
+        EDX = (int32_t)(dividend2 % divisor2);
+
         DWORD_VALUE4 = EAX;
-    
+
         AX = WORD_4b80_81ca;
         AX -= WORD_4b80_81b8;
         EAX = AX << 16;
-        EAX /= BP;
+
+        dividend2 = (int64_t)(int32_t)EAX;
+        divisor2 = (int32_t)BP;
+
+        EAX = (int32_t)(dividend2 / divisor2);
+        EDX = (int32_t)(dividend2 % divisor2);
+
         DWORD_VALUE5 = EAX;
-    
+
         ECX = WORD_4b80_81b4 * WORD_4b80_81d4;
         DWORD_4b80_819e = ECX;
-    
+
         EAX = WORD_4b80_81c8 * WORD_4b80_81d4;
         EAX -= ECX;
 
-        long long EAXEDX = EAX * DWORD_4b80_81a6;
-    
+        EAXEDX = EAX * DWORD_4b80_81a6;
+
         EAX = (int)EAXEDX;
         EDX = EAXEDX >> 32;
-    
+
         DWORD_VALUE1 = EAX;
         DWORD_VALUE2 = EDX;
         DWORD_4b80_81a2 = 0;
-    
+
         loopCount = 40;
-    
+
         do {
             EAX = DWORD_4b80_819a;
             EBP = DWORD_4b80_819e;
             if (EBP != 0) {
-                EAX /= EBP;
+
+                dividend2 = (int64_t)(int32_t)EAX;
+                divisor2 = (int32_t)EBP;
+
+                EAX = (int32_t)(dividend2 / divisor2);
+                EDX = (int32_t)(dividend2 % divisor2);
+
                 if (EAX < 0) {
                     EAXEDX = (long long)EAX * (long long)DWORD_4b80_81aa;
                     EAX = EAXEDX;
                     EDX = EAXEDX >> 32;
                     EAX = ((unsigned int)EAX >> 31) | (EDX << 1);
                 }
-        
+
                 EBX = EAX;
                 EBP = ((WORD_4b80_81ae & 0xFFFF) | ((WORD_4b80_81b0 & 0xFFFF) << 16));
                 EAXEDX = (long long)EAX * (long long)EBP;
@@ -283,25 +318,25 @@ void SampleFOGTXT()
                 EAXEDX = (long long)EAX * (long long)EBP;
                 EAX = EAXEDX;
                 EDX = EAXEDX >> 32;
-                EAX = ((unsigned int)EAX >> 24) | (EDX << 8);  
+                EAX = ((unsigned int)EAX >> 24) | (EDX << 8);
                 EAX += PlayerZ + WORD_4b80_191b;
                 EAX = EAX >> 6;
-        
+
                 BX = EBX;
                 BX &= 0x7F;
                 BX <<= 7;
-        
+
                 AX = EAX;
                 AX &= 0x7F;
-        
+
                 BX += AX;
-        
-                AX = FOGTXT[BX];
+
+                AX = data[BX];
             }
             else {
-                AX = (EAX & 0x00FF) | 0x0C00;        
+                AX = (EAX & 0x00FF) | 0x0C00;
             }
-    
+
             // Write the value to the sample buffer FOGTXTSample, a short value array, at FOGTXTSampleIndex.
             FOGTXTSample[FOGTXTSampleIndex] = AX; // Write the calculated value
             FOGTXTSampleIndex++;
@@ -323,7 +358,7 @@ void SampleFOGTXT()
 
             DWORD_4b80_819e += DWORD_VALUE2;
             if (carry) {
-                 DWORD_4b80_819e++; 
+                DWORD_4b80_819e++;
             }
 
             int sum = (WORD_4b80_81ae & 0xFFFF | ((WORD_4b80_81b0 & 0xFFFF) << 16));
@@ -340,10 +375,10 @@ void SampleFOGTXT()
             sum += DWORD_VALUE5;
             WORD_4b80_81b6 = sum;
             WORD_4b80_81b8 = sum >> 16;
-        
+
             loopCount--;
         } while (loopCount != 0);
-    
+
         WORD_4b80_8208++;
     } while (WORD_4b80_8208 != 25);
 }
