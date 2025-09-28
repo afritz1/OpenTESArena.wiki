@@ -362,7 +362,7 @@ void SampleFOGTXT()
 
                 BX += AX;
 
-                AX = data[BX];
+                AX = FOGTXT[BX];
             }
             else {
                 AX = (EAX & 0x00FF) | 0x0C00;
