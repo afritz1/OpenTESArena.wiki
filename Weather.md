@@ -474,7 +474,6 @@ static void ApplySampledFogData()
 		}
 
 		int8_t CL;
-
 		do {
 			SI = FOGTXTSample[41] - 80;
 			BX = 0;
