@@ -468,7 +468,6 @@ static void ApplySampledFogData()
 		DI = FOGTXTSample[42];
 		ES = FOGTXTSample[43]; // 0x533C in testing, used for location of ESArray
 		CX = 8;
-
 		if (FOGTXTSample[40] == 1) {
 			CX -= 6;
 		}
