@@ -65,7 +65,7 @@ endif
 int16_t CosineTable[641]; // @466A6
 
 // Called from the fog function, as well as many other functions in the game 
-static void RotatePoint(int32_t angle, int16_t& xPos, int16_t& zPos) {
+void RotatePoint(int32_t angle, int16_t& xPos, int16_t& zPos) {
 	int16_t doubled_xPos = xPos * 2;
 	int16_t doubled_zPos = zPos * 2;
 
@@ -126,7 +126,7 @@ uint16_t WORD_4b80_191b = 4; // Initially 0, it will be 4 by the first call of t
 uint16_t WORD_4b80_191d = 4; // Initially 0, it will be 4 by the first call of this function, and +4 every time after (every game update when there is fog).
 
 // Called once every game world update
-static void SampleFOGTXT()
+void SampleFOGTXT()
 {
 	// First the file FOG.TXT is loaded into memory if it hasn't been already. Omitted here.
 	int32_t index = 0;
@@ -423,7 +423,7 @@ int16_t FOGTXTSample[]; // The data that was gotten in SampleFOGTXT().
 int8_t FOGLGT[1663]; // Actual size unknown, but this would cover all of FOG.LGT
 int16_t ESArray[23360]; // For 320 columns x 146 rows of screen pixels
 
-static inline void ApplyNewData() {
+inline void ApplyNewData() {
 	BX += DX;
 	CX = static_cast<int16_t>((CX & 0xFF) | ((BX & 0xFF) << 8));
 	BX = (BX & 0xFF00) | (ESArray[DI / 2] & 0xFF);
@@ -440,7 +440,7 @@ static inline void ApplyNewData() {
 	DX += BP;
 }
 
-static inline void IterateOverData() {
+inline void IterateOverData() {
 	ApplyNewData();
 	ApplyNewData();
 	ApplyNewData();
@@ -449,7 +449,7 @@ static inline void IterateOverData() {
 	SI++;
 }
 
-static void ApplySampledFogData()
+void ApplySampledFogData()
 {
 	for (int32_t i = 0; i < 40; i++) {
 		FOGTXTSample[405 + i] = 0;
