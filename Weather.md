@@ -481,6 +481,8 @@ void ApplySampledFogData()
             CX -= 6;
         }
 
+        int8_t CL;
+
         do {
             SI = FOGTXTSample[41] - 80;
             BX = 0;
@@ -620,8 +622,11 @@ void ApplySampledFogData()
 
             SI++;
             SI++;
-            CX--;
-        } while ((CX & 0xFF) != 0);
+
+            CL = (CX & 0xFF);
+            CL--;
+            CX = (CX & 0xFF00) | CL;
+        } while (CL != 0);
 
         FOGTXTSample[42] = DI;
         FOGTXTSample[40]--;
