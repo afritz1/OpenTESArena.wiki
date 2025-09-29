@@ -73,7 +73,9 @@ void RotatePoint(int16_t angle, int16_t& xPos, int16_t& zPos) {
 
 	int16_t multiplier1 = CosineTable[angle];
 	int16_t neg_multiplier1 = -multiplier1;
-	if (neg_multiplier1 >= 0) {
+
+	bool overflow = (multiplier1 == INT16_MIN);
+	if (overflow) {
 		neg_multiplier1--;
 	}
 
