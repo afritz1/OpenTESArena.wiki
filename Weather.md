@@ -124,7 +124,7 @@ int16_t PlayerAngle;
 uint16_t WORD_4b80_191b = 0;
 uint16_t WORD_4b80_191d = 0;
 
-int16_t FOGTXTSample[1045];
+int16_t FOGTXTSample[1045] = { 0 };
 
 void SampleFOGTXT()
 {
