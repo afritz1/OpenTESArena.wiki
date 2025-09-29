@@ -64,8 +64,7 @@ endif
 ```C++
 int16_t CosineTable[641]; // @466A6
 
-// Called from the fog function, as well as many other functions in the game 
-void RotatePoint(int32_t angle, int16_t& xPos, int16_t& zPos) {
+void RotatePoint(int16_t angle, int16_t& xPos, int16_t& zPos) {
 	int16_t doubled_xPos = xPos * 2;
 	int16_t doubled_zPos = zPos * 2;
 
@@ -122,16 +121,17 @@ int32_t DWORD_VALUE5;
 int16_t PlayerX;
 int16_t PlayerZ;
 int16_t PlayerAngle;
-uint16_t WORD_4b80_191b = 4; // Initially 0, it will be 4 by the first call of this function, and +4 every time after (every game update when there is fog).
-uint16_t WORD_4b80_191d = 4; // Initially 0, it will be 4 by the first call of this function, and +4 every time after (every game update when there is fog).
+uint16_t WORD_4b80_191b = 0;
+uint16_t WORD_4b80_191d = 0;
 
-// Called once every game world update
+int16_t FOGData[]; // All 0 initially
+
 void SampleFOGTXT()
 {
 	// First the file FOG.TXT is loaded into memory if it hasn't been already. Omitted here.
 	int32_t index = 0;
 	int32_t loopCount = 4;
-	int32_t FOGTXTSampleIndex = 45;
+	int32_t FOGDataIndex = 45;
 
 	do {
 		AX = WORD_ARRAY_4b80_81d8[index];
@@ -349,7 +349,7 @@ void SampleFOGTXT()
 				EDX = product2 >> 32;
 
 				EAX = (static_cast<uint32_t>(EAX) >> 24) | (EDX << 8);
-				EAX += PlayerZ + WORD_4b80_191b;
+				EAX += PlayerZ + WORD_4b80_191d;
 				EAX >>= 6;
 
 				BX = static_cast<int16_t>(EBX);
@@ -367,9 +367,8 @@ void SampleFOGTXT()
 				AX = (EAX & 0x00FF) | 0x0C00;
 			}
 
-			// Write the value to the sample buffer FOGTXTSample, a short value array, at FOGTXTSampleIndex.
-			FOGTXTSample[FOGTXTSampleIndex] = AX; // Write the calculated value
-			FOGTXTSampleIndex++;
+			FOGData[FOGDataIndex] = AX; // Write the calculated value
+			FOGDataIndex++;
 
 			// Next is, in assembly:
 			// ADD dword[81a2], DWORD_VALUE1
@@ -412,17 +411,13 @@ void SampleFOGTXT()
 		WORD_4b80_8208++;
 	} while (WORD_4b80_8208 != 25);
 }
-```
 
-Immediately after the FOG.TXT sampling function, the following function is called which uses the gathered data. The data from FOG.LGT is also used here without alterations, so it needs to have been loaded into memory first.
-
-```C++
-int16_t WORD_4b80_a76a = 0x533C; // This is variable, but in testing it was 0x533C, which matched the location (533C:0000) put in ES and represented here as  "ESArray". It might always be that when this function is called.
+int16_t WORD_4b80_a76a = 0x533C;
 int16_t WORD_4b80_a784 = 0x92; // Variable, but might always be 0x92 when fog functions called
-int16_t FOGTXTSample[]; // The data that was gotten in SampleFOGTXT().
-int8_t FOGLGT[1663]; // Actual size unknown, but this would cover all of FOG.LGT
-int16_t ESArray[23360]; // For 320 columns x 146 rows of screen pixels
+int8_t FOGLGT[1663]; // The contents of FOG.LGT
+int16_t ESArray[23360]; // For 320 columns x 146 rows of screen pixels. Already populated with the game screen when these functions are called.
 
+// Depending on input values, BX may become out-of-range for accessing FOG.LGT. In this case the original game just uses the out-of-range data.
 inline void ApplyNewData() {
 	BX += DX;
 	CX = static_cast<int16_t>((CX & 0xFF) | ((BX & 0xFF) << 8));
@@ -441,6 +436,11 @@ inline void ApplyNewData() {
 }
 
 inline void IterateOverData() {
+	DX = FOGData[SI / 2];
+	BP = FOGData[(SI + 2) / 2];
+	BP -= DX;
+	BP >>= 3;
+	FOGData[SI / 2] = DX + FOGData[(SI - (FOGData[41] - 80)) / 2];
 	ApplyNewData();
 	ApplyNewData();
 	ApplyNewData();
@@ -449,55 +449,56 @@ inline void IterateOverData() {
 	SI++;
 }
 
-void ApplySampledFogData()
+void ProcessAndApplyFogDataToScreen()
 {
 	for (int32_t i = 0; i < 40; i++) {
-		FOGTXTSample[405 + i] = 0;
+		FOGData[405 + i] = 0;
 	}
 
-	FOGTXTSample[43] = WORD_4b80_a76a;
-	FOGTXTSample[40] = (WORD_4b80_a784 + 7) >> 3;
-	FOGTXTSample[41] = 170;
-	FOGTXTSample[42] = 0;
+	FOGData[43] = WORD_4b80_a76a;
+	FOGData[40] = (WORD_4b80_a784 + 7) >> 3;
+	FOGData[41] = 90;
+	FOGData[42] = 0;
 
 	do {
+		SI = FOGData[41] + 80;
+		FOGData[41] = SI;
 		for (int32_t i = 0; i < 40; i++) {
-			FOGTXTSample[0 + i] = (FOGTXTSample[85 + i] - FOGTXTSample[45 + i]) >> 3;
+			FOGData[0 + i] = (FOGData[(SI / 2) + i] - FOGData[(SI / 2) - 40 + i]) >> 3;
 		}
 
-		DI = FOGTXTSample[42];
-		ES = FOGTXTSample[43]; // 0x533C in testing, used for location of ESArray
+		DI = FOGData[42];
+		ES = FOGData[43]; // 0x533C in testing, used for location of ESArray
 		CX = 8;
-		if (FOGTXTSample[40] == 1) {
+
+		if (FOGData[40] == 1) {
 			CX -= 6;
 		}
 
-		int8_t CL;
 		do {
-			SI = FOGTXTSample[41] - 80;
+			SI = FOGData[41] - 80;
 			BX = 0;
-			DX = FOGTXTSample[SI / 2];
-			BP = (FOGTXTSample[(SI + 2) / 2] - DX) >> 3;
-			FOGTXTSample[SI / 2] = DX + FOGTXTSample[0];
 
-			for (int32_t i = 0; i < 39; i++) {
+			for (int32_t i = 0; i < 40; i++) {
 				IterateOverData();
-				DX = FOGTXTSample[SI / 2];
-				BP = FOGTXTSample[(SI + 2) / 2];
-				BP -= DX;
-				BP >>= 3;
-				FOGTXTSample[SI / 2] = DX + FOGTXTSample[(SI - 90) / 2];
 			}
-
-			IterateOverData();
 
 			CL = (CX & 0xFF);
 			CL--;
 			CX = static_cast<int16_t>((CX & 0xFF00) | CL);
 		} while (CL != 0);
 
-		FOGTXTSample[42] = DI;
-		FOGTXTSample[40]--;
-	} while (FOGTXTSample[40] != 0);
+		FOGData[42] = DI;
+		FOGData[40]--;
+	} while (FOGData[40] != 0);
 }
+```
+Every game tick, if foggy weather is active, do:
+
+```
+WORD_4b80_191b += 4;
+WORD_4b80_191d += 4;
+
+SampleFOGTXT();
+ProcessAndApplyFogDataToScreen();
 ```
