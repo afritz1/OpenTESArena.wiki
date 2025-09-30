@@ -81,7 +81,6 @@ Features may come and go from here or be moved around depending on how the proje
 - Localization
 - Occlusion culling to reduce draw calls (evolution of visibility quadtree)
 - Save game versioning support
-- Screen-space fog shader
 - Replace UI panels with more data-driven "UI collections"
 - UI scaling
 
