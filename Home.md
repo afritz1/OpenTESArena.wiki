@@ -8,17 +8,17 @@ Arena's manual is an excellent resource for understanding the game's rules and d
 This project is motivated by a desire to do good engine programming, avoid ancient APIs like OpenGL, and pursue unusual features like software rendering and ray tracing. The end goal is a complete experience for Arena that runs well on modern PCs.
 
 ## Progress
-Last updated May 21 2025
+Last updated Sep 29 2025
 - File formats: 95%
 - World generation: 100%
 - Collision detection: 80%
 - Combat: 25%
 - Items: 20%
 - Spells: 0%
-- NPC interaction: 15%
+- NPC interaction: 25%
 - Quests: 0%
 - Cinematics: 10%
-- Weather effects: 90%
+- Weather effects: 100%
 - Save/load: 0%
 
 ## Roadmap
@@ -28,7 +28,8 @@ Features may come and go from here or be moved around depending on how the proje
 ### 0.17.0: Rendering and geometry optimization
 - Vulkan renderer
 - Mesh combining
-- Tiled forward lighting to remove per-mesh light limits
+- Tiled forward lighting to remove lights-per-mesh limit
+- Classic heavy fog
 - Puddle reflection performance fix
 
 ### 0.18.0: Combat calculation, loot tables, and NPC conversations
