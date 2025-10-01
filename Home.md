@@ -8,7 +8,7 @@ Arena's manual is an excellent resource for understanding the game's rules and d
 This project is motivated by a desire to do good engine programming, avoid ancient APIs like OpenGL, and pursue unusual features like software rendering and ray tracing. The end goal is a complete experience for Arena that runs well on modern PCs.
 
 ## Progress
-Last updated Sep 29 2025
+Last updated Sep 30 2025
 - File formats: 95%
 - World generation: 100%
 - Collision detection: 80%
@@ -25,14 +25,7 @@ Last updated Sep 29 2025
 
 Features may come and go from here or be moved around depending on how the project is progressing. This list is not exhaustive.
 
-### 0.17.0: Rendering and geometry optimization
-- Vulkan renderer
-- Mesh combining
-- Tiled forward lighting to remove lights-per-mesh limit
-- Classic heavy fog
-- Puddle reflection performance fix
-
-### 0.18.0: Combat calculation, loot tables, and NPC conversations
+### 0.18.0: Combat calculation, loot tables, and NPC services
 - Combat stats, dice rolls, armor, modifiers
 - Enemy AI, approach player and attack
 - Experience from killing enemies
@@ -81,7 +74,7 @@ Features may come and go from here or be moved around depending on how the proje
 - Localization
 - Occlusion culling to reduce draw calls (evolution of visibility quadtree)
 - Save game versioning support
-- Replace UI panels with more data-driven "UI collections"
+- Replace UI panels with more data-driven UI scene manager
 - UI scaling
 
 ## Project History
@@ -119,3 +112,10 @@ Features may come and go from here or be moved around depending on how the proje
 - Door keys implementation (pick up key and open associated locked door)
 - Movement sounds
 - Citizen name generation
+
+### 0.17.0: GPU renderer and geometry optimization - Sep. 30, 2025
+- Vulkan renderer
+- Mesh combining
+- Tiled forward lighting to remove lights-per-mesh limit
+- Classic heavy fog
+- Puddle reflection performance fix
