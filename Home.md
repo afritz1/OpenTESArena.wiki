@@ -25,7 +25,8 @@ Last updated Sep 30 2025
 
 Features may come and go from here or be moved around depending on how the project is progressing. This list is not exhaustive.
 
-### 0.18.0: Combat calculation, loot tables, and NPC services
+### 0.18.0: Combat calculation, original loot, and NPC services
+- UI system de-hardcoding
 - Combat stats, dice rolls, armor, modifiers
 - Enemy AI, approach player and attack
 - Experience from killing enemies
@@ -74,7 +75,6 @@ Features may come and go from here or be moved around depending on how the proje
 - Localization
 - Occlusion culling to reduce draw calls (evolution of visibility quadtree)
 - Save game versioning support
-- Replace UI panels with more data-driven UI scene manager
 - UI scaling
 
 ## Project History
