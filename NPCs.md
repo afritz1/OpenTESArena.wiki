@@ -158,7 +158,7 @@ void AI_Update(NPCSprite* npc) {
     // Citizen
     if(npc->flags & 4) {
         if(npc->flat == (DAT_4b80_c7a8 + DAT_4b80_c200)) { // dying flat
-            npc->frame = 0xFF;
+            npc->frame = -1;
         }
         else {
             AI_Citizen_Move(npc);
@@ -186,7 +186,7 @@ void AI_Update(NPCSprite* npc) {
         if(npc->frame == 10) { // second-to-last frame of attack
             Attacker = npcData;
             Defender = PlayerData;
-            PerformMeleeAttack(); // calculate melee hit or miss
+            PerformMeleeAttack(); // calculate melee hit or miss, apply damage, etc.
         }
         return;
     }
@@ -265,7 +265,7 @@ void AI_Update(NPCSprite* npc) {
     {
         if(!(npcData->activeEffects & 0x0200)) { // not silenced
             if(!(npcData->statusFlags & 0x1000)) { // humanoid
-                if((npcData->class & 0x20) && AI_LOSCheck(npc)) { // spellcaster and LOS with the player
+                if((npcData->class & 0x20) && !IsLOSBlocked(npc)) { // spellcaster and LOS with the player
                     uint8_t spell_id;
                     Spell* spell = SelectSpell(npcData, &spell_id); // randomly select a castable spell
                     if(!spell) return; // abort if there were no castable spells
@@ -278,7 +278,7 @@ void AI_Update(NPCSprite* npc) {
             }
             else { // monster
                 // spellcaster, no obstructions to the player and is either not a medusa or the player is not paralyzed
-                if(npcData->knownSpellCount > 0 && LOSCheck(npc) && (npcData->monsterID != 0x15 || !(PlayerStatusFlags & 0x40))) {
+                if(npcData->knownSpellCount > 0 && !IsLOSBlocked(npc) && (npcData->monsterID != 0x15 || !(PlayerStatusFlags & 0x40))) {
                     uint8 spellID = npcData->knownSpellIDs[GetRandomNumberFromRange(0, npcData->knownSpellCount)]; // select random spell
                     if(GetRandomNumber() % 0x16 == 0) {
                         PerformSpellCast(); // TODO
@@ -466,18 +466,18 @@ int Distance_Manhattanish(int x1, int z1, int x2, int z2) {
     return dx + dz;
 }
 
-bool LOSCheck(NPCSprite* npc)
+bool IsLOSBlocked(NPCSprite* npc)
 {
     npc->flags &= 0xf7ff; // clear LOS flag
-    uint16 startX = PlayerX >> 7;
-    uint16 startZ = PlayerZ >> 7;
-    uint16 endX = npc->x >> 7;
-    uint16 endZ = npc->z >> 7;
-    bool haveLOS = LOS_Check(startX, startZ, endX, endZ); // TODO
-    if(haveLOS) {
+    uint16 startX = npc->x >> 7;
+    uint16 startZ = npc->z >> 7;
+    uint16 endX = PlayerX >> 7;
+    uint16 endZ = PlayerZ >> 7;
+    bool LOSBlocked = IsLOSBlocked_Core(startX, startZ, endX, endZ); // TODO
+    if(!LOSBlocked) {
         npc->flags |= 0x800; // set LOS flag
     }
-    return haveLOS;
+    return LOSBlocked;
 }
 
 ```
@@ -561,7 +561,7 @@ if(npcData->statusFlags & 0x1000) { // is a monster
 }
 else { // humanoid
     if(npcDataFlags & 0x0100) { // dead flag set
-        npc->frame = 0xFF;
+        npc->frame = -1;
         npc->flat = (DAT_4b80_c7a8 + DAT_4b80_c200);
         npc->flags &= ~0x0010; // clear melee flag
         return;
