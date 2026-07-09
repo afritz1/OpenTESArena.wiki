@@ -25,47 +25,43 @@ Last updated Sep 30 2025
 
 Features may come and go from here or be moved around depending on how the project is progressing. This list is not exhaustive.
 
-### 0.18.0: Combat calculation, original loot, and NPC services
-- UI system de-hardcoding
-- Combat stats, dice rolls, armor, modifiers
-- Enemy AI, approach player and attack
-- Experience from killing enemies
-- Level up and assign bonus points
-- Equip weapons and armor on character
-- Item condition
-- Inventory over-encumbrance and item dropping
-- Player movement speed determined by attribute
-- Loot tables with original items (no magic items yet)
-- NPC merchant services and item tables (no spell making yet)
-- Citizen conversation support (personality, ask directions, rumors, memory of player)
-- Lockpicking containers and building entrances
-
-### 0.19.0: Crime, random enemy generation, and game saving
-- Guards spawn after committing a crime
-- Random enemy spawning
-- Camping
-- No wandering NPCs at night
+### 0.18.0: Combat, crime, and NPC services
+- Enemy AI approaches player and attacks
+- Experience and leveling up from combat
+- Equip weapons and armor
+- Random enemy encounters
+- Guard encounter after committing a crime
 - Pickpocketing
-- Character class generation questions
-- Vehicle support (rowboats)
-- Loading/saving (including classic save support)
-- Automap notes and fog of war
-
-### 0.20.0: Spells and enchantments
-- Spells
-- Item enchantments
-- Character class traits/specials
+- Lockpicking containers and building entrances
+- Original loot generation
+- Inventory management
+- Camping
+- Merchant services (no spellmaking yet)
+- Citizen conversation support
 - Diseases
-- Intoxication
+- Player movement speed determined by attribute
+- UI system de-hardcoding
 
-### 0.21.0: Quests and NPC service discounts
+### 0.19.0: Game saving and character class generation
+- Loading/saving including classic save support
+- Character class generation questions
+- Character class traits/specials
+- Item condition
+- No wandering citizens at night
+- Automap notes and fog of war
+- Intoxication
+- Store entrance messages
+- Vehicle support (rowboats)
+
+### 0.20.0: Spells and quests
+- Spells
+- Spellmaking
+- Item enchantments
 - Quests
 - Main quest cinematics
-- Artifacts
+- Artifact items
 - Holidays
-- Store entrance messages
 - Logbook
-- Citizens can tell player about work
 
 ### TBD/Wishlist
 - Automap zoom-in/out
@@ -80,7 +76,6 @@ Features may come and go from here or be moved around depending on how the proje
 ## Project History
 
 ### Pre-0.12.0
-
 - Support for all of the original game's major data formats
 - City generation
 - Wild generation
