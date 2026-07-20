@@ -2,38 +2,37 @@
 ```
 %a    Active quest reward
 %adj  NPC name adjective (same structure as the prefix)
-%adn  ???
+%adn  artifact dungeon name
 %adv  NPC name adverb (same structure as the prefix)
-%amn  ???
-%an   ???
+%amn  artifact dungeon name?
+%an   NPC name that gives artifact quest
 %at   Active quest dungeon type (Mine, Cavern, Labyrinth,...)
 %art  current artifact name
 %apr  artifact province name
-%arc  ???
+%arc  artifact leaving player's possession
 %ba   Active quest bonus reward (unused)
 %ccs  current MQ city
 %ccl  current MQ dungeon
-%cn   if outside, current province name; otherwise, the current city name
+%cn   if in wilderness, current province name; otherwise, the current city name
 %cn2  the nearest settlement name (same city type as the current)
 %cp   current MQ province
 %ct   current city type
 %da   Active quest deadline date (short format)
 %de   Active quest deadline, in days
 %des  NPC description (same structure as the prefix)
-%di   direction to dlgPoint
-%dit  ???
-%doc  ???
+%di   cardinal direction to dlgPoint
+%dit  number of days quest NPC waits for player
+%doc  NPC occupation/profession details
 %ds   Active quest giver description (see below)
-%du   ???
+%du   number of days quest NPC says fast travel will take
 %dnl  first word of %nc value
-%ef   ???
-%en   ???
+%ef   used with building names?
+%en   NPC's home equipment store name
 %fq   active quest giver's first name (female if not quest giver seed & 3)
-%fn   ???
+%fn   NPC first name (similar to %n)
 %g    he/she/it depending on dlgGender
 %g2   him/her/it depending on dlgGender
 %g3   his/her/its depending on dlgGender
-%hp   ???
 %hc   player's home city
 %hod  nearest holiday string: random normalized #169+holidayId
 %jok  joke: random normalized #363
@@ -41,23 +40,21 @@
 %mi   item name for the active noble quest
 %mn   monster name for the active quest
 %mpr  province where the artifact map is
-%mqt  ???
 %mt   monster for the active quest ("Troll" etc.)
-%n    ???
-%nap  artifact price
+%n    NPC name
+%nap  gold cost amount to get artifact info from NPC (see %oap)
 %nc   a local name for the active quest
-%ncl  ???
 %ne   a local name for the active quest
 %nh   nearest holiday name
 %nhd  nearest holiday date, without the year
 %non  empty string
 %nr   (same as %ne)
-%nt   ???
+%nt   building name
 %o    a rival faction name for the active quest, or "%qf"
-%oap  ???
-%oc   ???
+%oap  gold cost amount to get artifact info from NPC (see %nap)
+%oc   NPC occupation/profession
 %omq  quest item for the active quest (depends on the destination)
-%opp  ???
+%opp  assassin from hostile guild
 %oth  oath: random line from oaths[prov]. prov is the current province or random if imp. city
 %pcn  PC full name. Sets dlgGender
 %pcf  PC first name. Sets dlgGender
@@ -65,19 +62,19 @@
 %qc   city where the active quest was taken
 %qt   description of the active quest type ("deliver something" etc.)
 %qf   title+first name for the opponent in the active quest
-%qmn  ???
+%qmn  notification that quest object is nearby
 %r    relation type for the active quest ("daughter" etc.)
 %ra   PC race
 %rcn  random city-state name in the current province
 %rf   ruler first name, or "Uriel Septim" if Imp. city
 %rpn  random province name
-%sn   ???
+%sn   name of snake charmer NPC's pet
 %st   "war/peace" based on algorithm
 %suf  NPC name suffix (same structure as the prefix)
 %t    ruler title
 %tan  $dlgDungeonName
 %tc   target city name for the active quest
-%tem  ???
+%tem  NPC's home temple name
 %tg   target faction name for the active quest
 %ti   (same as %du)
 %tl   target venue name for the active quest, or "%dnl"
