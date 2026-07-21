@@ -1,4 +1,4 @@
-## Dialog variables
+## Dialogue variables
 ```
 %a    Active quest reward
 %adj  NPC name adjective (same structure as the prefix)
@@ -82,7 +82,7 @@
 %tt   class of the npc for the active quest
 ```
 
-_Random string_ is a random &-delimited piece of the dialog string with the given id. _Normalized_ means that all whitespace (including line breaks) is collapsed to single spaces.
+_Random string_ is a random &-delimited piece of the dialogue string with the given id. _Normalized_ means that all whitespace (including line breaks) is collapsed to single spaces.
 
 TODO: document algorithms and npc/quest variables
 
