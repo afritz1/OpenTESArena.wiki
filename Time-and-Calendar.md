@@ -47,7 +47,7 @@ string GetDaySuffix(int day)
     return DaySuffixes[3]; // "th"
   }
   
-  day /= 10;
+  day %= 10;
   // Return DaySuffixes entry pointed to by DaySuffixAddresses[day]
 }
 ```
